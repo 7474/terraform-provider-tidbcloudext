@@ -82,8 +82,15 @@ make update-api
 
 ## リリース
 
-`v` で始まるタグを push すると、GitHub Actions が署名付きのリリースを作成します。
+`v` で始まるタグを push すると、GitHub Actions が配布物をビルドし、GitHub Releases に公開します。
 
-- 事前に [Terraform Registry の手順](https://developer.hashicorp.com/terraform/registry/providers/publishing)に従って GPG 鍵を登録します。
-- リポジトリのシークレットに `GPG_PRIVATE_KEY` と `PASSPHRASE` を設定します。
 - `CHANGELOG.md` を更新してからタグを付けます。
+- 最初の番号は `v0.0.1` 以降にします。
+  - Terraform は `0.0.0` を有効なバージョンとして扱いません。
+
+配布物の署名は省略できます。
+
+- リポジトリのシークレットに `GPG_PRIVATE_KEY` がなければ、署名せずに公開します。
+- [Terraform Registry に登録する](https://developer.hashicorp.com/terraform/registry/providers/publishing)ときは署名が必要です。
+  - `GPG_PRIVATE_KEY` と `PASSPHRASE` を設定します。
+  - 対になる公開鍵を Registry に登録します。

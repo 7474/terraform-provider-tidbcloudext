@@ -6,6 +6,17 @@ build:
 install: build
 	go install -v ./...
 
+# Installs the provider for the current user without the Terraform Registry.
+# Terraform does not accept the version 0.0.0.
+VERSION ?= 0.0.1
+PLATFORM = $(shell go env GOOS)_$(shell go env GOARCH)
+MIRROR = $(HOME)/.terraform.d/plugins/registry.terraform.io/7474/tidbcloudext
+
+install-local:
+	mkdir -p "$(MIRROR)/$(VERSION)/$(PLATFORM)"
+	CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=$(VERSION)" \
+		-o "$(MIRROR)/$(VERSION)/$(PLATFORM)/terraform-provider-tidbcloudext_v$(VERSION)" .
+
 lint:
 	golangci-lint run
 
@@ -26,4 +37,4 @@ generate:
 update-api:
 	go run ./internal/apispec/update
 
-.PHONY: default build install lint fmt test generate update-api
+.PHONY: default build install install-local lint fmt test generate update-api
