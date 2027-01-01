@@ -32,6 +32,9 @@ API のオペレーションは次のように対応付けています。
 
 ## 使い方
 
+> [!IMPORTANT]
+> Terraform Registry には登録していません。先に [INSTALL.md](INSTALL.md) の手順でプロバイダを配置してください。
+
 ```terraform
 terraform {
   required_providers {
