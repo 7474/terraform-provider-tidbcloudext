@@ -84,7 +84,7 @@ make update-api
 
 ## リリース
 
-`v` で始まるタグを push すると、GitHub Actions が配布物をビルドし、GitHub Releases に公開します。続けて、利用者が `terraform init` で取得するための索引を `gh-pages` ブランチに書き出します。
+`v` で始まるタグを push すると、GitHub Actions が配布物をビルドし、GitHub Releases に公開します。続けて、利用者が `terraform init` で取得するための索引を公開します。
 
 - `CHANGELOG.md` を更新してからタグを付けます。
 - 最初の番号は `v0.0.1` 以降にします。
@@ -92,10 +92,11 @@ make update-api
 
 索引は GitHub Pages で公開します。
 
-- 最初のリリースの後に、リポジトリの設定で Pages を有効にします。
-  - 公開元に `gh-pages` ブランチの `/ (root)` を選びます。
+- 最初のリリースの前に、リポジトリの設定で Pages を有効にします。
+  - 「Source」に「GitHub Actions」を選びます。
+- リリースの処理が、`main` で `Mirror` ワークフローを起動します。
+  - `github-pages` 環境の既定の保護が、タグからのデプロイを許可しないためです。
 - リリースを変更または削除したときは、`Mirror` ワークフローを手動で実行して索引を作り直します。
-- `gh-pages` ブランチは毎回上書きされるので、手で編集しません。
 
 配布物の署名は省略できます。
 

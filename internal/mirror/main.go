@@ -96,8 +96,9 @@ func write(releases io.Reader, dir string) error {
 	}
 	files["index.json"] = all
 
+	// GitHub Pages requires that everyone can read the files.
 	target := filepath.Join(dir, filepath.FromSlash(address))
-	if err := os.MkdirAll(target, 0o750); err != nil {
+	if err := os.MkdirAll(target, 0o755); err != nil {
 		return err
 	}
 	for name, content := range files {
@@ -105,15 +106,11 @@ func write(releases io.Reader, dir string) error {
 		if err != nil {
 			return err
 		}
-		if err := os.WriteFile(filepath.Join(target, name), append(encoded, '\n'), 0o600); err != nil {
+		if err := os.WriteFile(filepath.Join(target, name), append(encoded, '\n'), 0o644); err != nil {
 			return err
 		}
 	}
-	// GitHub Pages serves the files as they are with this marker.
-	if err := os.WriteFile(filepath.Join(dir, ".nojekyll"), nil, 0o600); err != nil {
-		return err
-	}
-	return os.WriteFile(filepath.Join(dir, "index.html"), []byte(page), 0o600)
+	return os.WriteFile(filepath.Join(dir, "index.html"), []byte(page), 0o644)
 }
 
 // archivesOf returns the version of a release and its archives by platform.
