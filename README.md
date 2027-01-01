@@ -3,6 +3,7 @@
 [TiDB Cloud API](https://docs.pingcap.com/api/tidb-cloud-api-overview/) の全オペレーションを Terraform から扱うための、非公式のプロバイダです。PingCAP とは関係ありません。
 
 - 何を宣言でき、どのような制限があるかは [RESOURCES.md](RESOURCES.md) にまとめています。
+- プラン別の監視、費用の管理、バックアップの構成例は [OPERATIONS.md](OPERATIONS.md) にあります。
 - リソース、データソース、アクション、エフェメラルリソースの一覧と引数は [docs/](docs/index.md) にあります。
 - スキーマは PingCAP が公開する OpenAPI 仕様から導出しているため、属性名と構造は API にほぼ一致します。
 
