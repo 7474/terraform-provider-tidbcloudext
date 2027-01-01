@@ -1,0 +1,1 @@
+terraform import tidbcloudext_member.example USER_ID

@@ -1,0 +1,1 @@
+terraform import tidbcloudext_v1beta_private_endpoint_service.example PROJECT_ID/CLUSTER_ID

@@ -1,0 +1,1 @@
+terraform import tidbcloudext_tidb_backup.example TIDB_ID/BACKUP_ID

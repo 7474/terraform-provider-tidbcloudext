@@ -1,0 +1,1 @@
+terraform import tidbcloudext_data_app_api_key.example DATA_APP_ID/API_KEY_ID

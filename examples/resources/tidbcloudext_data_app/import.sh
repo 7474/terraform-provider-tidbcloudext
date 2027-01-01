@@ -1,0 +1,1 @@
+terraform import tidbcloudext_data_app.example DATA_APP_ID

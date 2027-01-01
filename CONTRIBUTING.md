@@ -1,0 +1,84 @@
+# 開発ガイド
+
+## 設計
+
+[プロバイダの設計原則](https://developer.hashicorp.com/terraform/plugin/best-practices/hashicorp-provider-design-principles)に従い、[Terraform Plugin Framework](https://developer.hashicorp.com/terraform/plugin/framework) で実装しています。
+
+- 単一の API を対象にする
+  - TiDB Cloud API だけを扱います。SQL で管理するものは対象外です。
+- リソースは API の 1 オブジェクトを表す
+  - 複数のオブジェクトの組み合わせはモジュールの役割です。
+- スキーマを API に合わせる
+  - OpenAPI 仕様からスキーマを導出し、差異は定義に理由とともに書きます。
+- リソースをインポート可能にする
+  - 全リソースが ID と `identity` によるインポートに対応します。
+- 後方互換性を保つ
+  - [セマンティックバージョニング](https://developer.hashicorp.com/terraform/plugin/best-practices/versioning)に従います。
+
+### 構成
+
+- `internal/apispec`
+  - `specs/` は公開されている OpenAPI 仕様を正規化したものです。手で編集しません。
+  - 仕様をフィールドの一覧に変換します。
+- `internal/client`
+  - Digest 認証、リトライ、エラーの解釈を行う HTTP クライアントです。
+- `internal/provider`
+  - `resources_*.go`、`data_sources.go`、`actions.go` は、API のオペレーションによる定義です。
+  - `attribute.go` と `schema.go` は、フィールドから Terraform のスキーマを作ります。
+  - `value.go` は、計画、リクエスト、レスポンス、state の間で値を変換します。
+  - `resource.go`、`data_source.go`、`action.go` は、全ての定義に共通の実装です。
+
+### 値の扱い
+
+- 適用後の state
+  - 計画で決まっている値はそのまま保存し、未知の値だけをレスポンスから取得します。
+- 更新時の state
+  - レスポンスの値を採用します。
+  - API が省略した入力は以前の値を保ちます。`false` や空文字列が省略されることがあるためです。
+  - 省略に意味がある属性には `clearWhenAbsent` を指定します。
+- シークレット
+  - API はマスクした値を返すため、レスポンスの値は使いません。
+
+## 開発の流れ
+
+必要なもの
+
+- [Go](https://go.dev/doc/install)（バージョンは `go.mod` を参照）
+- [Terraform](https://developer.hashicorp.com/terraform/install) 1.14 以降
+- [golangci-lint](https://golangci-lint.run/docs/welcome/install/)
+
+```bash
+make test
+```
+
+```bash
+make lint
+```
+
+```bash
+make generate
+```
+
+テストは、API 仕様に照らしてリクエストを検証する擬似サーバーに対して実際の Terraform を実行します。TiDB Cloud の認証情報は不要です。
+
+手元のビルドを使うには、[`dev_overrides`](https://developer.hashicorp.com/terraform/cli/config/config-file#development-overrides-for-provider-developers) を設定します。
+
+## API の更新への追従
+
+```bash
+make update-api
+```
+
+- `internal/apispec/specs` の差分で API の変更を確認します。
+- `make test` を実行します。
+  - 新しいオペレーションがあると `TestOperationCoverage` が失敗するので、定義を追加します。
+- リソースには `resource_cases_test.go` のテストと `examples/` の例を追加します。
+- `make generate` を実行し、`docs/` の差分で利用者への影響を確認します。
+
+## リリース
+
+`v` で始まるタグを push すると、GitHub Actions が署名付きのリリースを作成します。
+
+- 事前に [Terraform Registry の手順](https://developer.hashicorp.com/terraform/registry/providers/publishing)に従って GPG 鍵を登録します。
+- リポジトリのシークレットに `GPG_PRIVATE_KEY` と `PASSPHRASE` を設定します。
+- `CHANGELOG.md` を更新してからタグを付けます。

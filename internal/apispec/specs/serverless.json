@@ -1,0 +1,2423 @@
+{
+ "host": "serverless.tidbapi.com",
+ "basePath": "/v1beta1",
+ "paths": {
+  "/clusters": {
+   "get": {
+    "summary": "List TiDB Cloud Starter and Essential instances",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The maximum number of TiDB Cloud Starter and Essential instances to return. If not specified, at most 10 instances will be returned. The maximum value is `100`. Values greater than `100` are set to `100`.",
+       "default": 10,
+       "minimum": 1,
+       "maximum": 100
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The pagination token received from a previous [List clusters](#tag/Cluster/operation/ClusterService_ListClusters) request. Use this token to retrieve the next page of results.\n\n**Note**: When paginating, all other parameters must match the original request."
+      }
+     },
+     {
+      "in": "query",
+      "name": "filter",
+      "schema": {
+       "type": "string",
+       "description": "An expression that filters the list of TiDB Cloud Starter and Essential instances based on specific criteria. Uses Google AIP syntax with `=` and `AND` operators. You can filter by `region`, `state`, `projectId`, `clusterId`, `displayName`, and `labels`.\n\n**Available filters**:\n- `region.provider`: the cloud provider where the TiDB Cloud Starter or Essential instance is located, such as `aws` or `alicloud`.\n- `region.name`: the name of the region where the TiDB Cloud Starter or Essential instance is located, in the format of `regions/{provider}-{region}`, such as `regions/aws-us-east-1`.\n- `state`: the state of the TiDB Cloud Starter or Essential instance, such as `ACTIVE` or `CREATING`.\n- `projectId`: the ID of the project ID. You can specify multiple values separated by commas.\n- `clusterId`: the ID of the TiDB Cloud Starter or Essential instance. You can specify multiple values separated by commas.\n- `displayName`: the display name of the TiDB Cloud Starter or Essential instance.\n- `labels.{key}`: the labels of the TiDB Cloud Starter or Essential instance, such as `labels.environment=production`.\n\n**Examples**:\n- `filter=region.provider=\"aws\" AND state=\"ACTIVE\"`\n- `filter=projectId=12345 AND displayName=\"my-cluster\"`"
+      }
+     },
+     {
+      "in": "query",
+      "name": "skip",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The number of TiDB Cloud Starter and Essential instances to skip before returning results. If the value exceeds the total number of these instances, the response is `200` with an empty list and no `nextPageToken`."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/tidb_cloud_open_apiserverlessv1beta1ListClustersResponse"
+    }
+   },
+   "post": {
+    "summary": "Create a new TiDB Cloud Starter or Essential instance",
+    "description": "**Note**: To create a TiDB Cloud Essential instance, you must specify valid `autoScaling.minRcu` and `autoScaling.maxRcu` values. Otherwise, a TiDB Cloud Starter instance is created by default.",
+    "parameters": [
+     {
+      "in": "body",
+      "name": "cluster",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/tidb_cloud_open_apiserverlessv1beta1Cluster"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/tidb_cloud_open_apiserverlessv1beta1Cluster"
+    }
+   }
+  },
+  "/clusters/{cluster.clusterId}": {
+   "patch": {
+    "summary": "Update a TiDB Cloud Starter or Essential instance",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cluster.clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance to update."
+      }
+     },
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/v1beta1ClusterServicePartialUpdateClusterBody"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/tidb_cloud_open_apiserverlessv1beta1Cluster"
+    }
+   }
+  },
+  "/clusters/{clusterId}": {
+   "delete": {
+    "summary": "Delete a TiDB Cloud Starter or Essential instance",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance to delete."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/tidb_cloud_open_apiserverlessv1beta1Cluster"
+    }
+   },
+   "get": {
+    "summary": "Get details of a TiDB Cloud Starter or Essential instance",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance to retrieve."
+      }
+     },
+     {
+      "in": "query",
+      "name": "view",
+      "schema": {
+       "type": "string",
+       "description": "The detail level of the instance information to return.\n\n- `BASIC`: returns only basic instance information.\n- `FULL`: returns complete instance details.",
+       "enum": [
+        "BASIC",
+        "FULL"
+       ],
+       "default": "FULL"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/tidb_cloud_open_apiserverlessv1beta1Cluster"
+    }
+   }
+  },
+  "/clusters/{clusterId}/branches": {
+   "get": {
+    "summary": "List branches",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance to which the [branch](https://docs.pingcap.com/tidbcloud/branch-overview/) belongs."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The maximum number of branches to return. If not specified, at most 10 branches will be returned. The maximum value is `100`. Values greater than `100` are set to `100`.",
+       "default": 10,
+       "minimum": 1,
+       "maximum": 100
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The pagination token received from a previous [List branches](#tag/Branch/operation/BranchService_ListBranches) request. Use this token to retrieve the next page of results.\n\n**Note**: When paginating, all other parameters must match the original request."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ListBranchesResponse"
+    }
+   },
+   "post": {
+    "summary": "Create a branch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance to which the branch belongs."
+      }
+     },
+     {
+      "in": "body",
+      "name": "branch",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/v1beta1Branch"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Branch"
+    }
+   }
+  },
+  "/clusters/{clusterId}/branches/{branchId}": {
+   "delete": {
+    "summary": "Delete a branch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance to which the branch belongs."
+      }
+     },
+     {
+      "in": "path",
+      "name": "branchId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the branch."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Branch"
+    }
+   },
+   "get": {
+    "summary": "Get details of a branch",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance to which the branch belongs."
+      }
+     },
+     {
+      "in": "path",
+      "name": "branchId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the branch."
+      }
+     },
+     {
+      "in": "query",
+      "name": "view",
+      "schema": {
+       "type": "string",
+       "description": "The detail level of the branch information to return.\n\n- `BASIC`: returns only basic branch information.\n- `FULL`: returns complete branch details.",
+       "enum": [
+        "BASIC",
+        "FULL"
+       ],
+       "default": "FULL"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Branch"
+    }
+   }
+  },
+  "/clusters/{clusterId}/branches/{branchId}:reset": {
+   "post": {
+    "summary": "Reset a branch",
+    "description": "Resets a branch to match the current state of its parent branch.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance to which the branch belongs."
+      }
+     },
+     {
+      "in": "path",
+      "name": "branchId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the branch."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Branch"
+    }
+   }
+  },
+  "/clusters/{clusterId}/exports": {
+   "get": {
+    "summary": "List export tasks for a TiDB Cloud Starter or Essential instance",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance to list export tasks for."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The maximum number of exports to return. If not specified, at most 10 exports will be returned. The maximum value is `100`. Values greater than `100` are set to `100`.",
+       "default": 10,
+       "minimum": 1,
+       "maximum": 100
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The pagination token received from a previous [List export tasks](#tag/Export/operation/ExportService_ListExports) request. Use this token to retrieve the next page of results.\n\n**Note**: When paginating, all other parameters must match the original request."
+      }
+     },
+     {
+      "in": "query",
+      "name": "orderBy",
+      "schema": {
+       "type": "string",
+       "description": "Specifies the sorting order of results. Use a comma-separated list of field names, optionally appending `desc` for descending order. For example, `createTime desc`. By default, fields are sorted in ascending order.\n\nSupported field: `createTime`."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ListExportsResponse"
+    }
+   },
+   "post": {
+    "summary": "Create an export task",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance."
+      }
+     },
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/ExportServiceCreateExportBody"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Export"
+    }
+   }
+  },
+  "/clusters/{clusterId}/exports/{exportId}": {
+   "delete": {
+    "summary": "Delete an export task",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance."
+      }
+     },
+     {
+      "in": "path",
+      "name": "exportId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the export task to delete."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Export"
+    }
+   },
+   "get": {
+    "summary": "Get details of an export task",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance."
+      }
+     },
+     {
+      "in": "path",
+      "name": "exportId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the export task to retrieve."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Export"
+    }
+   }
+  },
+  "/clusters/{clusterId}/exports/{exportId}:cancel": {
+   "post": {
+    "summary": "Cancel an export task",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance."
+      }
+     },
+     {
+      "in": "path",
+      "name": "exportId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the export task to cancel."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Export"
+    }
+   }
+  },
+  "/clusters/{clusterId}/imports": {
+   "get": {
+    "summary": "List import tasks for a TiDB Cloud Starter or Essential instance",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance to list import tasks for."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The pagination token received from a previous [List import tasks](#tag/Import/operation/ImportService_ListImports) request. Use this token to retrieve the next page of results.\n\n**Note**: When paginating, all other parameters must match the original request."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The maximum number of import tasks to return. If not specified, at most 10 import tasks will be returned. The maximum value is `100`. Values greater than `100` are set to `100`.",
+       "default": 10,
+       "minimum": 1,
+       "maximum": 100
+      }
+     },
+     {
+      "in": "query",
+      "name": "orderBy",
+      "schema": {
+       "type": "string",
+       "description": "Specifies the sorting order of results. Use a comma-separated list of field names, optionally appending `desc` for descending order. For example, `createTime desc`. By default, fields are sorted in ascending order.\n\nSupported field: `createTime`."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ListImportsResponse"
+    }
+   },
+   "post": {
+    "summary": "Create an import task",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the target TiDB Cloud Starter or Essential instance where data will be imported."
+      }
+     },
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/ImportServiceCreateImportBody"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Import"
+    }
+   }
+  },
+  "/clusters/{clusterId}/imports/{id}": {
+   "get": {
+    "summary": "Get details of an import task",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance."
+      }
+     },
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the import task."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Import"
+    }
+   }
+  },
+  "/clusters/{clusterId}/imports/{id}:cancel": {
+   "post": {
+    "summary": "Cancel an import task",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter or Essential instance."
+      }
+     },
+     {
+      "in": "path",
+      "name": "id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the import task."
+      }
+     }
+    ],
+    "response": {
+     "type": "object"
+    }
+   }
+  },
+  "/regions": {
+   "get": {
+    "summary": "List available regions for an organization",
+    "description": "Before creating a TiDB Cloud Starter or Essential instance, you can use this endpoint to list available regions in your organization.",
+    "response": {
+     "$ref": "#/definitions/tidb_cloud_open_apiserverlessv1beta1ListRegionsResponse"
+    }
+   }
+  }
+ },
+ "definitions": {
+  "ClusterSpendingLimit": {
+   "type": "object",
+   "description": "Message for spending limit configuration.",
+   "properties": {
+    "monthly": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The maximum spending limit for the TiDB Cloud Starter instance per month, in USD cents."
+    }
+   }
+  },
+  "ExportOptionsFilterTable": {
+   "type": "object",
+   "properties": {
+    "patterns": {
+     "type": "array",
+     "description": "A list of [table-filter](https://docs.pingcap.com/tidb/stable/table-filter/#syntax) patterns.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "where": {
+     "type": "string",
+     "description": "Filters the exported tables with the `WHERE` condition."
+    }
+   }
+  },
+  "ExportOptionsParquetFormat": {
+   "type": "object",
+   "properties": {
+    "compression": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportParquetCompressionTypeEnum"
+      }
+     ],
+     "description": "The Parquet compression algorithm."
+    }
+   }
+  },
+  "ExportServiceCreateExportBody": {
+   "type": "object",
+   "properties": {
+    "displayName": {
+     "type": "string",
+     "description": "The display name of the export task.",
+     "default": "SNAPSHOT_{snapshot_time}"
+    },
+    "exportOptions": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportOptions"
+      }
+     ],
+     "description": "The configuration options for the export task."
+    },
+    "target": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportTarget"
+      }
+     ],
+     "description": "The destination configuration for where the exported data is stored."
+    }
+   }
+  },
+  "ImportServiceCreateImportBody": {
+   "type": "object",
+   "required": [
+    "importOptions",
+    "source"
+   ],
+   "properties": {
+    "importOptions": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportOptions"
+      }
+     ],
+     "description": "The configuration options for the import task."
+    },
+    "source": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportSource"
+      }
+     ],
+     "description": "The data source for the import task."
+    }
+   }
+  },
+  "PrivateALICLOUD": {
+   "type": "object",
+   "description": "The [Alibaba Cloud PrivateLink](https://www.alibabacloud.com/help/en/privatelink/product-overview/what-is-a-private-network-connection) configuration for private access.",
+   "properties": {
+    "availabilityZone": {
+     "type": "array",
+     "description": "A list of availability zones where the service is available.",
+     "readOnly": true,
+     "items": {
+      "type": "string"
+     }
+    },
+    "serviceName": {
+     "type": "string",
+     "description": "The Alibaba Cloud service name for private access.",
+     "readOnly": true
+    }
+   }
+  },
+  "commonv1beta1ClusterState": {
+   "type": "string",
+   "description": "Enum of possible states of a TiDB Cloud Starter or Essential instance.\n\n - CREATING: Instance is being created.\n - ACTIVE: Instance is active for use.\n - RESTORING: Instance data is being restored.\n - DELETED: Instance has been deleted.",
+   "enum": [
+    "CREATING",
+    "ACTIVE",
+    "RESTORING",
+    "DELETED"
+   ]
+  },
+  "commonv1beta1Region": {
+   "type": "object",
+   "description": "A representation of a region for deploying TiDB Cloud Starter and Essential instances.",
+   "properties": {
+    "cloudProvider": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1RegionCloudProvider"
+      }
+     ],
+     "description": "The cloud provider that offers the region.\n\n- `\"aws\"`: Amazon Web Services\n\n- `\"alicloud\"`: Alibaba Cloud",
+     "readOnly": true
+    },
+    "displayName": {
+     "type": "string",
+     "description": "A human-readable name for the region. For example, `Oregon (us-west-2)`.",
+     "readOnly": true
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique name of the region, in the format of `regions/{region_id}`. For example, `regions/aws-us-west-2`.",
+     "pattern": "^regions/(aws|alicloud)-(.+)$"
+    },
+    "provider": {
+     "type": "string",
+     "description": "**Deprecated.** Use `cloudProvider` instead. The name of the cloud provider. For example, `aws` or `alicloud`.",
+     "readOnly": true
+    },
+    "regionId": {
+     "type": "string",
+     "description": "The unique identifier of the region, in the format of `{cloud_provider}-{region_code}`. For example, `aws-us-west-2`.",
+     "readOnly": true,
+     "pattern": "^(aws|alicloud)-[a-z0-9-]+$"
+    },
+    "servicePlans": {
+     "type": "array",
+     "description": "The plan of the service.\n\n- `Starter`: [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/select-cluster-tier/#tidb-cloud-serverless)\n- `Essential`: [TiDB Cloud Essential](https://docs.pingcap.com/tidbcloud/select-cluster-tier/#essential)",
+     "readOnly": true,
+     "items": {
+      "$ref": "#/definitions/commonv1beta1ServicePlan"
+     }
+    }
+   }
+  },
+  "commonv1beta1ServicePlan": {
+   "type": "string",
+   "enum": [
+    "Starter",
+    "Essential"
+   ]
+  },
+  "serverlessv1beta1ClusterHighAvailabilityType": {
+   "type": "string",
+   "description": "The high availability configuration for the cluster.\n\n- `ZONAL`: high availability within a single availability zone. For more information, see [Zonal high availability architecture](https://docs.pingcap.com/tidbcloud/serverless-high-availability/#zonal-high-availability-architecture).\n- `REGIONAL`: high availability across multiple availability zones within a region. For more information, see [Regional high availability architecture](https://docs.pingcap.com/tidbcloud/serverless-high-availability/#regional-high-availability-architecture).",
+   "enum": [
+    "ZONAL",
+    "REGIONAL"
+   ]
+  },
+  "tidb_cloud_open_apiserverlessv1beta1Cluster": {
+   "type": "object",
+   "description": "Message for a TiDB Cloud Starter or Essential instance.",
+   "required": [
+    "displayName",
+    "region"
+   ],
+   "properties": {
+    "annotations": {
+     "type": "object",
+     "description": "The annotations for the TiDB Cloud Starter or Essential instance. The following lists some predefined annotations.\n\n- `tidb.cloud/has-set-password`: indicates whether the TiDB Cloud Starter or Essential instance has a root password set.\n- `tidb.cloud/available-features`: lists available features of the TiDB Cloud Starter or Essential instance.",
+     "readOnly": true,
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "autoScaling": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ClusterAutoScaling"
+      }
+     ],
+     "description": "The auto-scaling configuration for the TiDB Cloud Essential instance. This field is required to create a TiDB Cloud Essential instance."
+    },
+    "automatedBackupPolicy": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ClusterAutomatedBackupPolicy"
+      }
+     ],
+     "description": "The schedule and retention rules for automated database backups."
+    },
+    "clusterId": {
+     "type": "string",
+     "description": "The ID of the TiDB Cloud Starter or Essential instance.",
+     "readOnly": true
+    },
+    "createTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The timestamp when the TiDB Cloud Starter or Essential instance was created, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+     "readOnly": true
+    },
+    "createdBy": {
+     "type": "string",
+     "description": "The email address of the user who create the TiDB Cloud Starter or Essential instance.",
+     "readOnly": true
+    },
+    "displayName": {
+     "type": "string",
+     "description": "The user-defined name of the TiDB Cloud Starter or Essential instance.",
+     "pattern": "^[A-Za-z0-9][-A-Za-z0-9]{2,62}[A-Za-z0-9]$",
+     "minLength": 4,
+     "maxLength": 64
+    },
+    "encryptionConfig": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ClusterEncryptionConfig"
+      }
+     ],
+     "description": "The data encryption settings for the TiDB Cloud Starter or Essential instance."
+    },
+    "endpoints": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ClusterEndpoints"
+      }
+     ],
+     "description": "The connection endpoints for accessing the TiDB Cloud Starter or Essential instance."
+    },
+    "highAvailabilityType": {
+     "$ref": "#/definitions/serverlessv1beta1ClusterHighAvailabilityType"
+    },
+    "labels": {
+     "type": "object",
+     "description": "The labels for the TiDB Cloud Starter or Essential instance.\n\n- `tidb.cloud/organization`: the ID of the organization where the TiDB Cloud Starter or Essential instance belongs.\n- `tidb.cloud/project`: the ID of the project where the TiDB Cloud Starter or Essential instance belongs.",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the TiDB Cloud Starter or Essential instance, which is generated by the API and follows the format `clusters/{clusterId}`.",
+     "readOnly": true
+    },
+    "region": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/commonv1beta1Region"
+      }
+     ],
+     "description": "The region where the TiDB Cloud Starter or Essential instance is deployed."
+    },
+    "rootPassword": {
+     "type": "string",
+     "description": "The root password of the TiDB Cloud Starter or Essential instance. It must be between 8 and 64 characters long and can contain letters, numbers, and special characters.",
+     "pattern": "^.{8,64}$",
+     "minLength": 8,
+     "maxLength": 64
+    },
+    "servicePlan": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/commonv1beta1ServicePlan"
+      }
+     ],
+     "description": "The plan of the service.\n\n- `Starter`: [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/select-cluster-tier/#tidb-cloud-serverless)\n- `Essential`: [TiDB Cloud Essential](https://docs.pingcap.com/tidbcloud/select-cluster-tier/#essential)",
+     "readOnly": true
+    },
+    "spendingLimit": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/ClusterSpendingLimit"
+      }
+     ],
+     "description": "The [spending limit](https://docs.pingcap.com/tidbcloud/tidb-cloud-glossary/#spending-limit) for the TiDB Cloud Starter instance."
+    },
+    "state": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/commonv1beta1ClusterState"
+      }
+     ],
+     "description": "The current state of the TiDB Cloud Starter or Essential instance.",
+     "readOnly": true
+    },
+    "updateTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The timestamp when the TiDB Cloud Starter or Essential instance was last updated, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+     "readOnly": true
+    },
+    "userPrefix": {
+     "type": "string",
+     "description": "The unique prefix automatically generated for SQL usernames on this TiDB Cloud Starter or Essential instance. TiDB Cloud uses this prefix to distinguish between TiDB Cloud Starter and Essential instances. For more information, see [User name prefix](https://docs.pingcap.com/tidbcloud/select-cluster-tier/#user-name-prefix).",
+     "readOnly": true
+    },
+    "version": {
+     "type": "string",
+     "description": "The TiDB version of the TiDB Cloud Starter or Essential instance.",
+     "readOnly": true
+    }
+   }
+  },
+  "tidb_cloud_open_apiserverlessv1beta1ListClustersResponse": {
+   "type": "object",
+   "description": "Responses message to the request for listing of TiDB Cloud Starter and Essential instances.",
+   "properties": {
+    "clusters": {
+     "type": "array",
+     "description": "A list of TiDB Cloud Starter and Essential instances that match the query.",
+     "items": {
+      "$ref": "#/definitions/tidb_cloud_open_apiserverlessv1beta1Cluster",
+      "type": "object"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results. Use this value as the `pageToken` parameter in the next request. This field is empty when there are no more pages."
+    },
+    "totalSize": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The total number of TiDB Cloud Starter and Essential instances that match the query."
+    }
+   }
+  },
+  "tidb_cloud_open_apiserverlessv1beta1ListRegionsResponse": {
+   "type": "object",
+   "description": "Responses message to the request for listing of available regions in TiDB Cloud Starter and Essential.",
+   "properties": {
+    "regions": {
+     "type": "array",
+     "description": "A list of available regions.",
+     "items": {
+      "$ref": "#/definitions/commonv1beta1Region",
+      "type": "object"
+     }
+    }
+   }
+  },
+  "v1beta1AzureBlobSource": {
+   "type": "object",
+   "required": [
+    "authType",
+    "uri"
+   ],
+   "properties": {
+    "authType": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportAzureBlobAuthTypeEnum"
+      }
+     ],
+     "description": "The authentication method for accessing the Azure Blob Storage source."
+    },
+    "sasToken": {
+     "type": "string",
+     "description": "The Shared Access Signature (SAS) token for accessing the Azure Blob Storage source."
+    },
+    "uri": {
+     "type": "string",
+     "description": "The Azure Blob Storage URI of the import source, in the format of `azure://<account>.blob.core.windows.net/<container>/<path>` or `https://<account>.blob.core.windows.net/<container>/<path>`."
+    }
+   }
+  },
+  "v1beta1AzureBlobTarget": {
+   "type": "object",
+   "required": [
+    "authType",
+    "uri"
+   ],
+   "properties": {
+    "authType": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportAzureBlobAuthTypeEnum"
+      }
+     ],
+     "description": "The authentication method for accessing Azure Blob Storage."
+    },
+    "sasToken": {
+     "type": "string",
+     "description": "The Shared Access Signature (SAS) token for accessing Azure Blob Storage."
+    },
+    "uri": {
+     "type": "string",
+     "description": "The Azure Blob URI of the export target, in the format of `azure://<account>.blob.core.windows.net/<container>/<path>` or `https://<account>.blob.core.windows.net/<container>/<path>`."
+    }
+   }
+  },
+  "v1beta1Branch": {
+   "type": "object",
+   "description": "Message for branch.",
+   "required": [
+    "displayName"
+   ],
+   "properties": {
+    "annotations": {
+     "type": "object",
+     "description": "The annotations for the branch.",
+     "additionalProperties": {
+      "type": "string"
+     }
+    },
+    "branchId": {
+     "type": "string",
+     "description": "The system-generated ID of the branch.",
+     "readOnly": true
+    },
+    "clusterId": {
+     "type": "string",
+     "description": "The ID of the TiDB Cloud Starter or Essential instance to which the branch belongs.",
+     "readOnly": true
+    },
+    "createTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The timestamp when the branch was created, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+     "readOnly": true
+    },
+    "createdBy": {
+     "type": "string",
+     "description": "The email address of the user who create the branch.",
+     "readOnly": true
+    },
+    "displayName": {
+     "type": "string",
+     "description": "The user-defined name of the branch."
+    },
+    "endpoints": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1BranchEndpoints"
+      }
+     ],
+     "description": "The connection endpoints for accessing the branch.",
+     "readOnly": true
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the branch.",
+     "readOnly": true
+    },
+    "parentDisplayName": {
+     "type": "string",
+     "description": "The display name of the parent branch from which the branch was created.",
+     "readOnly": true
+    },
+    "parentId": {
+     "type": "string",
+     "description": "The ID of the branch parent."
+    },
+    "parentTimestamp": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The point in time on the parent branch from which the branch is created. The timestamp is truncated to seconds without rounding."
+    },
+    "state": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1BranchState"
+      }
+     ],
+     "description": "The state of the branch.",
+     "readOnly": true
+    },
+    "updateTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The timestamp when the branch was last updated, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+     "readOnly": true
+    },
+    "userPrefix": {
+     "type": "string",
+     "description": "The unique prefix automatically generated for SQL usernames on this TiDB Cloud Starter or Essential instance. TiDB Cloud uses this prefix to distinguish between TiDB Cloud Starter and Essential instances. For more information, see [User name prefix](https://docs.pingcap.com/tidbcloud/select-cluster-tier/#user-name-prefix).",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1BranchEndpoints": {
+   "type": "object",
+   "description": "Message for the Endpoints for this branch.",
+   "properties": {
+    "private": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1BranchEndpointsPrivate"
+      }
+     ],
+     "description": "The private endpoint for securely connecting to the branch.",
+     "readOnly": true
+    },
+    "public": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1BranchEndpointsPublic"
+      }
+     ],
+     "description": "The public endpoint configuration for connecting to the branch."
+    }
+   }
+  },
+  "v1beta1BranchEndpointsPrivate": {
+   "type": "object",
+   "description": "Message for Private Endpoint for this branch.",
+   "properties": {
+    "aws": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1BranchEndpointsPrivateAWS"
+      }
+     ],
+     "description": "The [AWS PrivateLink](https://aws.amazon.com/privatelink/) configuration details for private access.",
+     "readOnly": true
+    },
+    "host": {
+     "type": "string",
+     "description": "The hostname of the private endpoint.",
+     "readOnly": true
+    },
+    "port": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The port number of the private endpoint.",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1BranchEndpointsPrivateAWS": {
+   "type": "object",
+   "description": "Message for AWS Private Link Service.",
+   "properties": {
+    "availabilityZone": {
+     "type": "array",
+     "description": "A list of availability zones where the service is available.",
+     "readOnly": true,
+     "items": {
+      "type": "string"
+     }
+    },
+    "serviceName": {
+     "type": "string",
+     "description": "The AWS service name for private access.",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1BranchEndpointsPublic": {
+   "type": "object",
+   "description": "Message for Public Endpoint for this branch.",
+   "properties": {
+    "authorizedNetworks": {
+     "type": "array",
+     "description": "The list of networks that are allowed to connect to the branch.",
+     "readOnly": true,
+     "items": {
+      "$ref": "#/definitions/v1beta1BranchEndpointsPublicAuthorizedNetwork",
+      "type": "object"
+     }
+    },
+    "disabled": {
+     "type": "boolean",
+     "description": "Indicates whether the public endpoint is disabled."
+    },
+    "host": {
+     "type": "string",
+     "description": "The hostname of the public endpoint.",
+     "readOnly": true
+    },
+    "port": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The port number of the public endpoint.",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1BranchEndpointsPublicAuthorizedNetwork": {
+   "type": "object",
+   "properties": {
+    "displayName": {
+     "type": "string",
+     "description": "The display name of the authorized network."
+    },
+    "endIpAddress": {
+     "type": "string",
+     "description": "The ending IP address of the authorized network range."
+    },
+    "startIpAddress": {
+     "type": "string",
+     "description": "The starting IP address of the authorized network range."
+    }
+   }
+  },
+  "v1beta1BranchState": {
+   "type": "string",
+   "description": "Branch State.\n\n - CREATING: The branch is creating.\n - ACTIVE: The branch is active and running.\n - DELETED: The branch is deleted.\n - RESTORING: The branch is restoring.",
+   "enum": [
+    "CREATING",
+    "ACTIVE",
+    "DELETED",
+    "RESTORING"
+   ]
+  },
+  "v1beta1ClusterAutoScaling": {
+   "type": "object",
+   "description": "Message for auto scaling configuration.",
+   "properties": {
+    "maxRcu": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The maximum number of Request Capacity Units (RCUs) for auto-scaling. The value must be less than or equal to `100000` and greater than or equal to `minRcu`.",
+     "maximum": 100000
+    },
+    "minRcu": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The minimum number of Request Capacity Units (RCUs) for auto-scaling. The value must be greater than or equal to `2000` and less than or equal to `maxRcu`.",
+     "minimum": 2000
+    }
+   }
+  },
+  "v1beta1ClusterAutomatedBackupPolicy": {
+   "type": "object",
+   "description": "Message for automated backup configuration for a cluster.",
+   "properties": {
+    "retentionDays": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The number of days to retain automated backups."
+    },
+    "startTime": {
+     "type": "string",
+     "description": "The UTC time of day in `HH:mm` format when the automated backup starts."
+    }
+   }
+  },
+  "v1beta1ClusterEncryptionConfig": {
+   "type": "object",
+   "description": "Message for encryption settings for a TiDB Cloud Starter or Essential instance.",
+   "properties": {
+    "enhancedEncryptionEnabled": {
+     "type": "boolean",
+     "description": "Indicates whether enhanced data encryption is enabled."
+    }
+   }
+  },
+  "v1beta1ClusterEndpoints": {
+   "type": "object",
+   "description": "Message for endpoint information for connecting to a TiDB Cloud Starter or Essential instance.",
+   "properties": {
+    "private": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ClusterEndpointsPrivate"
+      }
+     ],
+     "description": "The private endpoint for securely connecting to the TiDB Cloud Starter or Essential instance. For more information, see [Network](https://docs.pingcap.com/tidbcloud/connect-to-tidb-cluster-serverless/#network).",
+     "readOnly": true
+    },
+    "public": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ClusterEndpointsPublic"
+      }
+     ],
+     "description": "The public endpoint configuration for connecting to the TiDB Cloud Starter or Essential instance. For more information, see [Network](https://docs.pingcap.com/tidbcloud/connect-to-tidb-cluster-serverless/#network)."
+    }
+   }
+  },
+  "v1beta1ClusterEndpointsPrivate": {
+   "type": "object",
+   "description": "Message for private endpoint to securely connect to the TiDB Cloud Starter or Essential instance.",
+   "properties": {
+    "alicloud": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/PrivateALICLOUD"
+      }
+     ],
+     "readOnly": true
+    },
+    "aws": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ClusterEndpointsPrivateAWS"
+      }
+     ],
+     "readOnly": true
+    },
+    "host": {
+     "type": "string",
+     "description": "The hostname of the private endpoint.",
+     "readOnly": true
+    },
+    "port": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The port number of the private endpoint.",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1ClusterEndpointsPrivateAWS": {
+   "type": "object",
+   "description": "The [AWS PrivateLink](https://aws.amazon.com/privatelink/) configuration details for private access.",
+   "properties": {
+    "availabilityZone": {
+     "type": "array",
+     "description": "A list of availability zones where the service is available.",
+     "readOnly": true,
+     "items": {
+      "type": "string"
+     }
+    },
+    "serviceName": {
+     "type": "string",
+     "description": "The AWS service name for private access.",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1ClusterEndpointsPublic": {
+   "type": "object",
+   "description": "Message for public endpoint to connect to the TiDB Cloud Starter or Essential instance.",
+   "properties": {
+    "authorizedNetworks": {
+     "type": "array",
+     "description": "The list of networks that are allowed to connect to the TiDB Cloud Starter or Essential instance.",
+     "items": {
+      "$ref": "#/definitions/v1beta1ClusterEndpointsPublicAuthorizedNetwork",
+      "type": "object"
+     }
+    },
+    "disabled": {
+     "type": "boolean",
+     "description": "Indicates whether the public endpoint is disabled."
+    },
+    "host": {
+     "type": "string",
+     "description": "The hostname of the public endpoint.",
+     "readOnly": true
+    },
+    "port": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The port number of the public endpoint.",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1ClusterEndpointsPublicAuthorizedNetwork": {
+   "type": "object",
+   "required": [
+    "startIpAddress",
+    "endIpAddress",
+    "displayName"
+   ],
+   "properties": {
+    "displayName": {
+     "type": "string",
+     "description": "The display name of the authorized network."
+    },
+    "endIpAddress": {
+     "type": "string",
+     "description": "The ending IP address of the authorized network range."
+    },
+    "startIpAddress": {
+     "type": "string",
+     "description": "The starting IP address of the authorized network range."
+    }
+   }
+  },
+  "v1beta1ClusterServicePartialUpdateClusterBody": {
+   "type": "object",
+   "description": "Message for requesting a partial update on a TiDB Cloud Starter or Essential instance.",
+   "required": [
+    "updateMask"
+   ],
+   "properties": {
+    "cluster": {
+     "type": "object",
+     "description": "The updated configuration of the TiDB Cloud Starter or Essential instance.",
+     "properties": {
+      "autoScaling": {
+       "allOf": [
+        {
+         "$ref": "#/definitions/v1beta1ClusterAutoScaling"
+        }
+       ],
+       "description": "The auto-scaling configuration for the TiDB Cloud Essential instance."
+      },
+      "automatedBackupPolicy": {
+       "allOf": [
+        {
+         "$ref": "#/definitions/v1beta1ClusterAutomatedBackupPolicy"
+        }
+       ],
+       "description": "The schedule and retention rules for automated database backups."
+      },
+      "displayName": {
+       "type": "string",
+       "description": "The user-defined name of the TiDB Cloud Starter or Essential instance."
+      },
+      "endpoints": {
+       "allOf": [
+        {
+         "$ref": "#/definitions/v1beta1ClusterEndpoints"
+        }
+       ],
+       "description": "The connection endpoints for accessing the TiDB Cloud Starter or Essential instance."
+      },
+      "labels": {
+       "type": "object",
+       "description": "The labels for the TiDB Cloud Starter or Essential instance.\n\n- `tidb.cloud/organization`: the ID of the organization where the TiDB Cloud Starter or Essential instance belongs.\n- `tidb.cloud/project`: the ID of the project where the TiDB Cloud Starter or Essential instance belongs.",
+       "additionalProperties": {
+        "type": "string"
+       }
+      },
+      "spendingLimit": {
+       "allOf": [
+        {
+         "$ref": "#/definitions/ClusterSpendingLimit"
+        }
+       ],
+       "description": "The [spending limit](https://docs.pingcap.com/tidbcloud/tidb-cloud-glossary/#spending-limit) for the TiDB Cloud Starter instance."
+      }
+     }
+    },
+    "updateMask": {
+     "type": "string",
+     "description": "Specifies which fields to update in the TiDB Cloud Starter or Essential instance."
+    }
+   }
+  },
+  "v1beta1CreationDetails": {
+   "type": "object",
+   "properties": {
+    "importOptions": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportOptions"
+      }
+     ],
+     "description": "The configuration options for the import task.",
+     "readOnly": true
+    },
+    "source": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportSource"
+      }
+     ],
+     "description": "The data source for the import task.",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1Export": {
+   "type": "object",
+   "description": "Message for export task.",
+   "required": [
+    "clusterId"
+   ],
+   "properties": {
+    "clusterId": {
+     "type": "string",
+     "description": "The ID of the TiDB Cloud Starter or Essential instance to which the export task belongs."
+    },
+    "completeTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The timestamp when the export task was completed, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+     "readOnly": true
+    },
+    "createTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The timestamp when the export task was created, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+     "readOnly": true
+    },
+    "createdBy": {
+     "type": "string",
+     "description": "The email address of the user who create the export task.",
+     "readOnly": true
+    },
+    "displayName": {
+     "type": "string",
+     "description": "The display name of the export task.",
+     "default": "SNAPSHOT_{snapshot_time}"
+    },
+    "expireTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The timestamp when the export will expire and become unavailable.",
+     "readOnly": true
+    },
+    "exportId": {
+     "type": "string",
+     "description": "The unique ID of the export task.",
+     "readOnly": true
+    },
+    "exportOptions": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportOptions"
+      }
+     ],
+     "description": "The configuration options for the export task."
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the export task.",
+     "readOnly": true
+    },
+    "reason": {
+     "type": "string",
+     "description": "An error message if the export task failed. Otherwise, empty.",
+     "readOnly": true
+    },
+    "snapshotTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The timestamp when the data snapshot was captured for this export.",
+     "readOnly": true
+    },
+    "state": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportStateEnum"
+      }
+     ],
+     "description": "The state of the export task.",
+     "readOnly": true
+    },
+    "target": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportTarget"
+      }
+     ],
+     "description": "The destination configuration for where the exported data is stored."
+    },
+    "updateTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The timestamp when the export task was last updated, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1ExportAzureBlobAuthTypeEnum": {
+   "type": "string",
+   "description": " - SAS_TOKEN: The access method is sas token.",
+   "enum": [
+    "SAS_TOKEN"
+   ]
+  },
+  "v1beta1ExportCompressionTypeEnum": {
+   "type": "string",
+   "description": " - GZIP: Gzip compression.\n - SNAPPY: Snappy compression.\n - ZSTD: Zstd compression.\n - NONE: No compression.",
+   "enum": [
+    "GZIP",
+    "SNAPPY",
+    "ZSTD",
+    "NONE"
+   ],
+   "default": "GZIP"
+  },
+  "v1beta1ExportFileTypeEnum": {
+   "type": "string",
+   "description": " - SQL: SQL type.\n - CSV: CSV type.\n - PARQUET: PARQUET type.",
+   "enum": [
+    "SQL",
+    "CSV",
+    "PARQUET"
+   ],
+   "default": "CSV"
+  },
+  "v1beta1ExportGcsAuthTypeEnum": {
+   "type": "string",
+   "description": " - SERVICE_ACCOUNT_KEY: The access method is service account key.",
+   "enum": [
+    "SERVICE_ACCOUNT_KEY"
+   ]
+  },
+  "v1beta1ExportOSSAuthTypeEnum": {
+   "type": "string",
+   "description": " - ACCESS_KEY: The access method is access key.",
+   "enum": [
+    "ACCESS_KEY"
+   ]
+  },
+  "v1beta1ExportOptions": {
+   "type": "object",
+   "properties": {
+    "compression": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportCompressionTypeEnum"
+      }
+     ],
+     "description": "The compression algorithm of the export file."
+    },
+    "csvFormat": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportOptionsCSVFormat"
+      }
+     ],
+     "description": "The format specification for the CSV file."
+    },
+    "fileType": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportFileTypeEnum"
+      }
+     ],
+     "description": "The export file type."
+    },
+    "filter": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportOptionsFilter"
+      }
+     ],
+     "description": "Defines which tables to include in the export. If not specified, all tables in the TiDB Cloud Starter or Essential instance are exported."
+    },
+    "parquetFormat": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/ExportOptionsParquetFormat"
+      }
+     ],
+     "description": "The format specification for the Parquet file."
+    }
+   }
+  },
+  "v1beta1ExportOptionsCSVFormat": {
+   "type": "object",
+   "properties": {
+    "delimiter": {
+     "type": "string",
+     "description": "The character used to enclose string values in the CSV file.",
+     "default": "\""
+    },
+    "nullValue": {
+     "type": "string",
+     "description": "The string representation of NULL values in the CSV file.",
+     "default": "\\N"
+    },
+    "separator": {
+     "type": "string",
+     "description": "The character used to separate values in the CSV file.\nIt is recommended to use uncommon separators like `|+|` to avoid conflicts.",
+     "default": ","
+    },
+    "skipHeader": {
+     "type": "boolean",
+     "description": "Indicates whether to omit the header row in exported CSV files.",
+     "default": false
+    }
+   }
+  },
+  "v1beta1ExportOptionsFilter": {
+   "type": "object",
+   "properties": {
+    "sql": {
+     "type": "string",
+     "description": "Filters the exported data with the SQL statement."
+    },
+    "table": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/ExportOptionsFilterTable"
+      }
+     ],
+     "description": "Filters the exported data with table filter patterns."
+    }
+   }
+  },
+  "v1beta1ExportParquetCompressionTypeEnum": {
+   "type": "string",
+   "description": " - GZIP: The parquet compression type is GZIP.\n - SNAPPY: The parquet compression type is SNAPPY.\n - ZSTD: The parquet compression type is ZSTD.\n - NONE: No compression.",
+   "enum": [
+    "GZIP",
+    "SNAPPY",
+    "ZSTD",
+    "NONE"
+   ],
+   "default": "ZSTD"
+  },
+  "v1beta1ExportS3AuthTypeEnum": {
+   "type": "string",
+   "description": " - ROLE_ARN: The access method is role arn.\n - ACCESS_KEY: The access method is access key.",
+   "enum": [
+    "ROLE_ARN",
+    "ACCESS_KEY"
+   ]
+  },
+  "v1beta1ExportStateEnum": {
+   "type": "string",
+   "description": "Export State.\n\n - RUNNING: The export task is being created.\n - SUCCEEDED: The export task is success.\n - FAILED: The export task is failed.\n - CANCELED: The export task is canceled.\n - DELETED: The export task is deleted.\n - EXPIRED: The export is expired, only local export will be expired.",
+   "enum": [
+    "RUNNING",
+    "SUCCEEDED",
+    "FAILED",
+    "CANCELED",
+    "DELETED",
+    "EXPIRED"
+   ]
+  },
+  "v1beta1ExportTarget": {
+   "type": "object",
+   "properties": {
+    "azureBlob": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1AzureBlobTarget"
+      }
+     ],
+     "description": "The configuration details for exporting data to Azure Blob Storage. This is required when `type` is `AZURE_BLOB`."
+    },
+    "gcs": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1GCSTarget"
+      }
+     ],
+     "description": "The configuration details for exporting data to Google Cloud Storage. This is required when `type` is `GCS`."
+    },
+    "oss": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1OSSTarget"
+      }
+     ],
+     "description": "The configuration details for exporting data to Alibaba Cloud Object Storage Service (OSS). This is required when `type` is `OSS`."
+    },
+    "s3": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1S3Target"
+      }
+     ],
+     "description": "The configuration details for exporting data to Amazon S3. This is required when `type` is `S3`."
+    },
+    "type": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportTargetTypeEnum"
+      }
+     ],
+     "description": "The export target."
+    }
+   }
+  },
+  "v1beta1ExportTargetTypeEnum": {
+   "type": "string",
+   "description": " - LOCAL: Local target.\n - S3: S3 target.\n - GCS: gcs target.\n - AZURE_BLOB: azure blob target.\n - OSS: OSS target.",
+   "enum": [
+    "LOCAL",
+    "S3",
+    "GCS",
+    "AZURE_BLOB",
+    "OSS"
+   ],
+   "default": "LOCAL"
+  },
+  "v1beta1GCSSource": {
+   "type": "object",
+   "required": [
+    "uri",
+    "authType"
+   ],
+   "properties": {
+    "authType": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportGcsAuthTypeEnum"
+      }
+     ],
+     "description": "The authentication method for accessing the Google Cloud Storage source."
+    },
+    "serviceAccountKey": {
+     "type": "string",
+     "description": "The service account key for accessing the Google Cloud Storage source."
+    },
+    "uri": {
+     "type": "string",
+     "description": "The Google Cloud Storage URI of the import source."
+    }
+   }
+  },
+  "v1beta1GCSTarget": {
+   "type": "object",
+   "required": [
+    "uri",
+    "authType"
+   ],
+   "properties": {
+    "authType": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportGcsAuthTypeEnum"
+      }
+     ],
+     "description": "The authentication method for accessing Google Cloud Storage."
+    },
+    "serviceAccountKey": {
+     "type": "string",
+     "description": "The service account key for accessing Google Cloud Storage."
+    },
+    "uri": {
+     "type": "string",
+     "description": "The Google Cloud Storage URI of the export target."
+    }
+   }
+  },
+  "v1beta1Import": {
+   "type": "object",
+   "properties": {
+    "clusterId": {
+     "type": "string",
+     "description": "The ID of the target TiDB Cloud Starter or Essential instance for the import.",
+     "readOnly": true
+    },
+    "completePercent": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The percentage of import progress, excluding post-processing.",
+     "readOnly": true
+    },
+    "completeTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The timestamp when the import task was completed, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+     "readOnly": true
+    },
+    "createTime": {
+     "type": "string",
+     "format": "date-time",
+     "description": "The timestamp when the import task was created, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.",
+     "readOnly": true
+    },
+    "createdBy": {
+     "type": "string",
+     "description": "The email address of the user who create the import task.",
+     "readOnly": true
+    },
+    "creationDetails": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1CreationDetails"
+      }
+     ],
+     "description": "The additional details about how the import task is created.",
+     "readOnly": true
+    },
+    "id": {
+     "type": "string",
+     "description": "**Deprecated.** Use `importId` instead. The ID of the import task.",
+     "readOnly": true
+    },
+    "importId": {
+     "type": "string",
+     "description": "The ID of the import task.",
+     "readOnly": true
+    },
+    "message": {
+     "type": "string",
+     "description": "An error message if the import task failed. Otherwise, empty.",
+     "readOnly": true
+    },
+    "name": {
+     "type": "string",
+     "description": "The name of the import task.",
+     "readOnly": true
+    },
+    "state": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportStateEnum"
+      }
+     ],
+     "description": "The state of the import task.",
+     "readOnly": true
+    },
+    "totalSize": {
+     "type": "string",
+     "format": "uint64",
+     "description": "The total size of the data to be imported, in bytes.",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1ImportAzureBlobAuthTypeEnum": {
+   "type": "string",
+   "description": " - SAS_TOKEN: The access method is sas token.",
+   "enum": [
+    "SAS_TOKEN"
+   ]
+  },
+  "v1beta1ImportFileTypeEnum": {
+   "type": "string",
+   "description": " - CSV: CSV type.\n - SQL: SQL type.\n - AURORA_SNAPSHOT: Aurora snapshot type.\n - PARQUET: Parquet type.",
+   "enum": [
+    "CSV",
+    "SQL",
+    "AURORA_SNAPSHOT",
+    "PARQUET"
+   ]
+  },
+  "v1beta1ImportGcsAuthTypeEnum": {
+   "type": "string",
+   "description": " - SERVICE_ACCOUNT_KEY: The access method is service account key.",
+   "enum": [
+    "SERVICE_ACCOUNT_KEY"
+   ]
+  },
+  "v1beta1ImportOSSAuthTypeEnum": {
+   "type": "string",
+   "description": " - ACCESS_KEY: The access method is access key.",
+   "enum": [
+    "ACCESS_KEY"
+   ]
+  },
+  "v1beta1ImportOptions": {
+   "type": "object",
+   "required": [
+    "fileType"
+   ],
+   "properties": {
+    "csvFormat": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportOptionsCSVFormat"
+      }
+     ],
+     "description": "The format specification for CSV files."
+    },
+    "fileType": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportFileTypeEnum"
+      }
+     ],
+     "description": "The format of the file to import."
+    }
+   }
+  },
+  "v1beta1ImportOptionsCSVFormat": {
+   "type": "object",
+   "properties": {
+    "backslashEscape": {
+     "type": "boolean",
+     "description": "Indicates whether to escape backslashes in the CSV file.",
+     "default": true
+    },
+    "delimiter": {
+     "type": "string",
+     "description": "The character used to enclose string values in the CSV file.",
+     "default": "\""
+    },
+    "header": {
+     "type": "boolean",
+     "description": "Indicates whether the CSV file contains column headers in the first row.",
+     "default": true
+    },
+    "notNull": {
+     "type": "boolean",
+     "description": "Indicates whether the columns in the CSV file can be NULL.",
+     "default": false
+    },
+    "null": {
+     "type": "string",
+     "description": "The string representation of NULL values in the CSV file.",
+     "default": "\\N"
+    },
+    "separator": {
+     "type": "string",
+     "description": "The character used to separate values in the CSV file.",
+     "default": ","
+    },
+    "trimLastSeparator": {
+     "type": "boolean",
+     "description": "Indicates whether to remove trailing separators from each row in the CSV file.",
+     "default": false
+    }
+   }
+  },
+  "v1beta1ImportS3AuthTypeEnum": {
+   "type": "string",
+   "description": " - ROLE_ARN: The access method is role arn.\n - ACCESS_KEY: The access method is access key.",
+   "enum": [
+    "ROLE_ARN",
+    "ACCESS_KEY"
+   ]
+  },
+  "v1beta1ImportS3CompatibleAuthTypeEnum": {
+   "type": "string",
+   "description": " - ACCESS_KEY: The access method is access key.",
+   "enum": [
+    "ACCESS_KEY"
+   ]
+  },
+  "v1beta1ImportSource": {
+   "type": "object",
+   "required": [
+    "type"
+   ],
+   "properties": {
+    "azureBlob": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1AzureBlobSource"
+      }
+     ],
+     "description": "The configuration details for importing from Azure Blob Storage."
+    },
+    "gcs": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1GCSSource"
+      }
+     ],
+     "description": "The configuration details for importing from Google Cloud Storage."
+    },
+    "oss": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1OSSSource"
+      }
+     ],
+     "description": "The configuration details for importing from Alibaba Cloud Object Storage Service (OSS)."
+    },
+    "s3": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1S3Source"
+      }
+     ],
+     "description": "The configuration details for importing from Amazon S3."
+    },
+    "s3Compatible": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1S3CompatibleSource"
+      }
+     ],
+     "description": "The configuration details for importing from a S3-compatible storage service."
+    },
+    "type": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportSourceTypeEnum"
+      }
+     ],
+     "description": "The source from which data is imported."
+    }
+   }
+  },
+  "v1beta1ImportSourceTypeEnum": {
+   "type": "string",
+   "description": " - S3: S3 source.\n - GCS: gcs source.\n - AZURE_BLOB: azure blob source.\n - S3_COMPATIBLE: S3 compatible source.\n - OSS: OSS source.",
+   "enum": [
+    "S3",
+    "GCS",
+    "AZURE_BLOB",
+    "S3_COMPATIBLE",
+    "OSS"
+   ]
+  },
+  "v1beta1ImportStateEnum": {
+   "type": "string",
+   "description": " - PREPARING: The import is preparing.\n - IMPORTING: The import is importing.\n - COMPLETED: The import is completed.\n - FAILED: The import is failed.\n - CANCELING: The import is canceling.\n - CANCELED: The import is canceled.",
+   "enum": [
+    "PREPARING",
+    "IMPORTING",
+    "COMPLETED",
+    "FAILED",
+    "CANCELING",
+    "CANCELED"
+   ]
+  },
+  "v1beta1ListBranchesResponse": {
+   "type": "object",
+   "description": "Message for response to list branches.",
+   "properties": {
+    "branches": {
+     "type": "array",
+     "description": "A list of branches that match the query.",
+     "items": {
+      "$ref": "#/definitions/v1beta1Branch",
+      "type": "object"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results. Use this value as the `pageToken` parameter in the next request. This field is empty when there are no more pages."
+    },
+    "totalSize": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The total number of branches that match the query."
+    }
+   }
+  },
+  "v1beta1ListExportsResponse": {
+   "type": "object",
+   "properties": {
+    "exports": {
+     "type": "array",
+     "description": "A list of export tasks that match the query.",
+     "items": {
+      "$ref": "#/definitions/v1beta1Export",
+      "type": "object"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results. Use this value as the `pageToken` parameter in the next request. This field is empty when there are no more pages."
+    },
+    "totalSize": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The total number of exports that match the query."
+    }
+   }
+  },
+  "v1beta1ListImportsResponse": {
+   "type": "object",
+   "properties": {
+    "imports": {
+     "type": "array",
+     "description": "A list of import tasks that match the query.",
+     "readOnly": true,
+     "items": {
+      "$ref": "#/definitions/v1beta1Import",
+      "type": "object"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results. Use this value as the `pageToken` parameter in the next request. This field is empty when there are no more pages.",
+     "readOnly": true
+    },
+    "totalSize": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The total number of imports that match the query.",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1OSSSource": {
+   "type": "object",
+   "required": [
+    "uri",
+    "authType"
+   ],
+   "properties": {
+    "accessKey": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1OSSSourceAccessKey"
+      }
+     ],
+     "description": "The access key credentials used for accessing the Alibaba Cloud OSS source."
+    },
+    "authType": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportOSSAuthTypeEnum"
+      }
+     ],
+     "description": "The authentication method for accessing the Alibaba Cloud OSS source."
+    },
+    "uri": {
+     "type": "string",
+     "description": "The Alibaba Cloud OSS URI of the import source."
+    }
+   }
+  },
+  "v1beta1OSSSourceAccessKey": {
+   "type": "object",
+   "required": [
+    "id",
+    "secret"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The AccessKey ID for accessing Alibaba Cloud OSS."
+    },
+    "secret": {
+     "type": "string",
+     "description": "The AccessKey secret for accessing Alibaba Cloud OSS."
+    }
+   }
+  },
+  "v1beta1OSSTarget": {
+   "type": "object",
+   "required": [
+    "uri",
+    "authType"
+   ],
+   "properties": {
+    "accessKey": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1OSSTargetAccessKey"
+      }
+     ],
+     "description": "The Alibaba Cloud OSS access key credentials used for access."
+    },
+    "authType": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportOSSAuthTypeEnum"
+      }
+     ],
+     "description": "The authentication method for accessing Alibaba Cloud OSS."
+    },
+    "uri": {
+     "type": "string",
+     "description": "The Alibaba Cloud OSS URI of the export target."
+    }
+   }
+  },
+  "v1beta1OSSTargetAccessKey": {
+   "type": "object",
+   "required": [
+    "id",
+    "secret"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The AccessKey ID for accessing Alibaba Cloud OSS."
+    },
+    "secret": {
+     "type": "string",
+     "description": "The AccessKey secret for accessing Alibaba Cloud OSS."
+    }
+   }
+  },
+  "v1beta1RegionCloudProvider": {
+   "type": "string",
+   "description": "Enum of cloud provider names.\n\n - aws: Amazon Web Services.\n - alicloud: Alibaba Cloud",
+   "enum": [
+    "aws",
+    "alicloud"
+   ]
+  },
+  "v1beta1S3CompatibleSource": {
+   "type": "object",
+   "required": [
+    "uri",
+    "authType"
+   ],
+   "properties": {
+    "accessKey": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1S3CompatibleSourceAccessKey"
+      }
+     ],
+     "description": "The access key credentials used for accessing the S3-compatible storage."
+    },
+    "authType": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportS3CompatibleAuthTypeEnum"
+      }
+     ],
+     "description": "The authentication method for accessing the S3-compatible storage."
+    },
+    "endpoint": {
+     "type": "string",
+     "description": "The custom HTTPS endpoint for S3-compatible storage, which is used to connect to non-AWS storage providers, such as Cloudflare.\nMust be a valid HTTPS URL, such as `https://custom-s3.example.com`."
+    },
+    "uri": {
+     "type": "string",
+     "description": "The S3-compatible storage URI of the import source."
+    }
+   }
+  },
+  "v1beta1S3CompatibleSourceAccessKey": {
+   "type": "object",
+   "required": [
+    "id",
+    "secret"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The access key ID for accessing the S3-compatible storage."
+    },
+    "secret": {
+     "type": "string",
+     "description": "The secret access key for accessing the S3-compatible storage."
+    }
+   }
+  },
+  "v1beta1S3Source": {
+   "type": "object",
+   "required": [
+    "uri",
+    "authType"
+   ],
+   "properties": {
+    "accessKey": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1S3SourceAccessKey"
+      }
+     ],
+     "description": "The AWS access key credentials used for access."
+    },
+    "authType": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ImportS3AuthTypeEnum"
+      }
+     ],
+     "description": "The authentication method for accessing the S3 bucket."
+    },
+    "roleArn": {
+     "type": "string",
+     "description": "The AWS IAM role ARN used for access."
+    },
+    "uri": {
+     "type": "string",
+     "description": "The S3 URI of the import source."
+    }
+   }
+  },
+  "v1beta1S3SourceAccessKey": {
+   "type": "object",
+   "required": [
+    "id",
+    "secret"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The access key ID for accessing the S3 source."
+    },
+    "secret": {
+     "type": "string",
+     "description": "The secret access key for accessing the S3 source."
+    }
+   }
+  },
+  "v1beta1S3Target": {
+   "type": "object",
+   "required": [
+    "authType"
+   ],
+   "properties": {
+    "accessKey": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1S3TargetAccessKey"
+      }
+     ],
+     "description": "The AWS access key credentials used for access."
+    },
+    "authType": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/v1beta1ExportS3AuthTypeEnum"
+      }
+     ],
+     "description": "The authentication method for accessing the S3 bucket."
+    },
+    "roleArn": {
+     "type": "string",
+     "description": "The AWS IAM role ARN used for access."
+    },
+    "uri": {
+     "type": "string",
+     "description": "The S3 URI of the export target."
+    }
+   }
+  },
+  "v1beta1S3TargetAccessKey": {
+   "type": "object",
+   "required": [
+    "id",
+    "secret"
+   ],
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "The access key ID for accessing the S3 bucket."
+    },
+    "secret": {
+     "type": "string",
+     "description": "The secret access key for accessing the S3 bucket."
+    }
+   }
+  }
+ }
+}

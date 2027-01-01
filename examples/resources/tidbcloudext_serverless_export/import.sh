@@ -1,0 +1,1 @@
+terraform import tidbcloudext_serverless_export.example CLUSTER_ID/EXPORT_ID
