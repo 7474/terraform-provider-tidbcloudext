@@ -33,7 +33,7 @@ API のオペレーションは次のように対応付けています。
 ## 使い方
 
 > [!IMPORTANT]
-> Terraform Registry には登録していません。先に [INSTALL.md](INSTALL.md) の手順でプロバイダを配置してください。
+> Terraform Registry には登録していません。先に [INSTALL.md](INSTALL.md) の手順で取得元を設定してください。
 
 ```terraform
 terraform {
