@@ -22,6 +22,8 @@
   - 仕様をフィールドの一覧に変換します。
 - `internal/client`
   - Digest 認証、リトライ、エラーの解釈を行う HTTP クライアントです。
+- `internal/mirror`
+  - GitHub Releases から、ネットワークミラーの索引を作ります。
 - `internal/provider`
   - `resources_*.go`、`data_sources.go`、`actions.go` は、API のオペレーションによる定義です。
   - `attribute.go` と `schema.go` は、フィールドから Terraform のスキーマを作ります。
@@ -82,11 +84,18 @@ make update-api
 
 ## リリース
 
-`v` で始まるタグを push すると、GitHub Actions が配布物をビルドし、GitHub Releases に公開します。
+`v` で始まるタグを push すると、GitHub Actions が配布物をビルドし、GitHub Releases に公開します。続けて、利用者が `terraform init` で取得するための索引を `gh-pages` ブランチに書き出します。
 
 - `CHANGELOG.md` を更新してからタグを付けます。
 - 最初の番号は `v0.0.1` 以降にします。
   - Terraform は `0.0.0` を有効なバージョンとして扱いません。
+
+索引は GitHub Pages で公開します。
+
+- 最初のリリースの後に、リポジトリの設定で Pages を有効にします。
+  - 公開元に `gh-pages` ブランチの `/ (root)` を選びます。
+- リリースを変更または削除したときは、`Mirror` ワークフローを手動で実行して索引を作り直します。
+- `gh-pages` ブランチは毎回上書きされるので、手で編集しません。
 
 配布物の署名は省略できます。
 
