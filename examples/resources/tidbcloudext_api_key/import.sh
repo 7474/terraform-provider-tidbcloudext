@@ -1,0 +1,1 @@
+terraform import tidbcloudext_api_key.example ACCESS_KEY

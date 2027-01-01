@@ -1,0 +1,1 @@
+terraform import tidbcloudext_serverless_cluster.example CLUSTER_ID

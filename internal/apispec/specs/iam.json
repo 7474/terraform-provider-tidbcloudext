@@ -1,0 +1,874 @@
+{
+ "host": "iam.tidbapi.com",
+ "basePath": "/v1beta1",
+ "paths": {
+  "/apikeys": {
+   "get": {
+    "summary": "List API keys",
+    "description": "Lists all API keys.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "projectId",
+      "schema": {
+       "type": "integer",
+       "description": "The ID of the project. If not specified, the project ID of the default project is used."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The pagination token received from a previous [List API keys](#tag/API-Key/paths/~1apikeys/get) request. Use this token to retrieve the next page of results."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "description": "The maximum number of API keys to return. If not specified, at most 100 API keys will be returned."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/api.OpenApiListApiKeyRsp"
+    }
+   },
+   "post": {
+    "summary": "Create a new API key",
+    "description": "Creates a new API key with the specified permissions and configuration.",
+    "parameters": [
+     {
+      "in": "body",
+      "name": "apiKey",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/api.OpenApiCreateApiKeyReq"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/api.OpenApiApiKey"
+    }
+   }
+  },
+  "/apikeys/{accessKey}": {
+   "delete": {
+    "summary": "Delete an API key",
+    "description": "Deletes an API key.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "accessKey",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The access key of the API key to delete."
+      }
+     }
+    ]
+   },
+   "get": {
+    "summary": "Get an API key",
+    "description": "Retrieves the details of a specific API key using its `accessKey`.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "accessKey",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The access key of the API key."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/api.OpenApiApiKey"
+    }
+   },
+   "patch": {
+    "summary": "Update an API key",
+    "description": "Updates an API key by modifying the specified fields.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "accessKey",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The access key of the API key to update."
+      }
+     },
+     {
+      "in": "body",
+      "name": "apiKey",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/api.OpenApiUpdateApiKeyReq"
+      }
+     }
+    ]
+   }
+  },
+  "/auditLogs": {
+   "get": {
+    "summary": "List audit logs",
+    "description": "Lists all console audit logs for your organization. This endpoint helps you track various behaviors and operations of users on the [TiDB Cloud console](https://tidbcloud.com/). You can filter results by time range, event type, or keyword.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The pagination token received from a previous [List audit logs](#tag/Audit-Log/paths/~1auditLogs/get) request. Use this token to retrieve the next page of results."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "description": "The maximum number of audit logs to return. If not specified, at most 100 audit logs will be returned.",
+       "default": "100",
+       "minimum": 1,
+       "maximum": 100
+      }
+     },
+     {
+      "in": "query",
+      "name": "startTime",
+      "schema": {
+       "type": "string",
+       "format": "date-time",
+       "description": "Filters the results to include only audit logs created on or after this timestamp, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format."
+      }
+     },
+     {
+      "in": "query",
+      "name": "endTime",
+      "schema": {
+       "type": "string",
+       "format": "date-time",
+       "description": "Filters the results to include only audit logs created before or at this timestamp, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format."
+      }
+     },
+     {
+      "in": "query",
+      "name": "auditEventTypes",
+      "schema": {
+       "type": "string",
+       "description": "Filters the results by specific event types. For more information, see [Console audit event types](https://docs.pingcap.com/tidbcloud/tidb-cloud-console-auditing/#console-audit-event-types)."
+      }
+     },
+     {
+      "in": "query",
+      "name": "keyword",
+      "schema": {
+       "type": "string",
+       "description": "Filters results to include only audit logs that contain the specified search term."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/controller.queryAuditLogRsp"
+    }
+   }
+  },
+  "/members": {
+   "get": {
+    "summary": "List members",
+    "description": "Lists all members in your organization. You can filter the results by email address, role, status, project ID, or instance ID.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "description": "The maximum number of members to return. If not specified, at most 100 members will be returned."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The pagination token received from a previous `List members` request. Use this token to retrieve the next page of results.\n\n**Note**: When paginating, all other parameters must match the original request."
+      }
+     },
+     {
+      "in": "query",
+      "name": "email",
+      "schema": {
+       "type": "string",
+       "description": "Filters the results by email address. Only members whose email matches the specified value are returned."
+      }
+     },
+     {
+      "in": "query",
+      "name": "roles",
+      "schema": {
+       "type": "array",
+       "description": "Filters the results by one or more roles. Only members assigned any of the specified roles are returned.\n\nTo specify multiple roles, repeat the `roles` parameter for each value. For example, `?roles=org:owner&roles=org:member`.",
+       "items": {
+        "type": "string",
+        "enum": [
+         "org:owner",
+         "org:member",
+         "org:billing_admin",
+         "org:billing_viewer",
+         "org:audit_admin",
+         "project:owner",
+         "project:dev",
+         "project:readonly",
+         "project:ctl_plane_viewer",
+         "cluster:admin",
+         "cluster:viewer"
+        ]
+       }
+      }
+     },
+     {
+      "in": "query",
+      "name": "statuses",
+      "schema": {
+       "type": "array",
+       "description": "Filters the results by one or more member statuses. Only members in any of the specified statuses are returned.\n\nTo specify multiple statuses, repeat the `statuses` parameter for each value. For example, `?statuses=Active&statuses=Pending`.",
+       "items": {
+        "type": "string",
+        "enum": [
+         "Active",
+         "Pending"
+        ]
+       }
+      }
+     },
+     {
+      "in": "query",
+      "name": "orderBy",
+      "schema": {
+       "type": "string",
+       "description": "Specifies the sorting order of results. Use a supported field name, optionally followed by `asc` (ascending order) or `desc` (descending order). For example, `email desc`. By default, results are sorted in ascending order.\n\nSupported fields: `email`, `invite_time`, `login_time`.",
+       "enum": [
+        "email asc",
+        "email desc",
+        "invite_time asc",
+        "invite_time desc",
+        "login_time asc",
+        "login_time desc"
+       ]
+      }
+     },
+     {
+      "in": "query",
+      "name": "projectId",
+      "schema": {
+       "type": "string",
+       "description": "The ID of the project. If specified, only members assigned to the specified project are returned."
+      }
+     },
+     {
+      "in": "query",
+      "name": "instanceId",
+      "schema": {
+       "type": "string",
+       "description": "The ID of the TiDB Cloud Starter, Essential, or Premium instance. If specified, only members assigned to the specified instance are returned."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/api.OpenApiListUsersRsp"
+    }
+   },
+   "post": {
+    "summary": "Invite members",
+    "description": "Invites one or more users to your organization. You can also assign organization, project, and instance roles to the invited members in the same request.",
+    "parameters": [
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/api.OpenApiInviteUsersReq"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/api.OpenApiInviteUsersRsp"
+    }
+   }
+  },
+  "/members/batchUpdate": {
+   "post": {
+    "summary": "Batch update members",
+    "description": "Updates the organization, project, and instance roles of multiple members in a single request. You can update at most 100 members per request.",
+    "parameters": [
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/api.openApiBatchUpdateUsersReqDoc"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/api.OpenApiBatchUpdateUsersRsp"
+    }
+   }
+  },
+  "/members/{user_id}": {
+   "delete": {
+    "summary": "Delete a member",
+    "description": "Removes a member from your organization. The member loses all roles within the organization.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the member to remove from your organization."
+      }
+     }
+    ]
+   },
+   "patch": {
+    "summary": "Update a member",
+    "description": "Updates the organization, project, and instance roles of a member. Project roles and instance roles are fully replaced when provided in the request.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the member to update."
+      }
+     },
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/api.openApiUpdateUserReqDoc"
+      }
+     }
+    ]
+   }
+  },
+  "/members/{user_id}/resendInvitation": {
+   "post": {
+    "summary": "Resend an invitation",
+    "description": "Resends the invitation email to a user who has not yet accepted the invitation.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the member whose invitation email you want to resend."
+      }
+     }
+    ]
+   }
+  }
+ },
+ "definitions": {
+  "api.OpenApiApiKey": {
+   "type": "object",
+   "properties": {
+    "accessKey": {
+     "type": "string",
+     "description": "The access key of the API key."
+    },
+    "displayName": {
+     "type": "string",
+     "description": "The display name of the API key."
+    },
+    "name": {
+     "type": "string",
+     "description": "The name of the API key."
+    },
+    "role": {
+     "type": "string",
+     "description": "The role of the API key."
+    },
+    "secretKey": {
+     "type": "string",
+     "description": "The secret key of the API key."
+    }
+   }
+  },
+  "api.OpenApiBatchUpdateError": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string",
+     "description": "The error code returned when the member update failed."
+    },
+    "message": {
+     "type": "string",
+     "description": "The error message describing why the member update failed."
+    }
+   }
+  },
+  "api.OpenApiBatchUpdateUserResult": {
+   "type": "object",
+   "properties": {
+    "error": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/api.OpenApiBatchUpdateError"
+      }
+     ],
+     "description": "The error details when the member update failed. This field is empty when the update succeeded."
+    },
+    "success": {
+     "type": "boolean",
+     "description": "Indicates whether the member was updated successfully."
+    },
+    "userId": {
+     "type": "string",
+     "description": "The ID of the member."
+    }
+   }
+  },
+  "api.OpenApiBatchUpdateUsersRsp": {
+   "type": "object",
+   "properties": {
+    "results": {
+     "type": "array",
+     "description": "The list of update results, one for each member in the request.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiBatchUpdateUserResult"
+     }
+    }
+   }
+  },
+  "api.OpenApiCreateApiKeyReq": {
+   "type": "object",
+   "properties": {
+    "displayName": {
+     "type": "string",
+     "description": "The display name of API key."
+    },
+    "projectId": {
+     "type": "integer",
+     "description": "The ID of the project. If not specified, the project ID of the default project is used."
+    },
+    "role": {
+     "type": "string",
+     "description": "The role of API key.\n\n- If `projectId` is set to `0`, use an [organization role](https://docs.pingcap.com/tidbcloud/manage-user-access/#organization-roles):\n\n  - `org:owner`: indicates the `Organization Owner` role.\n\n  - `org:member`: indicates the `Organization Viewer` role.\n\n  - `org:billing_admin`: indicates the `Organization Billing Manager` role.\n\n  - `org:billing_viewer`: indicates the `Organization Billing Viewer` role.\n\n  - `org:audit_admin`: indicates the `Organization Console Audit Manager` role.\n\n- if `projectId` is not set to `0`, use a [project role](https://docs.pingcap.com/tidbcloud/manage-user-access/#project-roles):\n\n  - `project:owner`: indicates the `Project Owner` role.\n\n  - `project:dev`: indicates the `Project Data Access Read-Write` role.\n\n  - `project:readonly`: indicates the `Project Data Access Read-Only` role.\n\n  - `project:ctl_plane_viewer`: indicates the `Project Viewer` role."
+    }
+   }
+  },
+  "api.OpenApiInstanceRole": {
+   "type": "object",
+   "properties": {
+    "rbacRole": {
+     "type": "string",
+     "description": "The instance-level role assigned to the member.",
+     "enum": [
+      "cluster:admin",
+      "cluster:viewer"
+     ]
+    },
+    "scopeId": {
+     "type": "string",
+     "description": "The ID of the TiDB Cloud Starter, Essential, or Premium instance to which the role applies."
+    }
+   }
+  },
+  "api.OpenApiInviteUserResult": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "The email address of the invited member."
+    },
+    "userId": {
+     "type": "string",
+     "description": "The ID of the invited member."
+    }
+   }
+  },
+  "api.OpenApiInviteUsersReq": {
+   "type": "object",
+   "required": [
+    "emails",
+    "orgRole"
+   ],
+   "properties": {
+    "emails": {
+     "type": "array",
+     "description": "The email addresses of the users to invite.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "instanceRoles": {
+     "type": "array",
+     "description": "The instance-level roles to assign to the invited members.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiInstanceRole"
+     }
+    },
+    "orgRole": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/api.OpenApiOrgRole"
+      }
+     ],
+     "description": "The organization-level role to assign to the invited members."
+    },
+    "projectRoles": {
+     "type": "array",
+     "description": "The project-level roles to assign to the invited members.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiProjectRole"
+     }
+    }
+   }
+  },
+  "api.OpenApiInviteUsersRsp": {
+   "type": "object",
+   "properties": {
+    "message": {
+     "type": "string",
+     "description": "A human-readable message describing the result of the invitation."
+    },
+    "success": {
+     "type": "boolean",
+     "description": "Indicates whether the invitation was sent successfully."
+    },
+    "users": {
+     "type": "array",
+     "description": "The list of members that were invited.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiInviteUserResult"
+     }
+    }
+   }
+  },
+  "api.OpenApiListApiKeyRsp": {
+   "type": "object",
+   "properties": {
+    "apiKeys": {
+     "type": "array",
+     "description": "A list of API keys that match the query.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiApiKey"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results. Use this value as the `pageToken` parameter in the next request. This field is empty when there are no more pages."
+    }
+   }
+  },
+  "api.OpenApiListUsersRsp": {
+   "type": "object",
+   "properties": {
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results. Use this value as the `pageToken` parameter in the next request. This field is empty when there are no more pages."
+    },
+    "totalSize": {
+     "type": "integer",
+     "description": "The total number of members that match the query."
+    },
+    "users": {
+     "type": "array",
+     "description": "The list of members returned for the current page.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiUser"
+     }
+    }
+   }
+  },
+  "api.OpenApiOrgRole": {
+   "type": "object",
+   "properties": {
+    "rbacRole": {
+     "type": "string",
+     "description": "The organization-level role assigned to the member.",
+     "enum": [
+      "org:owner",
+      "org:member",
+      "org:billing_admin",
+      "org:billing_viewer",
+      "org:audit_admin"
+     ]
+    },
+    "scopeId": {
+     "type": "string",
+     "description": "The ID of the organization to which the role applies."
+    }
+   }
+  },
+  "api.OpenApiProjectRole": {
+   "type": "object",
+   "properties": {
+    "rbacRole": {
+     "type": "string",
+     "description": "The project-level role assigned to the member.",
+     "enum": [
+      "project:owner",
+      "project:dev",
+      "project:readonly",
+      "project:ctl_plane_viewer"
+     ]
+    },
+    "scopeId": {
+     "type": "string",
+     "description": "The ID of the project to which the role applies."
+    }
+   }
+  },
+  "api.OpenApiUpdateApiKeyReq": {
+   "type": "object",
+   "properties": {
+    "displayName": {
+     "type": "string",
+     "description": "The display name of the API key."
+    },
+    "projectId": {
+     "type": "integer",
+     "description": "The project to which the API key belongs. If not set, the API key belongs to org."
+    },
+    "role": {
+     "type": "string",
+     "description": "The role of API key.\n\n- If `projectId` is set to `0`, use an [organization role](https://docs.pingcap.com/tidbcloud/manage-user-access/#organization-roles):\n\n  - `org:owner`: indicates the `Organization Owner` role.\n\n  - `org:member`: indicates the `Organization Viewer` role.\n\n  - `org:billing_admin`: indicates the `Organization Billing Manager` role.\n\n  - `org:billing_viewer`: indicates the `Organization Billing Viewer` role.\n\n  - `org:audit_admin`: indicates the `Organization Console Audit Manager` role.\n\n- if `projectId` is not set to `0`, use a [project role](https://docs.pingcap.com/tidbcloud/manage-user-access/#project-roles):\n\n  - `project:owner`: indicates the `Project Owner` role.\n\n  - `project:dev`: indicates the `Project Data Access Read-Write` role.\n\n  - `project:readonly`: indicates the `Project Data Access Read-Only` role.\n\n  - `project:ctl_plane_viewer`: indicates the `Project Viewer` role."
+    }
+   }
+  },
+  "api.OpenApiUser": {
+   "type": "object",
+   "properties": {
+    "email": {
+     "type": "string",
+     "description": "The email address of the member."
+    },
+    "firstName": {
+     "type": "string",
+     "description": "The first name of the member."
+    },
+    "instanceRoles": {
+     "type": "array",
+     "description": "The instance-level roles assigned to the member.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiInstanceRole"
+     }
+    },
+    "inviteTime": {
+     "type": "string",
+     "description": "The timestamp when the member was invited, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format."
+    },
+    "lastLoginTime": {
+     "type": "string",
+     "description": "The timestamp when the member last logged in, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format."
+    },
+    "lastName": {
+     "type": "string",
+     "description": "The last name of the member."
+    },
+    "orgRole": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/api.OpenApiOrgRole"
+      }
+     ],
+     "description": "The organization-level role assigned to the member."
+    },
+    "projectRoles": {
+     "type": "array",
+     "description": "The project-level roles assigned to the member.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiProjectRole"
+     }
+    },
+    "status": {
+     "type": "string",
+     "description": "The current status of the member. `Active` indicates the member has accepted the invitation; `Pending` indicates the invitation has not yet been accepted."
+    },
+    "userId": {
+     "type": "string",
+     "description": "The ID of the member."
+    }
+   }
+  },
+  "api.openApiBatchUpdateUserEntryDoc": {
+   "type": "object",
+   "required": [
+    "userId"
+   ],
+   "properties": {
+    "instanceRoles": {
+     "type": "array",
+     "description": "The new instance-level roles to assign to the member. The existing instance roles are fully replaced when this field is provided.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiInstanceRole"
+     }
+    },
+    "orgRole": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/api.OpenApiOrgRole"
+      }
+     ],
+     "description": "The new organization-level role to assign to the member."
+    },
+    "projectRoles": {
+     "type": "array",
+     "description": "The new project-level roles to assign to the member. The existing project roles are fully replaced when this field is provided.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiProjectRole"
+     }
+    },
+    "userId": {
+     "type": "string",
+     "description": "The ID of the member to update."
+    }
+   }
+  },
+  "api.openApiBatchUpdateUsersReqDoc": {
+   "type": "object",
+   "properties": {
+    "users": {
+     "type": "array",
+     "description": "The list of members to update.",
+     "items": {
+      "$ref": "#/definitions/api.openApiBatchUpdateUserEntryDoc"
+     }
+    }
+   }
+  },
+  "api.openApiUpdateUserReqDoc": {
+   "type": "object",
+   "properties": {
+    "instanceRoles": {
+     "type": "array",
+     "description": "The new instance-level roles to assign to the member. The existing instance roles are fully replaced when this field is provided.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiInstanceRole"
+     }
+    },
+    "orgRole": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/api.OpenApiOrgRole"
+      }
+     ],
+     "description": "The new organization-level role to assign to the member."
+    },
+    "projectRoles": {
+     "type": "array",
+     "description": "The new project-level roles to assign to the member. The existing project roles are fully replaced when this field is provided.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiProjectRole"
+     }
+    }
+   }
+  },
+  "controller.orgAuditLog": {
+   "type": "object",
+   "properties": {
+    "clusterId": {
+     "type": "string",
+     "description": "The ID of the cluster associated with the audit event."
+    },
+    "clusterName": {
+     "type": "string",
+     "description": "The display name of the cluster."
+    },
+    "clusterType": {
+     "type": "string",
+     "description": "The plan of the cluster."
+    },
+    "details": {
+     "type": "string",
+     "description": "The additional details about the audit event."
+    },
+    "endTime": {
+     "type": "string",
+     "description": "The timestamp when the operation completed, in the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format."
+    },
+    "eventType": {
+     "type": "string",
+     "description": "The type of the audit event."
+    },
+    "id": {
+     "type": "string",
+     "description": "The ID of the audit event."
+    },
+    "operationEmail": {
+     "type": "string",
+     "description": "The email address of the user who performed the operation."
+    },
+    "operationId": {
+     "type": "string",
+     "description": "The ID of the operation that generated the audit event."
+    },
+    "operationIp": {
+     "type": "string",
+     "description": "The IP address from which the operation was performed."
+    },
+    "operationLoginMethod": {
+     "type": "string",
+     "description": "The authentication method used when the user signed in."
+    },
+    "operationType": {
+     "type": "string",
+     "description": "The type of the operation, indicating whether the operation was performed by a user or through the API."
+    },
+    "organizationId": {
+     "type": "string",
+     "description": "The ID of the organization in which the event occurred."
+    },
+    "organizationName": {
+     "type": "string",
+     "description": "The name of the organization."
+    },
+    "projectId": {
+     "type": "string",
+     "description": "The ID of the project associated with the event."
+    },
+    "projectName": {
+     "type": "string",
+     "description": "The name of the project."
+    },
+    "result": {
+     "type": "string",
+     "description": "The outcome of the operation, such as `Success` or `Failure`."
+    },
+    "tranceId": {
+     "type": "string",
+     "description": "A trace identifier used to correlate this audit event with related system logs."
+    }
+   }
+  },
+  "controller.queryAuditLogRsp": {
+   "type": "object",
+   "properties": {
+    "auditLogs": {
+     "type": "array",
+     "description": "A list of console audit logs that match the query.",
+     "items": {
+      "$ref": "#/definitions/controller.orgAuditLog"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results. Use this value as the `pageToken` parameter in the next request. This field is empty when there are no more pages."
+    },
+    "totalSize": {
+     "type": "integer",
+     "description": "The total number of console audit logs that match the query."
+    }
+   }
+  }
+ }
+}

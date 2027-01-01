@@ -1,0 +1,1 @@
+terraform import tidbcloudext_data_app_chat2query_settings.example DATA_APP_ID

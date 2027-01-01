@@ -1,0 +1,1 @@
+terraform import tidbcloudext_serverless_branch.example CLUSTER_ID/BRANCH_ID

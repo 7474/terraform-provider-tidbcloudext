@@ -1,0 +1,1 @@
+terraform import tidbcloudext_v1beta_cluster.example PROJECT_ID/CLUSTER_ID
