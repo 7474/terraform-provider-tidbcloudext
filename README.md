@@ -101,3 +101,9 @@ export TIDBCLOUD_PRIVATE_KEY=...
 ## 開発
 
 [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
+
+## ライセンス
+
+[Mozilla Public License 2.0](LICENSE) です。無保証で提供し、利用によって生じた損害の責任は負いません。
+
+`internal/apispec/specs` の API 仕様と、そこから生成した説明文は、PingCAP が公開している [TiDB Cloud API のドキュメント](https://docs.pingcap.com/api/tidb-cloud-api-overview/)に由来します。
