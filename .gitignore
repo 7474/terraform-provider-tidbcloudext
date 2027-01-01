@@ -1,0 +1,12 @@
+/dist/
+/terraform-provider-tidbcloudext
+*.test
+*.out
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+.DS_Store
+.idea/
+.vscode/

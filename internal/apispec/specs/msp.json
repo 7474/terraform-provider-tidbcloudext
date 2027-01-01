@@ -1,0 +1,461 @@
+{
+ "host": "msp.tidbapi.com",
+ "basePath": "/v1beta1/msp",
+ "paths": {
+  "/bills/{billedMonth}": {
+   "get": {
+    "summary": "Return MSP monthly bills",
+    "description": "This endpoint retrieves the bill for the given month of a specific MSP. You can query a bill up to 6 months prior to the current month. The bill is returned in JSON format.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "billedMonth",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The month of this bill happens for the specified organization. The format is YYYY-MM, for example, '2023-08'."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/forms.MspBills"
+    }
+   }
+  },
+  "/credits": {
+   "get": {
+    "summary": "Return credits applied to a specific MSP",
+    "description": "This endpoint retrieves the credits applied to a specific MSP.",
+    "response": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.MspCredit"
+     }
+    }
+   }
+  },
+  "/customerSignupUrl": {
+   "post": {
+    "summary": "Create a new signup URL for an MSP customer",
+    "description": "This endpoint creates a new signup URL for an MSP customer.",
+    "response": {
+     "$ref": "#/definitions/api.OpenApiMspCustomerSignupUrl"
+    }
+   }
+  },
+  "/discounts/": {
+   "get": {
+    "summary": "Return discounts applied to a specific MSP",
+    "description": "This endpoint retrieves the discount applied to a specific MSP.",
+    "response": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.MspDiscount"
+     }
+    }
+   }
+  },
+  "/mspCustomerBills/{billedMonth}/mspCustomers/{mspCustomerId}": {
+   "get": {
+    "summary": "Return monthly bills for a specific end customer of MSP",
+    "description": "This endpoint retrieves the bill for the given month of a specific end customer of MSP. You can query a bill up to 6 months prior to the current month. The bill is returned in JSON format.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "billedMonth",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The month of this bill happens for the specified organization. The format is YYYY-MM, for example, '2023-08'."
+      }
+     },
+     {
+      "in": "path",
+      "name": "mspCustomerId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "ID of the end customer of MSP."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/forms.BillsExplorer"
+    }
+   }
+  },
+  "/mspCustomers": {
+   "get": {
+    "summary": "Get a list of MSP customers",
+    "description": "This endpoint returns a list of MSP customers.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The page token of the next page."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "description": "The page size of the next page. If `pageSize` is set to 0, it returns all MSP customers in one page."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/api.OpenApiListMspCustomerRsp"
+    }
+   }
+  },
+  "/mspCustomers/{customerOrgId}": {
+   "get": {
+    "summary": "Retrieve a single MSP customer",
+    "description": "This endpoint retrieves a single MSP customer by their customer org ID.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "customerOrgId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The MSP customer org ID."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/api.OpenApiMspCustomer"
+    }
+   }
+  }
+ },
+ "definitions": {
+  "api.OpenApiListMspCustomerRsp": {
+   "type": "object",
+   "properties": {
+    "mspCustomers": {
+     "type": "array",
+     "description": "The list of matching MSP Customers.",
+     "items": {
+      "$ref": "#/definitions/api.OpenApiMspCustomer"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "`next_page_token` can be sent in a subsequent call to fetch more results"
+    }
+   }
+  },
+  "api.OpenApiMspCustomer": {
+   "type": "object",
+   "properties": {
+    "effectedTime": {
+     "type": "string",
+     "description": "The effected time of the MSP customer."
+    },
+    "email": {
+     "type": "string",
+     "description": "The email of the MSP customer."
+    },
+    "expiredTime": {
+     "type": "string",
+     "description": "The expired time of the MSP customer."
+    },
+    "id": {
+     "type": "string",
+     "description": "The ID of the MSP customer."
+    },
+    "orgId": {
+     "type": "string",
+     "description": "The ID of the MSP customer."
+    },
+    "orgName": {
+     "type": "string",
+     "description": "The org name of the MSP customer."
+    },
+    "state": {
+     "type": "string",
+     "description": "The state of the MSP customer."
+    }
+   }
+  },
+  "api.OpenApiMspCustomerSignupUrl": {
+   "type": "object",
+   "properties": {
+    "customerSignupUrl": {
+     "type": "string",
+     "description": "The signup URL of the MSP customer."
+    },
+    "expiredAt": {
+     "type": "string",
+     "description": "The expired time of the MSP customer signup url."
+    }
+   }
+  },
+  "forms.BillsExplorer": {
+   "type": "object",
+   "properties": {
+    "overview": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/forms.BillsOverview"
+      }
+     ],
+     "description": "The overall information for a bill in the specified organization."
+    },
+    "summaryByProject": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/forms.SummaryByProject"
+      }
+     ],
+     "description": "A breakdown of the bill by project."
+    },
+    "summaryByService": {
+     "type": "array",
+     "description": "A breakdown of the bill by service.",
+     "items": {
+      "$ref": "#/definitions/forms.BillsServiceCosts"
+     }
+    }
+   }
+  },
+  "forms.BillsOtherName": {
+   "type": "object",
+   "properties": {
+    "chargeName": {
+     "type": "string"
+    },
+    "credits": {
+     "type": "number",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "discounts": {
+     "type": "number",
+     "description": "Total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "runningTotal": {
+     "type": "number",
+     "description": "The sum of services that the specified organization consumed in the period during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "totalCost": {
+     "type": "number",
+     "description": "The total amount that the specified organization should pay toward this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.BillsOverview": {
+   "type": "object",
+   "properties": {
+    "billedMonth": {
+     "type": "string",
+     "description": "The month in which this bill is generated for the specified organization."
+    },
+    "credits": {
+     "type": "number",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "discounts": {
+     "type": "number",
+     "description": "Total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "runningTotal": {
+     "type": "number",
+     "description": "The sum of services that the specified organization consumed in the period during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "totalCost": {
+     "type": "number",
+     "description": "The total amount that the specified organization should pay toward this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.BillsProjects": {
+   "type": "object",
+   "properties": {
+    "credits": {
+     "type": "number",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "discounts": {
+     "type": "number",
+     "description": "Total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "projectName": {
+     "type": "string",
+     "description": "The name of a project in the specified organization."
+    },
+    "runningTotal": {
+     "type": "number",
+     "description": "The sum of services that the specified organization consumed in the period during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "totalCost": {
+     "type": "number",
+     "description": "The total amount that the specified organization should pay toward this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.BillsServiceCosts": {
+   "type": "object",
+   "properties": {
+    "credits": {
+     "type": "number",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "discounts": {
+     "type": "number",
+     "description": "Total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "runningTotal": {
+     "type": "number",
+     "description": "The sum of services that the specified organization consumed in the period during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "serviceCosts": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.BillsServiceCosts"
+     }
+    },
+    "serviceName": {
+     "type": "string",
+     "description": "The name of services provided by TiDB Cloud."
+    },
+    "totalCost": {
+     "type": "number",
+     "description": "The total amount that the specified organization should pay toward this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.MspBills": {
+   "type": "object",
+   "properties": {
+    "overview": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/forms.BillsOverview"
+      }
+     ],
+     "description": "The overall information for a bill in the specified organization."
+    },
+    "summaryByCustomer": {
+     "type": "array",
+     "description": "Month of bills happens to a specific MSP.",
+     "items": {
+      "$ref": "#/definitions/forms.SummaryByCustomer"
+     }
+    },
+    "summaryByService": {
+     "type": "array",
+     "description": "A breakdown of the bill by service.",
+     "items": {
+      "$ref": "#/definitions/forms.BillsServiceCosts"
+     }
+    }
+   }
+  },
+  "forms.MspCredit": {
+   "type": "object",
+   "properties": {
+    "credit": {
+     "type": "number",
+     "description": "The total amount of credit."
+    },
+    "creditCode": {
+     "type": "string",
+     "description": "The code of a credit."
+    },
+    "expiryDate": {
+     "type": "string",
+     "description": "Expired date of a credit."
+    },
+    "remainingCredit": {
+     "type": "number",
+     "description": "The remaining amount of a credit."
+    },
+    "services": {
+     "type": "string",
+     "description": "The service to which a credit is applicable."
+    },
+    "startDate": {
+     "type": "string",
+     "description": "Effective start date of a credit."
+    },
+    "status": {
+     "type": "string",
+     "description": "The status of a credit."
+    }
+   }
+  },
+  "forms.MspDiscount": {
+   "type": "object",
+   "properties": {
+    "description": {
+     "type": "string",
+     "description": "The description of a discount."
+    },
+    "discountCode": {
+     "type": "string",
+     "description": "The code of a discount."
+    },
+    "expiryDate": {
+     "type": "string",
+     "description": "Expired date of a credit."
+    },
+    "percentageDiscount": {
+     "type": "string",
+     "description": "The percentage is deducted from the original price. For example, a 20% discount on a $100 item would result in a discounted price of $80."
+    },
+    "services": {
+     "type": "string",
+     "description": "The service to which a discount is applicable."
+    },
+    "startDate": {
+     "type": "string",
+     "description": "Effective start date of a credit."
+    },
+    "status": {
+     "type": "string",
+     "description": "The status of a discount."
+    }
+   }
+  },
+  "forms.SummaryByCustomer": {
+   "type": "object",
+   "properties": {
+    "customerID": {
+     "type": "integer",
+     "description": "The Organization ID of MSP"
+    },
+    "mspCustomerBills": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/forms.BillsExplorer"
+      }
+     ],
+     "description": "The bill generated for a specific MSP customer in the specified month."
+    }
+   }
+  },
+  "forms.SummaryByProject": {
+   "type": "object",
+   "properties": {
+    "otherCharges": {
+     "type": "array",
+     "description": "These charges occur not only within a project but also across the entire organization.",
+     "items": {
+      "$ref": "#/definitions/forms.BillsOtherName"
+     }
+    },
+    "projects": {
+     "type": "array",
+     "description": "The projects in the specified organization.",
+     "items": {
+      "$ref": "#/definitions/forms.BillsProjects"
+     }
+    }
+   }
+  }
+ }
+}

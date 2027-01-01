@@ -1,0 +1,1 @@
+terraform import tidbcloudext_dedicated_changefeed.example CHANGEFEED_ID

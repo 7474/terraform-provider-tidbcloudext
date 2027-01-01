@@ -1,0 +1,1 @@
+terraform import tidbcloudext_project_aws_cmek.example PROJECT_ID

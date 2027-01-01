@@ -1,0 +1,1 @@
+terraform import tidbcloudext_project.example PROJECT_ID

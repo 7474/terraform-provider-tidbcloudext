@@ -1,0 +1,1 @@
+terraform import tidbcloudext_dedicated_integration.example CLUSTER_ID/INTEGRATION_ID

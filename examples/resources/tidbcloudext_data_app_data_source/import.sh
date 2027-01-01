@@ -1,0 +1,1 @@
+terraform import tidbcloudext_data_app_data_source.example DATA_APP_ID/CLUSTER_ID

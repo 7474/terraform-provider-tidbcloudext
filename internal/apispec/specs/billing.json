@@ -1,0 +1,574 @@
+{
+ "host": "billing.tidbapi.com",
+ "basePath": "/v1beta1",
+ "paths": {
+  "/bills/{billedMonth}": {
+   "get": {
+    "summary": "Return organization monthly bills",
+    "description": "This endpoint retrieves the bill for the given month of a specific organization. You can query a bill up to 6 months prior to the current month. The bill is returned in JSON format.To use this resource, the requesting API Key must have the Organization Billing Admin or Organization Owner role.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "billedMonth",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The month of this bill happens for the specified organization, format is YYYY-MM, for example '2023-08'."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/forms.BillsExplorer"
+    }
+   }
+  },
+  "/billsCostExplorer": {
+   "post": {
+    "summary": "Return the usage details according to a cost explorer query",
+    "description": "This endpoint executes a cost explorer query and returns the usage details. Cost Explorer query:",
+    "parameters": [
+     {
+      "in": "body",
+      "name": "args",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/forms.TrendsInput"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/forms.BillsCostExplorer"
+    }
+   }
+  },
+  "/billsCostExplorer/args": {
+   "get": {
+    "summary": "Return basic info of a specific organization, which contains the key info to execute a cost explorer query",
+    "description": "This endpoint retrieves the basic info for a specific organization, including service info, cloud provider info, project info, and cluster info.",
+    "response": {
+     "$ref": "#/definitions/forms.TrendsArgs"
+    }
+   }
+  },
+  "/billsDetails/{billedMonth}": {
+   "get": {
+    "summary": "Return the monthly bill of the organization with daily usage details",
+    "description": "This endpoint retrieves the bill for the given month of a specific organization with daily usage details. You can query a bill up to 6 months prior to the current month. The bill is returned in JSON format. To use this resource, the requesting API Key must have the Organization Billing Admin or Organization Owner role.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "billedMonth",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The month of this bill happens for the specified organization. The format is `YYYY-MM`, for example '2024-05'."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/forms.BillsDetails"
+    }
+   }
+  }
+ },
+ "definitions": {
+  "forms.BillsCostExplorer": {
+   "type": "object",
+   "properties": {
+    "credits": {
+     "type": "string",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "discounts": {
+     "type": "string",
+     "description": "The total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "elements": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.BillsCostExplorerElements"
+     }
+    },
+    "runningTotal": {
+     "type": "string",
+     "description": "The sum of services that the specified organization has consumed during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "totalCost": {
+     "type": "string",
+     "description": "The total amount that the specified organization should pay for this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.BillsCostExplorerBreakdown": {
+   "type": "object",
+   "properties": {
+    "billedDate": {
+     "type": "string"
+    },
+    "credits": {
+     "type": "string",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "detailKey": {
+     "type": "string"
+    },
+    "detailName": {
+     "type": "string"
+    },
+    "discounts": {
+     "type": "string",
+     "description": "The total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "runningTotal": {
+     "type": "string",
+     "description": "The sum of services that the specified organization has consumed during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "totalCost": {
+     "type": "string",
+     "description": "The total amount that the specified organization should pay for this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.BillsCostExplorerElements": {
+   "type": "object",
+   "properties": {
+    "billedDate": {
+     "type": "string"
+    },
+    "breakdown": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.BillsCostExplorerBreakdown"
+     }
+    },
+    "credits": {
+     "type": "string",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "discounts": {
+     "type": "string",
+     "description": "The total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "runningTotal": {
+     "type": "string",
+     "description": "The sum of services that the specified organization has consumed during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "totalCost": {
+     "type": "string",
+     "description": "The total amount that the specified organization should pay for this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.BillsDetail": {
+   "type": "object",
+   "properties": {
+    "billedDate": {
+     "type": "string",
+     "description": "The date when this bill happens."
+    },
+    "clusterName": {
+     "type": "string",
+     "description": "Name of the cluster."
+    },
+    "credits": {
+     "type": "string",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "discounts": {
+     "type": "string",
+     "description": "The total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "projectName": {
+     "type": "string",
+     "description": "Name of the project."
+    },
+    "runningTotal": {
+     "type": "string",
+     "description": "The sum of services that the specified organization has consumed during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "servicePathName": {
+     "type": "string",
+     "description": "Name of the service."
+    },
+    "totalCost": {
+     "type": "string",
+     "description": "The total amount that the specified organization should pay for this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.BillsDetails": {
+   "type": "object",
+   "properties": {
+    "details": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.BillsDetail"
+     }
+    }
+   }
+  },
+  "forms.BillsExplorer": {
+   "type": "object",
+   "properties": {
+    "overview": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/forms.BillsOverview"
+      }
+     ],
+     "description": "The overall information for a bill in the specified organization."
+    },
+    "summaryByProject": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/forms.SummaryByProject"
+      }
+     ],
+     "description": "A breakdown of the bill by project."
+    },
+    "summaryByService": {
+     "type": "array",
+     "description": "A breakdown of the bill by service.",
+     "items": {
+      "$ref": "#/definitions/forms.BillsServiceCosts"
+     }
+    }
+   }
+  },
+  "forms.BillsOtherName": {
+   "type": "object",
+   "properties": {
+    "chargeName": {
+     "type": "string"
+    },
+    "credits": {
+     "type": "string",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "discounts": {
+     "type": "string",
+     "description": "The total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "runningTotal": {
+     "type": "string",
+     "description": "The sum of services that the specified organization has consumed during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "totalCost": {
+     "type": "string",
+     "description": "The total amount that the specified organization should pay for this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.BillsOverview": {
+   "type": "object",
+   "properties": {
+    "billedMonth": {
+     "type": "string",
+     "description": "The month in which this bill is generated for the specified organization."
+    },
+    "credits": {
+     "type": "string",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "discounts": {
+     "type": "string",
+     "description": "The total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "runningTotal": {
+     "type": "string",
+     "description": "The sum of services that the specified organization has consumed during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "totalCost": {
+     "type": "string",
+     "description": "The total amount that the specified organization should pay for this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.BillsProjects": {
+   "type": "object",
+   "properties": {
+    "credits": {
+     "type": "string",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "discounts": {
+     "type": "string",
+     "description": "The total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "projectName": {
+     "type": "string",
+     "description": "The name of a project in the specified organization."
+    },
+    "runningTotal": {
+     "type": "string",
+     "description": "The sum of services that the specified organization has consumed during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "totalCost": {
+     "type": "string",
+     "description": "The total amount that the specified organization should pay for this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.BillsServiceCosts": {
+   "type": "object",
+   "properties": {
+    "credits": {
+     "type": "string",
+     "description": "The total credits held by the organization in this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "discounts": {
+     "type": "string",
+     "description": "The total amount of discounts applied to this bill. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "runningTotal": {
+     "type": "string",
+     "description": "The sum of services that the specified organization has consumed during this bill period. The value of this field is expressed in cents (100ths of one US Dollar)."
+    },
+    "serviceCosts": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.BillsServiceCosts"
+     }
+    },
+    "serviceName": {
+     "type": "string",
+     "description": "The name of services provided by TiDB Cloud."
+    },
+    "totalCost": {
+     "type": "string",
+     "description": "The total amount that the specified organization should pay for this bill. The value of this field is expressed in cents (100ths of one US Dollar).\n`total_cost` = `running_total` - `discounts` - `credits`."
+    }
+   }
+  },
+  "forms.ClusterOpenAPI": {
+   "type": "object",
+   "properties": {
+    "ProjectID": {
+     "type": "string"
+    },
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "regionName": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string"
+    }
+   }
+  },
+  "forms.CostExplorerProvider": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Name of Cloud provider."
+    },
+    "regions": {
+     "type": "array",
+     "description": "Name of region.",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "forms.CostExplorerService": {
+   "type": "object",
+   "properties": {
+    "category": {
+     "type": "string",
+     "description": "2nd level of service."
+    },
+    "component": {
+     "type": "string",
+     "description": "3rd level of service."
+    },
+    "product": {
+     "type": "string",
+     "description": "1st level of service."
+    },
+    "service": {
+     "type": "string"
+    }
+   }
+  },
+  "forms.CostExplorerTrendsBreakdownKey": {
+   "type": "string",
+   "enum": [
+    "service",
+    "product",
+    "project",
+    "cluster",
+    "provider",
+    "region"
+   ]
+  },
+  "forms.CostExplorerTrendsTimeGroup": {
+   "type": "string",
+   "enum": [
+    "day",
+    "month",
+    "total"
+   ]
+  },
+  "forms.Groups": {
+   "type": "object",
+   "properties": {
+    "groupBy": {
+     "type": "array",
+     "description": "Group cost explorer query results by category. The category includes:\n 1. \"service\": Group query results by service type\n 2. \"product\": Group query results by product type (TiDB Dedicated, TiDB Cloud Starter, or TiDB Cloud Essential)\n 3. \"project\": Group query results by Project IDs\n 4. \"cluster\": Group query results by Cluster IDs\n 5. \"provider\": Group query results by Cloud Provider\n 6. \"region\": Group query results by cloud provider region",
+     "items": {
+      "$ref": "#/definitions/forms.CostExplorerTrendsBreakdownKey"
+     }
+    },
+    "timeGranularity": {
+     "allOf": [
+      {
+       "$ref": "#/definitions/forms.CostExplorerTrendsTimeGroup"
+      }
+     ],
+     "description": "Time Granularity determines how the cost explorer query results are organized daily, monthly, or in total.\n 1. \"day\": Query results are organized daily\n 2. \"month\": Query results are organized monthly\n 3. \"total\": Query results are organized in total"
+    }
+   }
+  },
+  "forms.ProjectOpenAPI": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "status": {
+     "type": "string"
+    }
+   }
+  },
+  "forms.Provider": {
+   "type": "object",
+   "properties": {
+    "name": {
+     "type": "string",
+     "description": "Name of the cloud provider"
+    },
+    "regions": {
+     "type": "array",
+     "description": "Name of the region",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "forms.SummaryByProject": {
+   "type": "object",
+   "properties": {
+    "otherCharges": {
+     "type": "array",
+     "description": "These charges occur not only within a project but also across the entire organization.",
+     "items": {
+      "$ref": "#/definitions/forms.BillsOtherName"
+     }
+    },
+    "projects": {
+     "type": "array",
+     "description": "The projects in the specified organization.",
+     "items": {
+      "$ref": "#/definitions/forms.BillsProjects"
+     }
+    }
+   }
+  },
+  "forms.TimeRange": {
+   "type": "object",
+   "properties": {
+    "endDate": {
+     "type": "string",
+     "description": "End date of the time range."
+    },
+    "startDate": {
+     "type": "string",
+     "description": "Start date of the time range."
+    }
+   }
+  },
+  "forms.TrendsArgs": {
+   "type": "object",
+   "properties": {
+    "clusters": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.ClusterOpenAPI"
+     }
+    },
+    "projects": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.ProjectOpenAPI"
+     }
+    },
+    "providers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.Provider"
+     }
+    },
+    "services": {
+     "type": "array",
+     "description": "The Identifier of TiDB Cloud services consists of 3 levels. For example, \"service\": \"TiDB Dedicated - Node Compute - TiFlash\" consists of the following 3 levels.",
+     "items": {
+      "$ref": "#/definitions/forms.CostExplorerService"
+     }
+    }
+   }
+  },
+  "forms.TrendsFilter": {
+   "type": "object",
+   "properties": {
+    "clusters": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "projects": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "providers": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.CostExplorerProvider"
+     }
+    },
+    "services": {
+     "type": "array",
+     "items": {
+      "$ref": "#/definitions/forms.CostExplorerService"
+     }
+    },
+    "timeRange": {
+     "$ref": "#/definitions/forms.TimeRange"
+    }
+   }
+  },
+  "forms.TrendsInput": {
+   "type": "object",
+   "properties": {
+    "filter": {
+     "$ref": "#/definitions/forms.TrendsFilter"
+    },
+    "groups": {
+     "$ref": "#/definitions/forms.Groups"
+    }
+   }
+  }
+ }
+}

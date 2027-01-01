@@ -1,0 +1,2820 @@
+{
+ "host": "api.tidbcloud.com",
+ "paths": {
+  "/api/v1beta/clusters/provider/regions": {
+   "get": {
+    "summary": "List the cloud providers, regions and available specifications.",
+    "response": {
+     "type": "object",
+     "description": "GetProviderRegionsResp is the response for getting provider regions.",
+     "properties": {
+      "items": {
+       "type": "array",
+       "format": "array",
+       "description": "Items of provider regions.",
+       "items": {
+        "type": "object",
+        "description": "ListProviderRegionsItem is the item of provider regions.",
+        "properties": {
+         "cloud_provider": {
+          "type": "string",
+          "format": "string",
+          "description": "The cloud provider on which your TiDB cluster is hosted.\n- `\"AWS\"`: the Amazon Web Services cloud provider\n- `\"GCP\"`: the Google Cloud cloud provider",
+          "enum": [
+           "AWS",
+           "GCP"
+          ]
+         },
+         "cluster_type": {
+          "type": "string",
+          "format": "enum",
+          "description": "The cluster type.\n- `\"DEVELOPER\"`: a [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/select-cluster-tier/#tidb-cloud-serverless) cluster\n- `\"DEDICATED\"`: a [TiDB Cloud Dedicated](https://docs.pingcap.com/tidbcloud/select-cluster-tier#tidb-cloud-dedicated) cluster.",
+          "enum": [
+           "DEDICATED",
+           "DEVELOPER"
+          ]
+         },
+         "region": {
+          "type": "string",
+          "description": "The region in which your TiDB cluster is hosted.\n\nFor the detailed information on each region, refer to the documentation of the corresponding cloud provider ([AWS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html) | [GCP](https://cloud.google.com/about/locations#americas)).\n\nFor example, `\"us-west-2\"` refers to Oregon for AWS."
+         },
+         "tidb": {
+          "type": "array",
+          "description": "The list of TiDB specifications in the region.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "node_quantity_range": {
+             "type": "object",
+             "description": "The range and step of node quantity of the TiDB component in the cluster.",
+             "properties": {
+              "min": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The minimum node quantity of the component in the cluster."
+              },
+              "step": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The step of node quantity of the component in the cluster."
+              }
+             }
+            },
+            "node_size": {
+             "type": "string",
+             "description": "The size of the TiDB component in the cluster."
+            }
+           }
+          }
+         },
+         "tiflash": {
+          "type": "array",
+          "description": "The list of TiFlash specifications in the region.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "node_quantity_range": {
+             "type": "object",
+             "description": "The range and step of node quantity of the TiFlash component in the cluster.",
+             "properties": {
+              "min": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The minimum node quantity of the component in the cluster."
+              },
+              "step": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The step of node quantity of the component in the cluster."
+              }
+             }
+            },
+            "node_size": {
+             "type": "string",
+             "description": "The size of the TiFlash component in the cluster."
+            },
+            "storage_size_gib_range": {
+             "type": "object",
+             "description": "The storage size range for each node of the TiFlash component in the cluster.",
+             "properties": {
+              "max": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The maximum storage size for each node of the component in the cluster."
+              },
+              "min": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The minimum storage size for each node of the component in the cluster."
+              }
+             }
+            }
+           }
+          }
+         },
+         "tikv": {
+          "type": "array",
+          "description": "The list of TiKV specifications in the region.",
+          "items": {
+           "type": "object",
+           "properties": {
+            "node_quantity_range": {
+             "type": "object",
+             "description": "The range and step of node quantity of the TiKV component in the cluster.",
+             "properties": {
+              "min": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The minimum node quantity of the component in the cluster."
+              },
+              "step": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The step of node quantity of the component in the cluster."
+              }
+             }
+            },
+            "node_size": {
+             "type": "string",
+             "description": "The size of the TiKV component in the cluster."
+            },
+            "storage_size_gib_range": {
+             "type": "object",
+             "description": "The storage size range for each node of the TiKV component in the cluster.",
+             "properties": {
+              "max": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The maximum storage size for each node of the component in the cluster."
+              },
+              "min": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The minimum storage size for each node of the component in the cluster."
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1beta/projects": {
+   "get": {
+    "summary": "List all accessible projects.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "page",
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "description": "The number of pages.",
+       "default": 1
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "description": "The size of a page.",
+       "default": 10
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "GetProjectsResp is the response for getting accessible projects.",
+     "required": [
+      "total",
+      "items"
+     ],
+     "properties": {
+      "items": {
+       "type": "array",
+       "description": "The items of accessible projects.",
+       "items": {
+        "type": "object",
+        "description": "ListProjectItem is the item of projects.",
+        "properties": {
+         "aws_cmek_enabled": {
+          "type": "boolean",
+          "description": "Flag that indicates whether to enable AWS Customer-Managed Encryption Keys (CMEK). For more information, see [Encryption at Rest using CMEK](https://docs.pingcap.com/tidbcloud/tidb-cloud-encrypt-cmek).\n\n**Note:** Currently, this feature is only available upon request. If you need to try out this feature, contact [support](https://docs.pingcap.com/tidbcloud/tidb-cloud-support).",
+          "default": false
+         },
+         "cluster_count": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The number of TiDB Cloud clusters deployed in the project."
+         },
+         "create_timestamp": {
+          "type": "string",
+          "format": "timestamp",
+          "description": "The creation time of the cluster in Unix timestamp seconds (epoch time)."
+         },
+         "id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "The ID of the project."
+         },
+         "name": {
+          "type": "string",
+          "description": "The name of the project."
+         },
+         "org_id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "The ID of the TiDB Cloud organization to which the project belongs."
+         },
+         "type": {
+          "type": "string",
+          "description": "The type of the project. For more information, see [Project Migration FAQ for TiDB X Instances](https://docs.pingcap.com/tidbcloud/tidbx-instance-move-faq/?plan=starter#what-project-types-are-available-in-tidb-cloud). Possible values are:\n- `dedicated`: a project for TiDB Cloud Dedicated clusters.\n- `tidbx`: a project for TiDB X instances.\n- `tidbx_virtual`: a virtual project for TiDB X instances not grouped in any TiDB X project."
+         },
+         "user_count": {
+          "type": "integer",
+          "format": "int64",
+          "description": "The number of users in the project."
+         }
+        }
+       }
+      },
+      "total": {
+       "type": "integer",
+       "format": "int64",
+       "description": "The total number of accessible projects."
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Create a project.",
+    "parameters": [
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "description": "CreateProjectReq is the request for creating project.",
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "aws_cmek_enabled": {
+         "type": "boolean",
+         "description": "Flag that indicates whether to enable AWS Customer-Managed Encryption Keys.\n\nCurrently this feature is only available upon request. If you need to try out this feature, contact [support](https://docs.pingcap.com/tidbcloud/tidb-cloud-support).",
+         "default": false
+        },
+        "name": {
+         "type": "string",
+         "description": "The name of the project."
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "CreateProjectResp is the response for creating project.",
+     "required": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project."
+      }
+     }
+    }
+   }
+  },
+  "/api/v1beta/projects/{project_id}/aws-cmek": {
+   "get": {
+    "summary": "List AWS Customer-Managed Encryption Keys for a project.",
+    "description": "Customer-Managed Encryption Keys (CMEK) lets you protect your static data in a TiDB Cloud Dedicated cluster using a cryptographic key that is completely controlled by you. To create a project with CMEK enabled, use the [Create a project](#tag/Project/operation/CreateProject) endpoint and configure `aws_cmek_enabled` to `true`.\n\nFor more information, see [Encryption at Rest using CMEK](https://docs.pingcap.com/tidbcloud/tidb-cloud-encrypt-cmek).",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "ListAwsCmekResp is the response for getting AWS Customer-Managed Encryption Keys for a project.",
+     "properties": {
+      "items": {
+       "type": "array",
+       "format": "array",
+       "description": "The specifications of the AWS CMEK.",
+       "items": {
+        "type": "object",
+        "description": "AwsCmekSpec is the specification of the AWS CMEK.",
+        "required": [
+         "region",
+         "kms_arn"
+        ],
+        "properties": {
+         "kms_arn": {
+          "type": "string",
+          "description": "The KMS ARN of the AWS CMEK."
+         },
+         "region": {
+          "type": "string",
+          "description": "The region name of the AWS CMEK. The region value should match the cloud provider's region code.\n\nYou can get the complete list of available regions from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\nFor the detailed information on each region, refer to the documentation of the [AWS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html) cloud provider."
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Configure AWS Customer-Managed Encryption Keys for a project.",
+    "description": "Before using this API, make sure that the `aws_cmek_enabled` field is set to `true` when creating the project using the [Create a Project](#tag/Project/operation/CreateProject) endpoint. For more information, see [Encryption at Rest using CMEK](https://docs.pingcap.com/tidbcloud/tidb-cloud-encrypt-cmek).\n\nCurrently, this feature is only available upon request. If you need to try out this feature, contact [support](https://docs.pingcap.com/tidbcloud/tidb-cloud-support).",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "description": "CreateAwsCmekReq is the request for configuring AWS Customer-Managed Encryption Keys for a project.",
+       "required": [
+        "specs"
+       ],
+       "properties": {
+        "specs": {
+         "type": "array",
+         "description": "The specification of the AWS CMEK. You can configure multiple AWS CMEKs.\n\nFor a particular project, CMEK can only be configured for one AWS region. Once configured, you cannot create clusters in other regions in the same project.",
+         "items": {
+          "type": "object",
+          "description": "AwsCmekSpec is the specification of the AWS CMEK.",
+          "required": [
+           "region",
+           "kms_arn"
+          ],
+          "properties": {
+           "kms_arn": {
+            "type": "string",
+            "description": "The KMS ARN of the AWS CMEK."
+           },
+           "region": {
+            "type": "string",
+            "description": "The region name of the AWS CMEK. The region value should match the cloud provider's region code.\n\nYou can get the complete list of available regions from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\nFor the detailed information on each region, refer to the documentation of the [AWS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html) cloud provider."
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "type": "object"
+    }
+   }
+  },
+  "/api/v1beta/projects/{project_id}/clusters": {
+   "get": {
+    "summary": "List all clusters in a project.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "description": "The number of pages.",
+       "default": 1
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "schema": {
+       "type": "integer",
+       "format": "int64",
+       "description": "The size of a page.",
+       "default": 10
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "GetClustersOfProjectResp is the response for getting clusters of project.",
+     "required": [
+      "total",
+      "items"
+     ],
+     "properties": {
+      "items": {
+       "type": "array",
+       "description": "The items of clusters in the project.",
+       "items": {
+        "type": "object",
+        "description": "ClusterItem is the information of cluster.",
+        "required": [
+         "id",
+         "project_id"
+        ],
+        "properties": {
+         "cloud_provider": {
+          "type": "string",
+          "format": "string",
+          "description": "The cloud provider on which your TiDB cluster is hosted.\n- `\"AWS\"`: the Amazon Web Services cloud provider\n- `\"GCP\"`: the Google Cloud cloud provider",
+          "enum": [
+           "AWS",
+           "GCP"
+          ]
+         },
+         "cluster_type": {
+          "type": "string",
+          "format": "enum",
+          "description": "The cluster type:\n- `\"DEVELOPER\"`: a [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/select-cluster-tier/#tidb-cloud-serverless) cluster\n- `\"DEDICATED\"`: a [TiDB Cloud Dedicated](https://docs.pingcap.com/tidbcloud/select-cluster-tier#tidb-cloud-dedicated) cluster.",
+          "enum": [
+           "DEDICATED",
+           "DEVELOPER"
+          ]
+         },
+         "config": {
+          "type": "object",
+          "description": "The configuration of the cluster.",
+          "properties": {
+           "components": {
+            "type": "object",
+            "description": "The components of the cluster.",
+            "required": [
+             "tidb",
+             "tikv"
+            ],
+            "properties": {
+             "tidb": {
+              "type": "object",
+              "description": "The TiDB component of the cluster.",
+              "required": [
+               "node_size",
+               "node_quantity"
+              ],
+              "properties": {
+               "node_quantity": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n"
+               },
+               "node_size": {
+                "type": "string",
+                "description": "The size of the TiDB component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+               }
+              }
+             },
+             "tiflash": {
+              "type": "object",
+              "description": "The TiFlash component of the cluster.",
+              "required": [
+               "node_size",
+               "storage_size_gib",
+               "node_quantity"
+              ],
+              "properties": {
+               "node_quantity": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions)."
+               },
+               "node_size": {
+                "type": "string",
+                "description": "The size of the TiFlash component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+               },
+               "storage_size_gib": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The storage size of a node in the cluster. You can get the minimum and maximum of storage size from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n"
+               }
+              }
+             },
+             "tikv": {
+              "type": "object",
+              "description": "The TiKV component of the cluster.",
+              "required": [
+               "node_size",
+               "storage_size_gib",
+               "node_quantity"
+              ],
+              "properties": {
+               "node_quantity": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Limitations**:\n- The `node_quantity` of TiKV must be a multiple of 3."
+               },
+               "node_size": {
+                "type": "string",
+                "description": "The size of the TiKV component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+               },
+               "storage_size_gib": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The storage size of a node in the cluster. You can get the minimum and maximum of storage size from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions)."
+               }
+              }
+             }
+            }
+           },
+           "port": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The TiDB port for connection. The port must be in the range of 1024-65535 except 10080.",
+            "default": 4000,
+            "minimum": 1024,
+            "maximum": 65535
+           }
+          }
+         },
+         "create_timestamp": {
+          "type": "string",
+          "format": "timestamp",
+          "description": "The creation time of the cluster in Unix timestamp seconds (epoch time)."
+         },
+         "id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "The ID of the cluster."
+         },
+         "name": {
+          "type": "string",
+          "description": "The name of the cluster.",
+          "pattern": "^[A-Za-z0-9][-A-Za-z0-9]{2,62}[A-Za-z0-9]$"
+         },
+         "project_id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "The ID of the project."
+         },
+         "region": {
+          "type": "string",
+          "description": "Region of the cluster."
+         },
+         "status": {
+          "type": "object",
+          "description": "The status of the cluster.",
+          "properties": {
+           "cluster_status": {
+            "type": "string",
+            "format": "enum",
+            "description": "Status of the cluster.",
+            "enum": [
+             "AVAILABLE",
+             "CREATING",
+             "MODIFYING",
+             "PAUSED",
+             "RESUMING",
+             "UNAVAILABLE",
+             "IMPORTING",
+             "MAINTAINING",
+             "PAUSING"
+            ]
+           },
+           "connection_strings": {
+            "type": "object",
+            "description": "Connection strings.",
+            "properties": {
+             "default_user": {
+              "type": "string",
+              "description": "The default TiDB user for connection."
+             },
+             "standard": {
+              "type": "object",
+              "description": "Standard connection string.\n\nYou must configure the [IP Access List](https://docs.pingcap.com/tidbcloud/connect-to-tidb-cluster#connect-via-standard-connection) for the cluster you created on [TiDB Cloud console](https://tidbcloud.com/) before connecting to this connection string.",
+              "properties": {
+               "host": {
+                "type": "string",
+                "description": "The host of standard connection."
+               },
+               "port": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The TiDB port for connection. The port must be in the range of 1024-65535 except 10080.\n\n**Limitations**:\n- For a TiDB Cloud Starter instance, only port `4000` is available.",
+                "default": 4000,
+                "minimum": 1024,
+                "maximum": 65535
+               }
+              }
+             },
+             "vpc_peering": {
+              "type": "object",
+              "description": "[VPC peering](https://docs.pingcap.com/tidbcloud/tidb-cloud-glossary#vpc-peering) connection string.\n\nYou must [Set up VPC peering connections](https://docs.pingcap.com/tidbcloud/set-up-vpc-peering-connections) for the project before connecting to this private connection string.",
+              "properties": {
+               "host": {
+                "type": "string",
+                "description": "The host of VPC peering connection."
+               },
+               "port": {
+                "type": "integer",
+                "format": "int32",
+                "description": "The TiDB port for connection. The port must be in the range of 1024-65535 except 10080.\n\n**Limitations**:\n- For a TiDB Cloud Starter instance, only port `4000` is available.",
+                "default": 4000,
+                "minimum": 1024,
+                "maximum": 65535
+               }
+              }
+             }
+            }
+           },
+           "node_map": {
+            "type": "object",
+            "description": "Node map. The `node_map` is returned only when the `cluster_status` is `\"AVAILABLE\"` or `\"MODIFYING\"`.",
+            "required": [
+             "tidb",
+             "tikv"
+            ],
+            "properties": {
+             "tidb": {
+              "type": "array",
+              "description": "TiDB node map.",
+              "items": {
+               "type": "object",
+               "properties": {
+                "availability_zone": {
+                 "type": "string",
+                 "description": "The availability zone of a node in the cluster."
+                },
+                "node_name": {
+                 "type": "string",
+                 "description": "The name of a node in the cluster."
+                },
+                "node_size": {
+                 "type": "string",
+                 "description": "The size of the TiDB component in the cluster."
+                },
+                "ram_bytes": {
+                 "type": "string",
+                 "format": "int64",
+                 "description": "The RAM size of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `ram_bytes` is always 0."
+                },
+                "status": {
+                 "type": "string",
+                 "description": "The status of a node in the cluster.",
+                 "enum": [
+                  "NODE_STATUS_AVAILABLE",
+                  "NODE_STATUS_UNAVAILABLE",
+                  "NODE_STATUS_CREATING",
+                  "NODE_STATUS_DELETING"
+                 ]
+                },
+                "vcpu_num": {
+                 "type": "integer",
+                 "format": "int32",
+                 "description": "The total vCPUs of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `vcpu_num` is always 0."
+                }
+               }
+              }
+             },
+             "tiflash": {
+              "type": "array",
+              "description": "TiFlash node map.",
+              "items": {
+               "type": "object",
+               "properties": {
+                "availability_zone": {
+                 "type": "string",
+                 "description": "The availability zone of a node in the cluster."
+                },
+                "node_name": {
+                 "type": "string",
+                 "description": "The name of a node in the cluster."
+                },
+                "node_size": {
+                 "type": "string",
+                 "description": "The size of the TiFlash component in the cluster."
+                },
+                "ram_bytes": {
+                 "type": "string",
+                 "format": "int64",
+                 "description": "The RAM size of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `ram_bytes` is always 0."
+                },
+                "status": {
+                 "type": "string",
+                 "description": "The status of a node in the cluster.",
+                 "enum": [
+                  "NODE_STATUS_AVAILABLE",
+                  "NODE_STATUS_UNAVAILABLE",
+                  "NODE_STATUS_CREATING",
+                  "NODE_STATUS_DELETING"
+                 ]
+                },
+                "storage_size_gib": {
+                 "type": "integer",
+                 "format": "int32",
+                 "description": "The storage size of a node in the cluster."
+                },
+                "vcpu_num": {
+                 "type": "integer",
+                 "format": "int32",
+                 "description": "The total vCPUs of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `vcpu_num` is always 0."
+                }
+               }
+              }
+             },
+             "tikv": {
+              "type": "array",
+              "description": "TiKV node map.",
+              "items": {
+               "type": "object",
+               "properties": {
+                "availability_zone": {
+                 "type": "string",
+                 "description": "The availability zone of a node in the cluster."
+                },
+                "node_name": {
+                 "type": "string",
+                 "description": "The name of a node in the cluster."
+                },
+                "node_size": {
+                 "type": "string",
+                 "description": "The size of the TiKV component in the cluster."
+                },
+                "ram_bytes": {
+                 "type": "string",
+                 "format": "int64",
+                 "description": "The RAM size of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `ram_bytes` is always 0."
+                },
+                "status": {
+                 "type": "string",
+                 "description": "The status of a node in the cluster.",
+                 "enum": [
+                  "NODE_STATUS_AVAILABLE",
+                  "NODE_STATUS_UNAVAILABLE",
+                  "NODE_STATUS_CREATING",
+                  "NODE_STATUS_DELETING"
+                 ]
+                },
+                "storage_size_gib": {
+                 "type": "integer",
+                 "format": "int32",
+                 "description": "The storage size of a node in the cluster."
+                },
+                "vcpu_num": {
+                 "type": "integer",
+                 "format": "int32",
+                 "description": "The total vCPUs of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `vcpu_num` is always 0."
+                }
+               }
+              }
+             }
+            }
+           },
+           "tidb_version": {
+            "type": "string",
+            "description": "TiDB version."
+           }
+          }
+         }
+        }
+       }
+      },
+      "total": {
+       "type": "integer",
+       "format": "int64",
+       "description": "The total number of clusters in the project."
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Create a cluster.",
+    "description": "Before creating a TiDB Cloud Dedicated cluster, you must [set a Project CIDR](https://docs.pingcap.com/tidbcloud/set-up-vpc-peering-connections#prerequisite-set-a-project-cidr) on [TiDB Cloud console](https://tidbcloud.com/).",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "description": "CreateClusterReq is the request for creating cluster.",
+       "required": [
+        "name",
+        "cluster_type",
+        "cloud_provider",
+        "region",
+        "config"
+       ],
+       "properties": {
+        "cloud_provider": {
+         "type": "string",
+         "format": "string",
+         "description": "The cloud provider on which your TiDB cluster is hosted.\n- `\"AWS\"`: the Amazon Web Services cloud provider\n- `\"GCP\"`: the Google Cloud cloud provider",
+         "enum": [
+          "AWS",
+          "GCP"
+         ]
+        },
+        "cluster_type": {
+         "type": "string",
+         "format": "enum",
+         "description": "The cluster type.\n- `\"DEVELOPER\"`: create a [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/select-cluster-tier/#tidb-cloud-serverless) cluster\n- `\"DEDICATED\"`: create a [TiDB Cloud Dedicated](https://docs.pingcap.com/tidbcloud/select-cluster-tier#tidb-cloud-dedicated) cluster. Before creating a TiDB Cloud Dedicated cluster, you must [set a Project CIDR](https://docs.pingcap.com/tidbcloud/set-up-vpc-peering-connections#prerequisite-set-a-project-cidr) on [TiDB Cloud console](https://tidbcloud.com/).",
+         "enum": [
+          "DEDICATED",
+          "DEVELOPER"
+         ]
+        },
+        "config": {
+         "type": "object",
+         "description": "The configuration of the cluster.",
+         "required": [
+          "root_password"
+         ],
+         "properties": {
+          "components": {
+           "type": "object",
+           "description": "The components of the cluster.\n\n**Limitations**:\n- For a TiDB Cloud Dedicated cluster, the `components` parameter is **required**.\n- For a TiDB Cloud Starter instance, the `components` value is **ignored**. Setting this configuration does not have any effects.",
+           "required": [
+            "tidb",
+            "tikv"
+           ],
+           "properties": {
+            "tidb": {
+             "type": "object",
+             "description": "The TiDB component of the cluster.",
+             "required": [
+              "node_size",
+              "node_quantity"
+             ],
+             "properties": {
+              "node_quantity": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n"
+              },
+              "node_size": {
+               "type": "string",
+               "description": "The size of the TiDB component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+              }
+             }
+            },
+            "tiflash": {
+             "type": "object",
+             "description": "The TiFlash component of the cluster.",
+             "required": [
+              "node_size",
+              "storage_size_gib",
+              "node_quantity"
+             ],
+             "properties": {
+              "node_quantity": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions)."
+              },
+              "node_size": {
+               "type": "string",
+               "description": "The size of the TiFlash component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+              },
+              "storage_size_gib": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The storage size of a node in the cluster. You can get the minimum and maximum of storage size from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n"
+              }
+             }
+            },
+            "tikv": {
+             "type": "object",
+             "description": "The TiKV component of the cluster.",
+             "required": [
+              "node_size",
+              "storage_size_gib",
+              "node_quantity"
+             ],
+             "properties": {
+              "node_quantity": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Limitations**:\n- The `node_quantity` of TiKV must be a multiple of 3."
+              },
+              "node_size": {
+               "type": "string",
+               "description": "The size of the TiKV component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+              },
+              "storage_size_gib": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The storage size of a node in the cluster. You can get the minimum and maximum of storage size from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions)."
+              }
+             }
+            }
+           }
+          },
+          "ip_access_list": {
+           "type": "array",
+           "description": "A list of IP addresses and Classless Inter-Domain Routing (CIDR) addresses that are allowed to access the TiDB Cloud cluster via [standard connection](https://docs.pingcap.com/tidbcloud/connect-to-tidb-cluster#connect-via-standard-connection).",
+           "items": {
+            "type": "object",
+            "required": [
+             "cidr"
+            ],
+            "properties": {
+             "cidr": {
+              "type": "string",
+              "description": "The IP address or CIDR range that you want to add to the cluster's IP access list."
+             },
+             "description": {
+              "type": "string",
+              "description": "Description that explains the purpose of the entry."
+             }
+            }
+           }
+          },
+          "port": {
+           "type": "integer",
+           "format": "int32",
+           "description": "The TiDB port for connection. The port must be in the range of 1024-65535 except 10080.\n\n**Limitations**:\n- For a TiDB Cloud Starter instance, only port `4000` is available.",
+           "default": 4000,
+           "minimum": 1024,
+           "maximum": 65535
+          },
+          "root_password": {
+           "type": "string",
+           "description": "The root password to access the cluster. It must be 8-64 characters.",
+           "minLength": 8,
+           "maxLength": 64
+          }
+         }
+        },
+        "name": {
+         "type": "string",
+         "description": "The name of the cluster. The name must be 4-64 characters that can only include numbers, letters, and hyphens, and the first and last character must be a letter or number.",
+         "pattern": "^[A-Za-z0-9][-A-Za-z0-9]{2,62}[A-Za-z0-9]$"
+        },
+        "region": {
+         "type": "string",
+         "description": "The region value should match the cloud provider's region code.\nYou can get the complete list of available regions from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\nFor the detailed information on each region, refer to the documentation of the corresponding cloud provider ([AWS](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html) | [GCP](https://cloud.google.com/about/locations#americas)).\n\nFor example, if you want to deploy the cluster in the Oregon region for AWS, set the value to `\"us-west-2\"`."
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "CreateClusterResp is the response for creating cluster.",
+     "required": [
+      "id"
+     ],
+     "properties": {
+      "id": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the cluster."
+      }
+     }
+    }
+   }
+  },
+  "/api/v1beta/projects/{project_id}/clusters/{cluster_id}": {
+   "delete": {
+    "summary": "Delete a cluster.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the cluster."
+      }
+     }
+    ],
+    "response": {
+     "type": "object"
+    }
+   },
+   "get": {
+    "summary": "Get a cluster by ID.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the cluster."
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "ClusterItem is the information of cluster.",
+     "required": [
+      "id",
+      "project_id"
+     ],
+     "properties": {
+      "cloud_provider": {
+       "type": "string",
+       "format": "string",
+       "description": "The cloud provider on which your TiDB cluster is hosted.\n- `\"AWS\"`: the Amazon Web Services cloud provider\n- `\"GCP\"`: the Google Cloud cloud provider",
+       "enum": [
+        "AWS",
+        "GCP"
+       ]
+      },
+      "cluster_type": {
+       "type": "string",
+       "format": "enum",
+       "description": "The cluster type:\n- `\"DEVELOPER\"`: a [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/select-cluster-tier/#tidb-cloud-serverless) cluster\n- `\"DEDICATED\"`: a [TiDB Cloud Dedicated](https://docs.pingcap.com/tidbcloud/select-cluster-tier#tidb-cloud-dedicated) cluster.",
+       "enum": [
+        "DEDICATED",
+        "DEVELOPER"
+       ]
+      },
+      "config": {
+       "type": "object",
+       "description": "The configuration of the cluster.",
+       "properties": {
+        "components": {
+         "type": "object",
+         "description": "The components of the cluster.",
+         "required": [
+          "tidb",
+          "tikv"
+         ],
+         "properties": {
+          "tidb": {
+           "type": "object",
+           "description": "The TiDB component of the cluster.",
+           "required": [
+            "node_size",
+            "node_quantity"
+           ],
+           "properties": {
+            "node_quantity": {
+             "type": "integer",
+             "format": "int32",
+             "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n"
+            },
+            "node_size": {
+             "type": "string",
+             "description": "The size of the TiDB component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+            }
+           }
+          },
+          "tiflash": {
+           "type": "object",
+           "description": "The TiFlash component of the cluster.",
+           "required": [
+            "node_size",
+            "storage_size_gib",
+            "node_quantity"
+           ],
+           "properties": {
+            "node_quantity": {
+             "type": "integer",
+             "format": "int32",
+             "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions)."
+            },
+            "node_size": {
+             "type": "string",
+             "description": "The size of the TiFlash component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+            },
+            "storage_size_gib": {
+             "type": "integer",
+             "format": "int32",
+             "description": "The storage size of a node in the cluster. You can get the minimum and maximum of storage size from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n"
+            }
+           }
+          },
+          "tikv": {
+           "type": "object",
+           "description": "The TiKV component of the cluster.",
+           "required": [
+            "node_size",
+            "storage_size_gib",
+            "node_quantity"
+           ],
+           "properties": {
+            "node_quantity": {
+             "type": "integer",
+             "format": "int32",
+             "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Limitations**:\n- The `node_quantity` of TiKV must be a multiple of 3."
+            },
+            "node_size": {
+             "type": "string",
+             "description": "The size of the TiKV component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+            },
+            "storage_size_gib": {
+             "type": "integer",
+             "format": "int32",
+             "description": "The storage size of a node in the cluster. You can get the minimum and maximum of storage size from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions)."
+            }
+           }
+          }
+         }
+        },
+        "port": {
+         "type": "integer",
+         "format": "int32",
+         "description": "The TiDB port for connection. The port must be in the range of 1024-65535 except 10080.",
+         "default": 4000,
+         "minimum": 1024,
+         "maximum": 65535
+        }
+       }
+      },
+      "create_timestamp": {
+       "type": "string",
+       "format": "timestamp",
+       "description": "The creation time of the cluster in Unix timestamp seconds (epoch time)."
+      },
+      "id": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the cluster."
+      },
+      "name": {
+       "type": "string",
+       "description": "The name of the cluster.",
+       "pattern": "^[A-Za-z0-9][-A-Za-z0-9]{2,62}[A-Za-z0-9]$"
+      },
+      "project_id": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project."
+      },
+      "region": {
+       "type": "string",
+       "description": "Region of the cluster."
+      },
+      "status": {
+       "type": "object",
+       "description": "The status of the cluster.",
+       "properties": {
+        "cluster_status": {
+         "type": "string",
+         "format": "enum",
+         "description": "Status of the cluster.",
+         "enum": [
+          "AVAILABLE",
+          "CREATING",
+          "MODIFYING",
+          "PAUSED",
+          "RESUMING",
+          "UNAVAILABLE",
+          "IMPORTING",
+          "MAINTAINING",
+          "PAUSING"
+         ]
+        },
+        "connection_strings": {
+         "type": "object",
+         "description": "Connection strings.",
+         "properties": {
+          "default_user": {
+           "type": "string",
+           "description": "The default TiDB user for connection."
+          },
+          "standard": {
+           "type": "object",
+           "description": "Standard connection string.\n\nYou must configure the [IP Access List](https://docs.pingcap.com/tidbcloud/connect-to-tidb-cluster#connect-via-standard-connection) for the cluster you created on [TiDB Cloud console](https://tidbcloud.com/) before connecting to this connection string.",
+           "properties": {
+            "host": {
+             "type": "string",
+             "description": "The host of standard connection."
+            },
+            "port": {
+             "type": "integer",
+             "format": "int32",
+             "description": "The TiDB port for connection. The port must be in the range of 1024-65535 except 10080.\n\n**Limitations**:\n- For a TiDB Cloud Starter instance, only port `4000` is available.",
+             "default": 4000,
+             "minimum": 1024,
+             "maximum": 65535
+            }
+           }
+          },
+          "vpc_peering": {
+           "type": "object",
+           "description": "[VPC peering](https://docs.pingcap.com/tidbcloud/tidb-cloud-glossary#vpc-peering) connection string.\n\nYou must [Set up VPC peering connections](https://docs.pingcap.com/tidbcloud/set-up-vpc-peering-connections) for the project before connecting to this private connection string.",
+           "properties": {
+            "host": {
+             "type": "string",
+             "description": "The host of VPC peering connection."
+            },
+            "port": {
+             "type": "integer",
+             "format": "int32",
+             "description": "The TiDB port for connection. The port must be in the range of 1024-65535 except 10080.\n\n**Limitations**:\n- For a TiDB Cloud Starter instance, only port `4000` is available.",
+             "default": 4000,
+             "minimum": 1024,
+             "maximum": 65535
+            }
+           }
+          }
+         }
+        },
+        "node_map": {
+         "type": "object",
+         "description": "Node map. The `node_map` is returned only when the `cluster_status` is `\"AVAILABLE\"` or `\"MODIFYING\"`.",
+         "required": [
+          "tidb",
+          "tikv"
+         ],
+         "properties": {
+          "tidb": {
+           "type": "array",
+           "description": "TiDB node map.",
+           "items": {
+            "type": "object",
+            "properties": {
+             "availability_zone": {
+              "type": "string",
+              "description": "The availability zone of a node in the cluster."
+             },
+             "node_name": {
+              "type": "string",
+              "description": "The name of a node in the cluster."
+             },
+             "node_size": {
+              "type": "string",
+              "description": "The size of the TiDB component in the cluster."
+             },
+             "ram_bytes": {
+              "type": "string",
+              "format": "int64",
+              "description": "The RAM size of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `ram_bytes` is always 0."
+             },
+             "status": {
+              "type": "string",
+              "description": "The status of a node in the cluster.",
+              "enum": [
+               "NODE_STATUS_AVAILABLE",
+               "NODE_STATUS_UNAVAILABLE",
+               "NODE_STATUS_CREATING",
+               "NODE_STATUS_DELETING"
+              ]
+             },
+             "vcpu_num": {
+              "type": "integer",
+              "format": "int32",
+              "description": "The total vCPUs of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `vcpu_num` is always 0."
+             }
+            }
+           }
+          },
+          "tiflash": {
+           "type": "array",
+           "description": "TiFlash node map.",
+           "items": {
+            "type": "object",
+            "properties": {
+             "availability_zone": {
+              "type": "string",
+              "description": "The availability zone of a node in the cluster."
+             },
+             "node_name": {
+              "type": "string",
+              "description": "The name of a node in the cluster."
+             },
+             "node_size": {
+              "type": "string",
+              "description": "The size of the TiFlash component in the cluster."
+             },
+             "ram_bytes": {
+              "type": "string",
+              "format": "int64",
+              "description": "The RAM size of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `ram_bytes` is always 0."
+             },
+             "status": {
+              "type": "string",
+              "description": "The status of a node in the cluster.",
+              "enum": [
+               "NODE_STATUS_AVAILABLE",
+               "NODE_STATUS_UNAVAILABLE",
+               "NODE_STATUS_CREATING",
+               "NODE_STATUS_DELETING"
+              ]
+             },
+             "storage_size_gib": {
+              "type": "integer",
+              "format": "int32",
+              "description": "The storage size of a node in the cluster."
+             },
+             "vcpu_num": {
+              "type": "integer",
+              "format": "int32",
+              "description": "The total vCPUs of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `vcpu_num` is always 0."
+             }
+            }
+           }
+          },
+          "tikv": {
+           "type": "array",
+           "description": "TiKV node map.",
+           "items": {
+            "type": "object",
+            "properties": {
+             "availability_zone": {
+              "type": "string",
+              "description": "The availability zone of a node in the cluster."
+             },
+             "node_name": {
+              "type": "string",
+              "description": "The name of a node in the cluster."
+             },
+             "node_size": {
+              "type": "string",
+              "description": "The size of the TiKV component in the cluster."
+             },
+             "ram_bytes": {
+              "type": "string",
+              "format": "int64",
+              "description": "The RAM size of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `ram_bytes` is always 0."
+             },
+             "status": {
+              "type": "string",
+              "description": "The status of a node in the cluster.",
+              "enum": [
+               "NODE_STATUS_AVAILABLE",
+               "NODE_STATUS_UNAVAILABLE",
+               "NODE_STATUS_CREATING",
+               "NODE_STATUS_DELETING"
+              ]
+             },
+             "storage_size_gib": {
+              "type": "integer",
+              "format": "int32",
+              "description": "The storage size of a node in the cluster."
+             },
+             "vcpu_num": {
+              "type": "integer",
+              "format": "int32",
+              "description": "The total vCPUs of a node in the cluster. If the `cluster_type` is `\"DEVELOPER\"`, `vcpu_num` is always 0."
+             }
+            }
+           }
+          }
+         }
+        },
+        "tidb_version": {
+         "type": "string",
+         "description": "TiDB version."
+        }
+       }
+      }
+     }
+    }
+   },
+   "patch": {
+    "summary": "Modify a TiDB Cloud Dedicated cluster.",
+    "description": "With this endpoint, you can modify the components of a cluster using the `config.components` parameter, or pause or resume a cluster using the `config.paused` parameter.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the cluster."
+      }
+     },
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "description": "UpdateClusterReq is the request for updating cluster.",
+       "required": [
+        "config"
+       ],
+       "properties": {
+        "config": {
+         "type": "object",
+         "description": "The configuration of the cluster. You can modify the components of the cluster using `components`, or pause or resume the cluster using `paused`.\n\n You cannot change the cluster components and cluster status at the same time. That is, `components` and `paused` cannot be set at the same time.",
+         "properties": {
+          "components": {
+           "type": "object",
+           "description": "The components of the cluster.",
+           "properties": {
+            "tidb": {
+             "type": "object",
+             "description": "The TiDB component of the cluster.",
+             "properties": {
+              "node_quantity": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions)."
+              },
+              "node_size": {
+               "type": "string",
+               "description": "The size of the TiDB component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash.\n\n**Limitations**:\n- See [Change node size](https://docs.pingcap.com/tidbcloud/scale-tidb-cluster#change-node-size)."
+              }
+             }
+            },
+            "tiflash": {
+             "type": "object",
+             "description": "The TiFlash component of the cluster.\n\nIf you want to add TiFlash nodes to a cluster that does not have one before (increase the node_quantity of `\"TIFLASH\"` from 0), you must specify the `node_size`, `storage_size_gib` and `node_quantity` of TiFlash nodes.",
+             "properties": {
+              "node_quantity": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions)."
+              },
+              "node_size": {
+               "type": "string",
+               "description": "The size of the TiFlash component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash.\n\n**Limitations**:\n- See [Change node size](https://docs.pingcap.com/tidbcloud/scale-tidb-cluster#change-node-size)."
+              },
+              "storage_size_gib": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The storage size of a node in the cluster. You can get the minimum and maximum of storage size from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Limitations**:\n- You cannot decrease storage size for TiFlash.\n- If your TiDB cluster is hosted by AWS, after changing the storage size of TiFlash, you must wait at least six hours before you can change it again."
+              }
+             }
+            },
+            "tikv": {
+             "type": "object",
+             "description": "The TiKV component of the cluster.",
+             "properties": {
+              "node_quantity": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Limitations**:\n- The `node_quantity` of TiKV must be a multiple of 3."
+              },
+              "node_size": {
+               "type": "string",
+               "description": "The size of the TiKV component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash.\n\n**Limitations**:\n- See [Change node size](https://docs.pingcap.com/tidbcloud/scale-tidb-cluster#change-node-size)."
+              },
+              "storage_size_gib": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The storage size of a node in the cluster. You can get the minimum and maximum of storage size from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Limitations**:\n- You cannot decrease storage size for TiKV.\n- If your TiDB cluster is hosted by AWS, after changing the storage size of TiKV, you must wait at least six hours before you can change it again."
+              }
+             }
+            }
+           }
+          },
+          "paused": {
+           "type": "boolean",
+           "description": "Flag that indicates whether the cluster is paused. `true` means to pause the cluster, and `false` means to resume the cluster. For more details, refer to [Pause or Resume a TiDB Cluster](https://docs.pingcap.com/tidbcloud/pause-or-resume-tidb-cluster).\n\n**Limitations:**\n - The cluster can be paused only when the `cluster_status` is `\"AVAILABLE\"`.\n- The cluster can be resumed only when the `cluster_status` is `\"PAUSED\"`."
+          }
+         }
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "type": "object"
+    }
+   }
+  },
+  "/api/v1beta/projects/{project_id}/clusters/{cluster_id}/backups": {
+   "get": {
+    "summary": "List all backups for a cluster.",
+    "description": "For TiDB Cloud Starter instances, you cannot manage backups via API. You can use [Dumpling](https://docs.pingcap.com/tidb/stable/dumpling-overview) to export your data as backups.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of your project. You can get the project ID from the response of [List all accessible projects.](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of your cluster. You can get the cluster ID from the response of [Get all clusters in a project](#tag/Cluster/operation/ListClustersOfProject)."
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The number of pages.",
+       "default": 1
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The size of a page.",
+       "default": 10
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "The response for listing backups of a cluster.",
+     "properties": {
+      "items": {
+       "type": "array",
+       "description": "The items of all backups.",
+       "items": {
+        "type": "object",
+        "description": "The item of backup list.",
+        "properties": {
+         "create_timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation time of the backup in UTC. The time format follows the [ISO8601](http://en.wikipedia.org/wiki/ISO_8601) standard, which is `YYYY-MM-DD` (year-month-day) + T +`HH:MM:SS` (hour-minutes-seconds) + Z. For example, `2020-01-01T00:00:00Z`."
+         },
+         "description": {
+          "type": "string",
+          "description": "The description of the backup. It is specified by the user when taking a manual type backup. It helps you add additional information to the backup."
+         },
+         "id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "The ID of the backup. It is generated by TiDB Cloud."
+         },
+         "name": {
+          "type": "string",
+          "description": "The name of the backup."
+         },
+         "size": {
+          "type": "string",
+          "format": "uint64",
+          "description": "The bytes of the backup."
+         },
+         "status": {
+          "type": "string",
+          "description": "The status of backup.",
+          "enum": [
+           "PENDING",
+           "RUNNING",
+           "FAILED",
+           "SUCCESS"
+          ]
+         },
+         "type": {
+          "type": "string",
+          "description": "The type of backup. TiDB Cloud only supports manual and auto backup. For more information, see [TiDB Cloud Documentation](https://docs.pingcap.com/tidbcloud/backup-and-restore#backup).",
+          "enum": [
+           "MANUAL",
+           "AUTO"
+          ]
+         }
+        }
+       }
+      },
+      "total": {
+       "type": "integer",
+       "format": "int64",
+       "description": "The total number of backups in the project."
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Create a backup for a cluster.",
+    "description": "- For TiDB Cloud Dedicated clusters, you can create as many manual backups as you need.\n- For TiDB Cloud Starter instances, you cannot create backups via API. You can use [Dumpling](https://docs.pingcap.com/tidb/stable/dumpling-overview) to export your data as backups.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of your project. You can get the project ID from the response of [List all accessible projects.](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of your cluster that you want to take a manual backup. You can get the cluster ID from the response of [Get all clusters in a project](#tag/Cluster/operation/ListClustersOfProject)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "description": "This request for creating a MANUAL type backup.",
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "description": {
+         "type": "string",
+         "description": "The description of the backup. It helps you add additional information to the backup. Allows up to 256 characters."
+        },
+        "name": {
+         "type": "string",
+         "description": "Specify the name for a manual backup. It is recommended that you use a unique name, so that it is easy to distinguish the backup when you query the backups."
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "This response for creating a MANUAL type backup.",
+     "properties": {
+      "id": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the backup."
+      }
+     }
+    }
+   }
+  },
+  "/api/v1beta/projects/{project_id}/clusters/{cluster_id}/backups/{backup_id}": {
+   "delete": {
+    "summary": "Delete a backup for a cluster.",
+    "description": "For TiDB Cloud Starter instances, you cannot manage backups via API. You can use [Dumpling](https://docs.pingcap.com/tidb/stable/dumpling-overview) to export your data as backups.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of your project. You can get the project ID from the response of [List all accessible projects.](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of your cluster. You can get the cluster ID from the response of [Get all clusters in a project](#tag/Cluster/operation/ListClustersOfProject)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "backup_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the backup. You can get the backup ID from the response of [List all backups for a cluster](#tag/Project/operation/ListBackUpOfCluster)."
+      }
+     }
+    ],
+    "response": {
+     "type": "object"
+    }
+   },
+   "get": {
+    "summary": "Get a backup for a cluster.",
+    "description": "For TiDB Cloud Starter instances, you cannot manage backups via API. You can use [Dumpling](https://docs.pingcap.com/tidb/stable/dumpling-overview) to export your data as backups.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of your project. You can get the project ID from the response of [List all accessible projects.](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of your cluster. You can get the cluster ID from the response of [Get all clusters in a project](#tag/Cluster/operation/ListClustersOfProject)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "backup_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the backup."
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "This response for getting backup of a cluster.",
+     "properties": {
+      "create_timestamp": {
+       "type": "string",
+       "format": "date-time",
+       "description": "The creation time of the backup in UTC. The time format follows the [ISO8601](http://en.wikipedia.org/wiki/ISO_8601) standard, which is `YYYY-MM-DD` (year-month-day) + T +`HH:MM:SS` (hour-minutes-seconds) + Z. For example, `2020-01-01T00:00:00Z`."
+      },
+      "description": {
+       "type": "string",
+       "description": "The description of the backup. It is specified by the user when taking a manual type backup. It helps you add additional information to the backup."
+      },
+      "id": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the backup."
+      },
+      "name": {
+       "type": "string",
+       "description": "The name of the backup."
+      },
+      "size": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The bytes of the backup."
+      },
+      "status": {
+       "type": "string",
+       "description": "The status of backup.",
+       "enum": [
+        "PENDING",
+        "RUNNING",
+        "FAILED",
+        "SUCCESS"
+       ]
+      },
+      "type": {
+       "type": "string",
+       "description": "The type of backup. TiDB Cloud only supports manual and auto backup. For more information, see [TiDB Cloud Documentation](https://docs.pingcap.com/tidbcloud/backup-and-restore#backup).",
+       "enum": [
+        "MANUAL",
+        "AUTO"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "/api/v1beta/projects/{project_id}/clusters/{cluster_id}/private_endpoint_service": {
+   "get": {
+    "summary": "Retrieve the private endpoint service information for a cluster.",
+    "description": "- For TiDB Cloud Dedicated clusters, you can retrieve the private endpoint service information for a cluster.\n- For TiDB Cloud Starter instances, you cannot create or manage private endpoint service via API.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the cluster."
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "GetPrivateEndpointServiceResp is the response for getting private endpoint service for a cluster.",
+     "required": [
+      "private_endpoint_service"
+     ],
+     "properties": {
+      "private_endpoint_service": {
+       "type": "object",
+       "description": "The private endpoint service resource of the cluster.",
+       "properties": {
+        "az_ids": {
+         "type": "array",
+         "format": "array",
+         "description": "Availability zones for the private endpoint service. This field is only applicable when the `cloud_provider` is `\"AWS\"`.",
+         "items": {
+          "type": "string"
+         }
+        },
+        "cloud_provider": {
+         "type": "string",
+         "format": "string",
+         "description": "The cloud provider on which the private endpoint service is hosted.\n- `\"AWS\"`: the Amazon Web Services cloud provider\n- `\"GCP\"`: the Google Cloud cloud provider",
+         "enum": [
+          "AWS",
+          "GCP"
+         ]
+        },
+        "dns_name": {
+         "type": "string",
+         "format": "string",
+         "description": "The DNS name of the private endpoint service."
+        },
+        "name": {
+         "type": "string",
+         "format": "string",
+         "description": "The name of the private endpoint service, which is used for connection."
+        },
+        "port": {
+         "type": "integer",
+         "format": "int32",
+         "description": "The port of the private endpoint service."
+        },
+        "status": {
+         "type": "string",
+         "format": "enum",
+         "description": "The status of the private endpoint service.",
+         "enum": [
+          "CREATING",
+          "ACTIVE",
+          "DELETING"
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Create a private endpoint service for a cluster.",
+    "description": "- For TiDB Cloud Dedicated clusters, you can create the [AWS PrivateLink](https://aws.amazon.com/privatelink/?privatelink-blogs.sort-by=item.additionalFields.createdDate&privatelink-blogs.sort-order=desc) or [Google Cloud Private Service Connect](https://cloud.google.com/vpc/docs/private-service-connect) service depending on where your cluster is hosted.\n- For TiDB Cloud Starter instances, you cannot create or manage private endpoint service via API.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the cluster."
+      }
+     },
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "description": "CreatePrivateEndpointServiceReq is the request for creating a private endpoint service for a cluster."
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "CreatePrivateEndpointServiceResp is the response for creating private endpoint service for a cluster.",
+     "required": [
+      "private_endpoint_service"
+     ],
+     "properties": {
+      "private_endpoint_service": {
+       "type": "object",
+       "description": "The newly created private endpoint service resource.",
+       "properties": {
+        "az_ids": {
+         "type": "array",
+         "format": "array",
+         "description": "Availability zones for the private endpoint service. This field is only applicable when the `cloud_provider` is `\"AWS\"`.",
+         "items": {
+          "type": "string"
+         }
+        },
+        "cloud_provider": {
+         "type": "string",
+         "format": "string",
+         "description": "The cloud provider on which the private endpoint service is hosted.\n- `\"AWS\"`: the Amazon Web Services cloud provider\n- `\"GCP\"`: the Google Cloud cloud provider",
+         "enum": [
+          "AWS",
+          "GCP"
+         ]
+        },
+        "dns_name": {
+         "type": "string",
+         "format": "string",
+         "description": "The DNS name of the private endpoint service."
+        },
+        "name": {
+         "type": "string",
+         "format": "string",
+         "description": "The name of the private endpoint service, which is used for connection."
+        },
+        "port": {
+         "type": "integer",
+         "format": "int32",
+         "description": "The port of the private endpoint service."
+        },
+        "status": {
+         "type": "string",
+         "format": "enum",
+         "description": "The status of the private endpoint service.",
+         "enum": [
+          "CREATING",
+          "ACTIVE",
+          "DELETING"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1beta/projects/{project_id}/clusters/{cluster_id}/private_endpoints": {
+   "get": {
+    "summary": "List all private endpoints for a cluster.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the cluster."
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "ListPrivateEndpointsResp is the response for listing private endpoints for a cluster.",
+     "required": [
+      "endpoints"
+     ],
+     "properties": {
+      "endpoints": {
+       "type": "array",
+       "format": "array",
+       "description": "The private endpoints for the cluster.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "cloud_provider": {
+          "type": "string",
+          "format": "string",
+          "description": "[Output Only] The cloud provider on which the private endpoint service is hosted.\n- `\"AWS\"`: the Amazon Web Services cloud provider\n- `\"GCP\"`: the Google Cloud cloud provider",
+          "enum": [
+           "AWS",
+           "GCP"
+          ]
+         },
+         "cluster_id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "[Output Only] The ID of the cluster."
+         },
+         "cluster_name": {
+          "type": "string",
+          "description": "[Output Only] The name of the cluster."
+         },
+         "endpoint_name": {
+          "type": "string",
+          "format": "string",
+          "description": "The format of the private endpoint name varies by cloud provider: `\"vpce-xxxx\"` for AWS and `\"projects/xxx/regions/xxx/forwardingRules/xxx\"` for Google Cloud."
+         },
+         "id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "[Output Only] The ID of private endpoint. It is used when you [deleting the endpoint](#tag/Cluster/operation/DeletePrivateEndpoint)."
+         },
+         "message": {
+          "type": "string",
+          "format": "enum",
+          "description": "[Output Only] The detailed message when the `status` is \"FAILED\"."
+         },
+         "region_name": {
+          "type": "string",
+          "description": "[Output Only] The region where the private endpoint is hosted, such as Oregon in AWS."
+         },
+         "service_name": {
+          "type": "string",
+          "format": "string",
+          "description": "[Output Only] The service name of the private endpoint."
+         },
+         "service_status": {
+          "type": "string",
+          "format": "enum",
+          "description": "[Output Only] The status of the private endpoint service.",
+          "enum": [
+           "CREATING",
+           "ACTIVE",
+           "DELETING"
+          ]
+         },
+         "status": {
+          "type": "string",
+          "format": "enum",
+          "description": "[Output Only] The status of the private endpoint.",
+          "enum": [
+           "PENDING",
+           "ACTIVE",
+           "DELETING",
+           "FAILED"
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Create a private endpoint for a cluster.",
+    "description": "When creating a private endpoint, only the `endpoint_name` is required.\n- For TiDB Cloud Dedicated clusters, you can create a private endpoint resource in TiDB Cloud after you create the [AWS PrivateLink](https://aws.amazon.com/privatelink/?privatelink-blogs.sort-by=item.additionalFields.createdDate&privatelink-blogs.sort-order=desc) or [Google Cloud Private Service Connect](https://cloud.google.com/vpc/docs/private-service-connect) endpoint depending on where your cluster is hosted. In this way, TiDB Cloud accepts connection requests from your endpoint.\n- For TiDB Cloud Starter instances, you cannot create or manage private endpoint via API.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the cluster."
+      }
+     },
+     {
+      "in": "body",
+      "name": "private_endpoint",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "description": "The endpoint resource to be created. Only the endpoint_name is required.",
+       "properties": {
+        "cloud_provider": {
+         "type": "string",
+         "format": "string",
+         "description": "[Output Only] The cloud provider on which the private endpoint service is hosted.\n- `\"AWS\"`: the Amazon Web Services cloud provider\n- `\"GCP\"`: the Google Cloud cloud provider",
+         "enum": [
+          "AWS",
+          "GCP"
+         ]
+        },
+        "cluster_id": {
+         "type": "string",
+         "format": "uint64",
+         "description": "[Output Only] The ID of the cluster."
+        },
+        "cluster_name": {
+         "type": "string",
+         "description": "[Output Only] The name of the cluster."
+        },
+        "endpoint_name": {
+         "type": "string",
+         "format": "string",
+         "description": "The format of the private endpoint name varies by cloud provider: `\"vpce-xxxx\"` for AWS and `\"projects/xxx/regions/xxx/forwardingRules/xxx\"` for Google Cloud."
+        },
+        "id": {
+         "type": "string",
+         "format": "uint64",
+         "description": "[Output Only] The ID of private endpoint. It is used when you [deleting the endpoint](#tag/Cluster/operation/DeletePrivateEndpoint)."
+        },
+        "message": {
+         "type": "string",
+         "format": "enum",
+         "description": "[Output Only] The detailed message when the `status` is \"FAILED\"."
+        },
+        "region_name": {
+         "type": "string",
+         "description": "[Output Only] The region where the private endpoint is hosted, such as Oregon in AWS."
+        },
+        "service_name": {
+         "type": "string",
+         "format": "string",
+         "description": "[Output Only] The service name of the private endpoint."
+        },
+        "service_status": {
+         "type": "string",
+         "format": "enum",
+         "description": "[Output Only] The status of the private endpoint service.",
+         "enum": [
+          "CREATING",
+          "ACTIVE",
+          "DELETING"
+         ]
+        },
+        "status": {
+         "type": "string",
+         "format": "enum",
+         "description": "[Output Only] The status of the private endpoint.",
+         "enum": [
+          "PENDING",
+          "ACTIVE",
+          "DELETING",
+          "FAILED"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "CreatePrivateEndpointResp is the response for creating a private endpoint for a private endpoint service.",
+     "required": [
+      "private_endpoint"
+     ],
+     "properties": {
+      "private_endpoint": {
+       "type": "object",
+       "description": "The newly endpoint created resource.",
+       "properties": {
+        "cloud_provider": {
+         "type": "string",
+         "format": "string",
+         "description": "[Output Only] The cloud provider on which the private endpoint service is hosted.\n- `\"AWS\"`: the Amazon Web Services cloud provider\n- `\"GCP\"`: the Google Cloud cloud provider",
+         "enum": [
+          "AWS",
+          "GCP"
+         ]
+        },
+        "cluster_id": {
+         "type": "string",
+         "format": "uint64",
+         "description": "[Output Only] The ID of the cluster."
+        },
+        "cluster_name": {
+         "type": "string",
+         "description": "[Output Only] The name of the cluster."
+        },
+        "endpoint_name": {
+         "type": "string",
+         "format": "string",
+         "description": "The format of the private endpoint name varies by cloud provider: `\"vpce-xxxx\"` for AWS and `\"projects/xxx/regions/xxx/forwardingRules/xxx\"` for Google Cloud."
+        },
+        "id": {
+         "type": "string",
+         "format": "uint64",
+         "description": "[Output Only] The ID of private endpoint. It is used when you [deleting the endpoint](#tag/Cluster/operation/DeletePrivateEndpoint)."
+        },
+        "message": {
+         "type": "string",
+         "format": "enum",
+         "description": "[Output Only] The detailed message when the `status` is \"FAILED\"."
+        },
+        "region_name": {
+         "type": "string",
+         "description": "[Output Only] The region where the private endpoint is hosted, such as Oregon in AWS."
+        },
+        "service_name": {
+         "type": "string",
+         "format": "string",
+         "description": "[Output Only] The service name of the private endpoint."
+        },
+        "service_status": {
+         "type": "string",
+         "format": "enum",
+         "description": "[Output Only] The status of the private endpoint service.",
+         "enum": [
+          "CREATING",
+          "ACTIVE",
+          "DELETING"
+         ]
+        },
+        "status": {
+         "type": "string",
+         "format": "enum",
+         "description": "[Output Only] The status of the private endpoint.",
+         "enum": [
+          "PENDING",
+          "ACTIVE",
+          "DELETING",
+          "FAILED"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1beta/projects/{project_id}/clusters/{cluster_id}/private_endpoints/{endpoint_id}": {
+   "delete": {
+    "summary": "Delete a private endpoint for a cluster.",
+    "description": "- For TiDB Cloud Dedicated clusters, you can delete a private endpoint for a cluster.\n- For TiDB Cloud Starter instances, you cannot create or manage private endpoint via API.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "cluster_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the cluster."
+      }
+     },
+     {
+      "in": "path",
+      "name": "endpoint_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the private endpoint to be deleted. You can get the ID from the `endpoints.id` field in the response of [List all private endpoints in a project](#tag/Cluster/operation/ListPrivateEndpoints)."
+      }
+     }
+    ],
+    "response": {
+     "type": "object"
+    }
+   }
+  },
+  "/api/v1beta/projects/{project_id}/private_endpoints": {
+   "get": {
+    "summary": "List all private endpoints in a project.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects](#tag/Project/operation/ListProjects)."
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "ListPrivateEndpointsOfProjectResp is the response for listing private endpoints for a project.",
+     "required": [
+      "endpoints"
+     ],
+     "properties": {
+      "endpoints": {
+       "type": "array",
+       "format": "array",
+       "description": "The private endpoints in the project.",
+       "items": {
+        "type": "object",
+        "properties": {
+         "cloud_provider": {
+          "type": "string",
+          "format": "string",
+          "description": "[Output Only] The cloud provider on which the private endpoint service is hosted.\n- `\"AWS\"`: the Amazon Web Services cloud provider\n- `\"GCP\"`: the Google Cloud cloud provider",
+          "enum": [
+           "AWS",
+           "GCP"
+          ]
+         },
+         "cluster_id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "[Output Only] The ID of the cluster."
+         },
+         "cluster_name": {
+          "type": "string",
+          "description": "[Output Only] The name of the cluster."
+         },
+         "endpoint_name": {
+          "type": "string",
+          "format": "string",
+          "description": "The format of the private endpoint name varies by cloud provider: `\"vpce-xxxx\"` for AWS and `\"projects/xxx/regions/xxx/forwardingRules/xxx\"` for Google Cloud."
+         },
+         "id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "[Output Only] The ID of private endpoint. It is used when you [deleting the endpoint](#tag/Cluster/operation/DeletePrivateEndpoint)."
+         },
+         "message": {
+          "type": "string",
+          "format": "enum",
+          "description": "[Output Only] The detailed message when the `status` is \"FAILED\"."
+         },
+         "region_name": {
+          "type": "string",
+          "description": "[Output Only] The region where the private endpoint is hosted, such as Oregon in AWS."
+         },
+         "service_name": {
+          "type": "string",
+          "format": "string",
+          "description": "[Output Only] The service name of the private endpoint."
+         },
+         "service_status": {
+          "type": "string",
+          "format": "enum",
+          "description": "[Output Only] The status of the private endpoint service.",
+          "enum": [
+           "CREATING",
+           "ACTIVE",
+           "DELETING"
+          ]
+         },
+         "status": {
+          "type": "string",
+          "format": "enum",
+          "description": "[Output Only] The status of the private endpoint.",
+          "enum": [
+           "PENDING",
+           "ACTIVE",
+           "DELETING",
+           "FAILED"
+          ]
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1beta/projects/{project_id}/restores": {
+   "get": {
+    "summary": "List the restore tasks in a project.",
+    "description": "\nFor TiDB Cloud Starter instances, you cannot create or manage restore tasks via API.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of your project. You can get the project ID from the response of [List all accessible projects.](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "query",
+      "name": "page",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The number of pages.",
+       "default": 1
+      }
+     },
+     {
+      "in": "query",
+      "name": "page_size",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The size of a page.",
+       "default": 10
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "This response for list restore.",
+     "properties": {
+      "items": {
+       "type": "array",
+       "description": "The items of all restore tasks.",
+       "items": {
+        "type": "object",
+        "description": "The items of all restore tasks.",
+        "properties": {
+         "backup_id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "The ID of the backup."
+         },
+         "cluster": {
+          "type": "object",
+          "description": "The information of the restored cluster. The restored cluster is the new cluster your backup data is restored to.",
+          "properties": {
+           "id": {
+            "type": "string",
+            "format": "uint64",
+            "description": "The ID of the restored cluster. The restored cluster is the new cluster your backup data is restored to."
+           },
+           "name": {
+            "type": "string",
+            "description": "The name of the restored cluster. The restored cluster is the new cluster your backup data is restored to."
+           },
+           "status": {
+            "type": "string",
+            "description": "The status of the restored cluster. Possible values are `\"AVAILABLE\"`, `\"CREATING\"`, `\"MODIFYING\"`, `\"PAUSED\"`, `\"RESUMING\"`, `\"UNAVAILABLE\"`, `\"IMPORTING\"`, and `\"CLEARED\"`."
+           }
+          }
+         },
+         "cluster_id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "The cluster ID of the backup."
+         },
+         "create_timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The creation time of the backup in UTC.\n\nThe time format follows the [ISO8601](http://en.wikipedia.org/wiki/ISO_8601) standard, which is `YYYY-MM-DD` (year-month-day) + T +`HH:MM:SS` (hour-minutes-seconds) + Z. For example, `2020-01-01T00:00:00Z`."
+         },
+         "error_message": {
+          "type": "string",
+          "description": "The error message of restore if failed."
+         },
+         "id": {
+          "type": "string",
+          "format": "uint64",
+          "description": "The ID of the restore task."
+         },
+         "status": {
+          "type": "string",
+          "description": "The status of the restore task.",
+          "enum": [
+           "PENDING",
+           "RUNNING",
+           "FAILED",
+           "SUCCESS"
+          ]
+         }
+        }
+       }
+      },
+      "total": {
+       "type": "integer",
+       "format": "int64",
+       "description": "The total number of restore tasks in the project."
+      }
+     }
+    }
+   },
+   "post": {
+    "summary": "Create a restore task.",
+    "description": "You can use this endpoint to restore data from a previously created backup file to a new cluster. In this endpoint, you must specify the configuration of the new cluster you want to restore data to.\n\n**Limitations:**\n\n- For TiDB Cloud Dedicated clusters, you can only restore data from a smaller node size to a larger node size.\n\n- You cannot restore data from a TiDB Cloud Dedicated cluster to a TiDB Cloud Starter instance.\n\nFor TiDB Cloud Starter instances, you cannot create restore tasks via API.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the project. You can get the project ID from the response of [List all accessible projects.](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "body",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "description": "CreateRestoreReq is the request for restoring backup to a new cluster.",
+       "required": [
+        "backup_id",
+        "name",
+        "cluster_spec"
+       ],
+       "properties": {
+        "backup_id": {
+         "type": "string",
+         "format": "uint64",
+         "description": "The ID of the backup."
+        },
+        "config": {
+         "type": "object",
+         "description": "The configuration of the cluster.",
+         "required": [
+          "root_password"
+         ],
+         "properties": {
+          "components": {
+           "type": "object",
+           "description": "The components of the cluster.\n\n**Limitations**:\n- For a TiDB Cloud Dedicated cluster, the `components` parameter is **required**.\n- For a TiDB Cloud Starter instance, the `components` value is **ignored**. Setting this configuration does not have any effects.",
+           "required": [
+            "tidb",
+            "tikv"
+           ],
+           "properties": {
+            "tidb": {
+             "type": "object",
+             "description": "The TiDB component of the cluster.",
+             "required": [
+              "node_size",
+              "node_quantity"
+             ],
+             "properties": {
+              "node_quantity": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n"
+              },
+              "node_size": {
+               "type": "string",
+               "description": "The size of the TiDB component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+              }
+             }
+            },
+            "tiflash": {
+             "type": "object",
+             "description": "The TiFlash component of the cluster.",
+             "required": [
+              "node_size",
+              "storage_size_gib",
+              "node_quantity"
+             ],
+             "properties": {
+              "node_quantity": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions)."
+              },
+              "node_size": {
+               "type": "string",
+               "description": "The size of the TiFlash component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+              },
+              "storage_size_gib": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The storage size of a node in the cluster. You can get the minimum and maximum of storage size from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n"
+              }
+             }
+            },
+            "tikv": {
+             "type": "object",
+             "description": "The TiKV component of the cluster.",
+             "required": [
+              "node_size",
+              "storage_size_gib",
+              "node_quantity"
+             ],
+             "properties": {
+              "node_quantity": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The number of nodes in the cluster. You can get the minimum and step of a node quantity from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Limitations**:\n- The `node_quantity` of TiKV must be a multiple of 3."
+              },
+              "node_size": {
+               "type": "string",
+               "description": "The size of the TiKV component in the cluster. You can get the available node size of each region from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions).\n\n**Additional combination rules**:\n- If the vCPUs of TiDB or TiKV component is 4, then their vCPUs need to be the same.\n- If the vCPUs of TiDB or TiKV component is 4, then the cluster does not support TiFlash."
+              },
+              "storage_size_gib": {
+               "type": "integer",
+               "format": "int32",
+               "description": "The storage size of a node in the cluster. You can get the minimum and maximum of storage size from the response of [List the cloud providers, regions and available specifications](#tag/Cluster/operation/ListProviderRegions)."
+              }
+             }
+            }
+           }
+          },
+          "ip_access_list": {
+           "type": "array",
+           "description": "A list of IP addresses and Classless Inter-Domain Routing (CIDR) addresses that are allowed to access the TiDB Cloud cluster via [standard connection](https://docs.pingcap.com/tidbcloud/connect-to-tidb-cluster#connect-via-standard-connection).",
+           "items": {
+            "type": "object",
+            "required": [
+             "cidr"
+            ],
+            "properties": {
+             "cidr": {
+              "type": "string",
+              "description": "The IP address or CIDR range that you want to add to the cluster's IP access list."
+             },
+             "description": {
+              "type": "string",
+              "description": "Description that explains the purpose of the entry."
+             }
+            }
+           }
+          },
+          "port": {
+           "type": "integer",
+           "format": "int32",
+           "description": "The TiDB port for connection. The port must be in the range of 1024-65535 except 10080.\n\n**Limitations**:\n- For a TiDB Cloud Starter instance, only port `4000` is available.",
+           "default": 4000,
+           "minimum": 1024,
+           "maximum": 65535
+          },
+          "root_password": {
+           "type": "string",
+           "description": "The root password to access the cluster. It must be 8-64 characters.",
+           "minLength": 8,
+           "maxLength": 64
+          }
+         }
+        },
+        "name": {
+         "type": "string",
+         "description": "The name of the restored cluster. The restored cluster is the new cluster your backup data is restored to.\n\n- The name must be 4-64 characters that only contain numbers, letters, and hyphens. The first and last character must be a letter or number.\n- This must be different from the name of the existing cluster.",
+         "pattern": "^[A-Za-z0-9][-A-Za-z0-9]{2,62}[A-Za-z0-9]$"
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "CreateRestoreResp is the response for restoring backup to a new cluster.",
+     "properties": {
+      "cluster_id": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the restored cluster. The restored cluster is the new cluster your backup data is restored to."
+      },
+      "id": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the restore task."
+      }
+     }
+    }
+   }
+  },
+  "/api/v1beta/projects/{project_id}/restores/{restore_id}": {
+   "get": {
+    "summary": "Get a restore task.",
+    "description": "\nFor TiDB Cloud Starter instances, you cannot manage restore tasks via API.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "project_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of your project. You can get the project ID from the response of [List all accessible projects.](#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "restore_id",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the restore task."
+      }
+     }
+    ],
+    "response": {
+     "type": "object",
+     "description": "The response for get restore.",
+     "properties": {
+      "backup_id": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the backup."
+      },
+      "cluster": {
+       "type": "object",
+       "description": "The information of the restored cluster. The restored cluster is the new cluster your backup data is restored to.",
+       "properties": {
+        "id": {
+         "type": "string",
+         "format": "uint64",
+         "description": "The ID of the restored cluster. The restored cluster is the new cluster your backup data is restored to."
+        },
+        "name": {
+         "type": "string",
+         "description": "The name of the restored cluster. The restored cluster is the new cluster your backup data is restored to."
+        },
+        "status": {
+         "type": "string",
+         "description": "The status of the restored cluster. Possible values are `\"AVAILABLE\"`, `\"CREATING\"`, `\"MODIFYING\"`, `\"PAUSED\"`, `\"RESUMING\"`, `\"UNAVAILABLE\"`, `\"IMPORTING\"`, and `\"CLEARED\"`."
+        }
+       }
+      },
+      "cluster_id": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The cluster ID of the backup."
+      },
+      "create_timestamp": {
+       "type": "string",
+       "format": "date-time",
+       "description": "The creation time of the backup in UTC.\n\nThe time format follows the [ISO8601](http://en.wikipedia.org/wiki/ISO_8601) standard, which is `YYYY-MM-DD` (year-month-day) + T +`HH:MM:SS` (hour-minutes-seconds) + Z. For example, `2020-01-01T00:00:00Z`."
+      },
+      "error_message": {
+       "type": "string",
+       "description": "The error message of restore if failed."
+      },
+      "id": {
+       "type": "string",
+       "format": "uint64",
+       "description": "The ID of the restore task."
+      },
+      "status": {
+       "type": "string",
+       "description": "The status of the restore task.",
+       "enum": [
+        "PENDING",
+        "RUNNING",
+        "FAILED",
+        "SUCCESS"
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1 @@
+terraform import tidbcloudext_v1beta_restore.example PROJECT_ID/RESTORE_ID

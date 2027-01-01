@@ -1,0 +1,1811 @@
+{
+ "host": "dataservice.tidbapi.com",
+ "paths": {
+  "/v1beta1/dataApps": {
+   "get": {
+    "summary": "List all Data Apps in a project.",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "projectId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the project that the Data App belongs to. You can get the project ID from the response of [List all accessible projects](https://docs.pingcap.com/tidbcloud/api/v1beta#tag/Project/operation/ListProjects)."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The maximum number of items to return. If it is not set or set to `0`, the default value `100` will be used.",
+       "default": 100,
+       "minimum": 1,
+       "maximum": 100
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The identifier of the current page, used to retrieve the next page of results. You can get this value from the `nextPageToken` field in the previous response. To access the first page of data, omit this field."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ListDataAppsResponse"
+    }
+   },
+   "post": {
+    "summary": "Create a Data App.",
+    "parameters": [
+     {
+      "in": "body",
+      "name": "dataApp",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/v1beta1DataApp"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1DataAppRes"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{dataAppId}": {
+   "delete": {
+    "summary": "Delete a Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     }
+    ],
+    "response": {
+     "type": "object"
+    }
+   },
+   "get": {
+    "summary": "Get a Data App by ID.",
+    "description": "With this endpoint, you can get the basic information of a Data App, such as `name`, `version`, `projectId`, and `clusterIds`. To get the `llmApiKey`, `languageCode`, and `llmModel` of a Chat2Query Data App, use the [Get Chat2Query Data App settings by ID](#tag/Data-App/operation/DataApp_UpdateChat2QuerySettings) endpoint instead.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1DataAppRes"
+    }
+   },
+   "patch": {
+    "summary": "Update a Data App.",
+    "description": "With this endpoint, you can update the `version`, `name`, or `description` of a Data App. To update the `llmApiKey`, `languageCode`, or `llmModel` settings of a Chat2Query App, use the [Update Chat2Query App settings by Data App ID](#tag/Data-App/operation/DataApp_GetChat2QuerySettings) endpoint instead.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "dataApp",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "string",
+         "description": "The user-defined description of the Data App.",
+         "minLength": 1000,
+         "maxLength": 0
+        },
+        "displayName": {
+         "type": "string",
+         "description": "The user-defined name of the Data App.",
+         "minLength": 1,
+         "maxLength": 32
+        },
+        "version": {
+         "type": "string",
+         "description": "The user-defined version number of the Data App, in the format of `x.x.x`.",
+         "default": "1.0.0",
+         "pattern": "^[1-9]\\.[0-9]\\.[0-9]$"
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1DataAppRes"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{dataAppId}/apiKeys": {
+   "get": {
+    "summary": "List all API keys for a Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The maximum number of items to return. If it is not set or set to `0`, the default value `100` will be used.",
+       "default": 100,
+       "minimum": 1,
+       "maximum": 100
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The identifier of the current page, used to retrieve the next page of results. You can get this value from the `nextPageToken` field in the previous response. To access the first page of data, omit this field."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ListApiKeysResponse"
+    }
+   },
+   "post": {
+    "summary": "Create an API key for a Data App.",
+    "description": "For each Data App, you can create up to **100** API keys.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "apiKey",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/v1beta1ApiKey"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ApiKey"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{dataAppId}/apiKeys/{apiKeyId}": {
+   "delete": {
+    "summary": "Delete an API key for a Data App.",
+    "description": "Before you delete an API key, make sure that the API key is not used by any Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "apiKeyId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the API key, which is returned when you [Create an API key](#tag/Data-API-Key/operation/APIKey_CreateApiKey)."
+      }
+     }
+    ],
+    "response": {
+     "type": "object"
+    }
+   },
+   "get": {
+    "summary": "Get an API key by ID.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "apiKeyId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the API key, which is returned when you [Create an API key](#tag/Data-API-Key/operation/APIKey_CreateApiKey)."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ApiKey"
+    }
+   },
+   "patch": {
+    "summary": "Update an API key for a Data App.",
+    "description": "With this endpoint, you can update the description, role, rate limit, or expiration time of an API key.\n\n**Note:** You cannot update an expired key.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "apiKeyId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the API key, which is returned when you [create an API key](#tag/Data-API-Key/operation/APIKey_CreateApiKey)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "apiKey",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/v1beta1ApiKey"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ApiKey"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{dataAppId}/apiSpec": {
+   "get": {
+    "summary": "Get the OpenAPI Specification of a Data App.",
+    "description": "TiDB Cloud Data Service supports generating the OpenAPI Specification 3.0 for each Data App, which enables you to interact with your endpoints in a standardized format. You can use this specification to generate standardized OpenAPI documentation, client SDKs, and server stubs.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "query",
+      "name": "format",
+      "schema": {
+       "type": "string",
+       "description": "The format of the generated OpenAPI Specification.",
+       "enum": [
+        "JSON",
+        "YAML"
+       ],
+       "default": "JSON"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ApiSpec"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{dataAppId}/chat2querySettings": {
+   "get": {
+    "summary": "Get Chat2Query Data App settings by ID.",
+    "description": "With this endpoint, you can get the settings of a Chat2Query Data App, such as `name`, `llmApiKey`, `languageCode`, and `llmModel`. To get basic information, such as `version`, `projectId`, and `clusterIds`, use the [Get a Data App by ID](#tag/Data-App/operation/DataApp_GetDataApp) endpoint instead.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Chat2QuerySettingsRes"
+    }
+   },
+   "patch": {
+    "summary": "Update Chat2Query Data App settings by ID.",
+    "description": "With this endpoint, you can update the `llmApiKey`, `languageCode`, or `llmModel` settings of a Chat2Query Data App. To update the version, name, or description, use the [Update a Data App](#tag/Data-App/operation/DataApp_UpdateDataApp) endpoint instead.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "chat2querySettings",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "languageCode": {
+         "type": "string",
+         "description": "The language to use for this Chat2Query Data App. Value options: `\"English\"` or `\"Chinese\"`.",
+         "required": [
+          "languageCode"
+         ]
+        },
+        "llmApiKey": {
+         "type": "string",
+         "description": "The access key required to use your large language model (LLM) service. Leaving this blank limits you to 100 queries per day. To bypass the query limit, specify your access key of [OpenAI models](https://platform.openai.com/docs/models) in the `sk-xxxx` format.",
+         "required": [
+          "llmApiKey"
+         ]
+        },
+        "llmModel": {
+         "type": "string",
+         "description": "The LLM model to use for this Chat2Query Data App.\n**Note:** You cannot use the `gpt-4` or `gpt-4o` model without a valid `llmApiKey`. Value options: `gpt-4`, `gpt-4o`, `gpt-4o-mini`.",
+         "required": [
+          "llmModel"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Chat2QuerySettingsRes"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{dataAppId}/dataSources": {
+   "get": {
+    "summary": "List all data sources in a Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The maximum number of items to return. If it is not set or set to `0`, the default value `100` will be used.",
+       "default": 100,
+       "minimum": 1,
+       "maximum": 100
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The identifier of the current page, used to retrieve the next page of results. You can get this value from the `nextPageToken` field in the previous response. To access the first page of data, omit this field."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ListDataSourcesResponse"
+    }
+   },
+   "post": {
+    "summary": "Create a data source for a Data App.",
+    "description": "With this endpoint, you can link a cluster to a Data App. Then, the Data App can access and manipulate data in the cluster.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "dataSource",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "required": [
+        "clusterId"
+       ],
+       "properties": {
+        "clusterId": {
+         "type": "string",
+         "description": "The ID of the cluster that needs to be linked to the Data App."
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1DataSource"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{dataAppId}/dataSources/{clusterId}": {
+   "delete": {
+    "summary": "Delete a data source for a Data App.",
+    "description": "With this endpoint, you can unlink a cluster from a Data App. Then, the existing endpoints in the Data App cannot access the cluster anymore.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the cluster that is linked to the Data App."
+      }
+     }
+    ],
+    "response": {
+     "type": "object"
+    }
+   },
+   "get": {
+    "summary": "Get a data source by ID.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "clusterId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the cluster that is linked to the Data App."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1DataSource"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{dataAppId}/deployments": {
+   "get": {
+    "summary": "List all deployments for a Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The maximum number of items to return. If it is not set or set to `0`, the default value `100` will be used.",
+       "default": 100,
+       "minimum": 1,
+       "maximum": 100
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The identifier of the current page, used to retrieve the next page of results. You can get this value from the `nextPageToken` field in the previous response. To access the first page of data, omit this field."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ListDeploymentsResponse"
+    }
+   },
+   "post": {
+    "summary": "Create a deployment for a Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "deployment",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "properties": {
+        "description": {
+         "type": "string",
+         "description": "The description of the deployment."
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Deployment"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{dataAppId}/deployments/{deploymentId}": {
+   "get": {
+    "summary": "Get a deployment by ID.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "path",
+      "name": "deploymentId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the deployment, which is returned when you [Create a deployment](#tag/Deployment/operation/Deployment_CreateDeployment)."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1Deployment"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{dataAppId}/endpoints": {
+   "get": {
+    "summary": "List all endpoints in a Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageSize",
+      "schema": {
+       "type": "integer",
+       "format": "int32",
+       "description": "The maximum number of items to return. If it is not set or set to `0`, the default value `100` will be used.",
+       "default": 100,
+       "minimum": 1,
+       "maximum": 100
+      }
+     },
+     {
+      "in": "query",
+      "name": "pageToken",
+      "schema": {
+       "type": "string",
+       "description": "The identifier of the current page, used to retrieve the next page of results. You can get this value from the `nextPageToken` field in the previous response. To access the first page of data, omit this field."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1ListEndpointsResponse"
+    }
+   },
+   "post": {
+    "summary": "Create an endpoint for a Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "endpoint",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/v1beta1Endpoint"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1EndpointRes"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{dataAppId}/systemEndpointConfig": {
+   "get": {
+    "summary": "List all system endpoints in a Data App.",
+    "description": "TiDB Cloud Data Service provides an endpoint library with predefined system endpoints that you can directly add to your Data App, reducing the effort in your endpoint development.\n\nFor example, the `POST:/system/query` system endpoint enables you to execute any SQL statement by simply passing the statement in the predefined `sql` parameter. This endpoint facilitates the immediate execution of SQL queries, enhancing flexibility and efficiency.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1SystemEndpointConfigRes"
+    }
+   },
+   "patch": {
+    "summary": "Update the configuration of system endpoints.",
+    "description": "With this endpoint, you can enable or disable the system endpoints in a Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dataAppId",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The ID of the Data App. You can get the ID from the response of [List all Data Apps in a project](#tag/Data-App/operation/DataApp_ListDataApps)."
+      }
+     },
+     {
+      "in": "body",
+      "name": "systemEndpointConfig",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "required": [
+        "items"
+       ],
+       "properties": {
+        "items": {
+         "type": "array",
+         "description": "The configuration items of system endpoints in a Data App.",
+         "required": [
+          "items"
+         ],
+         "items": {
+          "$ref": "#/definitions/v1beta1SystemEndpointConfigItem"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1SystemEndpointConfigRes"
+    }
+   }
+  },
+  "/v1beta1/dataApps/{endpoint.name}": {
+   "delete": {
+    "summary": "Delete an endpoint for a Data App.",
+    "description": "Before you delete an endpoint, make sure that the endpoint is not online. Otherwise, the endpoint cannot be deleted.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "endpoint.name",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The unique identifier for the endpoint. For example: `dataApps/dataapp-yxNzAuFP/endpoints/1874778`. You can get the value from the response of [List all endpoints in a Data App](#tag/Endpoint/operation/Endpoint_ListEndpoints).",
+       "pattern": "dataApps/[^/]+/endpoints/[^/]+"
+      }
+     }
+    ],
+    "response": {
+     "type": "object"
+    }
+   },
+   "get": {
+    "summary": "Get an endpoint for a Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "endpoint.name",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The unique identifier for the endpoint. For example: `dataApps/dataapp-yxNzAuFP/endpoints/1874778`. You can get the value from the response of [List all endpoints in a Data App](#tag/Endpoint/operation/Endpoint_ListEndpoints).",
+       "pattern": "dataApps/[^/]+/endpoints/[^/]+"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1EndpointRes"
+    }
+   },
+   "patch": {
+    "summary": "Update an endpoint for a Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "endpoint.name",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The unique identifier for the endpoint. For example: `dataApps/dataapp-yxNzAuFP/endpoints/1874778`. You can get the value from the response of [List all endpoints in a Data App](#tag/Endpoint/operation/Endpoint_ListEndpoints).",
+       "pattern": "dataApps/[^/]+/endpoints/[^/]+"
+      }
+     },
+     {
+      "in": "body",
+      "name": "endpoint",
+      "required": true,
+      "schema": {
+       "$ref": "#/definitions/v1beta1Endpoint"
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1EndpointRes"
+    }
+   }
+  },
+  "/v1beta1/{endpoint.name}/test": {
+   "post": {
+    "summary": "Test an endpoint for a Data App.",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "endpoint.name",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "description": "The unique identifier for the endpoint. For example: `dataApps/dataapp-yxNzAuFP/endpoints/1874778`. You can get the value from the response of [List all endpoints in a Data App](#tag/Endpoint/operation/Endpoint_ListEndpoints).",
+       "pattern": "dataApps/[^/]+/endpoints/[^/]+"
+      }
+     },
+     {
+      "in": "body",
+      "name": "endpoint.param",
+      "required": true,
+      "schema": {
+       "type": "object",
+       "required": [
+        "args"
+       ],
+       "properties": {
+        "args": {
+         "type": "array",
+         "items": {
+          "$ref": "#/definitions/v1beta1EndpointArgs"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "response": {
+     "$ref": "#/definitions/v1beta1TestEndpointResponse"
+    }
+   }
+  }
+ },
+ "definitions": {
+  "ApiKeyApiKeyExpireSetting": {
+   "type": "object",
+   "description": "The expiration settings for the API key.",
+   "properties": {
+    "apiKeyTtl": {
+     "type": "integer",
+     "format": "int64",
+     "description": "The expiration time for the key, in minutes.\nThe filed is only available when `expireOption` is set to `EXPIRE_OPTION_SET_TTL`.",
+     "minimum": 1,
+     "maximum": 525600
+    },
+    "expireOption": {
+     "$ref": "#/definitions/ApiKeyExpireOption",
+     "default": "EXPIRE_OPTION_NEVER_EXPIRE"
+    }
+   }
+  },
+  "ApiKeyExpireOption": {
+   "type": "string",
+   "description": "The method used to determine the API key's expiration:\n- `EXPIRE_OPTION_NEVER_EXPIRE`: this key will never expire\n - `EXPIRE_OPTION_SET_TTL`: this key will expire after the time specified by `apikeyTtl`",
+   "enum": [
+    "EXPIRE_OPTION_NEVER_EXPIRE",
+    "EXPIRE_OPTION_SET_TTL"
+   ],
+   "default": "EXPIRE_OPTION_NEVER_EXPIRE"
+  },
+  "ApiKeyExpireState": {
+   "type": "string",
+   "description": "The expiration state of the API key:\n- `EXPIRE_STATE_NEVER_EXPIRE`: this API key never expires\n - `EXPIRE_STATE_EXPIRED`: this API key has expired\n - `EXPIRE_STATE_NOT_EXPIRE`: this API key is currently active",
+   "enum": [
+    "EXPIRE_STATE_NEVER_EXPIRE",
+    "EXPIRE_STATE_EXPIRED",
+    "EXPIRE_STATE_NOT_EXPIRE"
+   ],
+   "default": "EXPIRE_STATE_NEVER_EXPIRE"
+  },
+  "ApiKeyRole": {
+   "type": "string",
+   "description": "Controls whether the API key can read or write data to the clusters linked to the Data App.\n- `READ_AND_WRITE`: allows the API key to read and write data. You can use this API key to execute all SQL statements, such as DML and DDL statements.\n - `READ_ONLY`:  only allows the API key to read data, such as `SELECT`, `SHOW`, `USE`, `DESC`, and `EXPLAIN` statements.",
+   "enum": [
+    "READ_AND_WRITE",
+    "READ_ONLY"
+   ],
+   "default": "READ_ONLY"
+  },
+  "DeploymentOriginInfo": {
+   "type": "object",
+   "description": "If the `origin` is `\"GitHub\"`, this filed displays the corresponding commit information.",
+   "properties": {
+    "commit": {
+     "type": "string",
+     "description": "The commit ID associated with the deployment.",
+     "readOnly": true
+    },
+    "diffUrl": {
+     "type": "string",
+     "description": "The URL to view the diff of the changes in the commit.",
+     "readOnly": true
+    }
+   }
+  },
+  "TestEndpointResponseColumn": {
+   "type": "object",
+   "properties": {
+    "col": {
+     "type": "string",
+     "description": "The column name of the requested data table."
+    },
+    "dataType": {
+     "type": "string",
+     "description": "The column type of the requested data table."
+    },
+    "nullable": {
+     "type": "boolean",
+     "description": "Whether the column of the requested data table supports null values."
+    }
+   }
+  },
+  "TestEndpointResponseData": {
+   "type": "object",
+   "properties": {
+    "columns": {
+     "type": "array",
+     "description": "Returns the columns and columns' details of the requested data table of the endpoint.",
+     "items": {
+      "$ref": "#/definitions/TestEndpointResponseColumn"
+     }
+    },
+    "result": {
+     "$ref": "#/definitions/TestEndpointResponseResult"
+    },
+    "rows": {
+     "type": "array",
+     "description": "Return the columns and data results of the requested data table of the endpoint.",
+     "items": {
+      "$ref": "#/definitions/TestEndpointResponseRow"
+     }
+    }
+   }
+  },
+  "TestEndpointResponseResult": {
+   "type": "object",
+   "description": "Return basic information about request execution. For example: whether the execution is successful, execution time, number of items returned, etc.",
+   "properties": {
+    "code": {
+     "type": "integer",
+     "format": "int32",
+     "description": "HTTPS status code of the request."
+    },
+    "endMs": {
+     "type": "string",
+     "format": "int64",
+     "description": "The request's end timestamp. For example: 1704871891474"
+    },
+    "latency": {
+     "type": "string",
+     "description": "The request latency. For example: 194ms"
+    },
+    "limit": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The maximum number of returned rows set by the request."
+    },
+    "message": {
+     "type": "string",
+     "description": "HTTPS result message of the request. If the status code returned by the request is 200, OK is returned here. If there is an error in the request, the specific reason for the error is returned."
+    },
+    "rowAffect": {
+     "type": "integer",
+     "format": "int32",
+     "description": "When executing non-query SQL statements, the number of rows affected."
+    },
+    "rowCount": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The number of rows that the request should return. Sometimes the maximum number of returned rows set by the user is exceeded. But in the end, only the number of rows returned is the minimum of these two values."
+    },
+    "startMs": {
+     "type": "string",
+     "format": "int64",
+     "description": "The request's start timestamp. For example: 1704871891280"
+    }
+   }
+  },
+  "TestEndpointResponseRow": {
+   "type": "object",
+   "properties": {
+    "items": {
+     "type": "object",
+     "description": "The columns and data results of the requested data table of the endpoint.",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "v1beta1ApiKey": {
+   "type": "object",
+   "description": "An API key of a Data App. ",
+   "required": [
+    "description",
+    "role",
+    "rateLimitRpm"
+   ],
+   "properties": {
+    "apiKeyExpireSetting": {
+     "$ref": "#/definitions/ApiKeyApiKeyExpireSetting",
+     "description": "The API Key expire setting"
+    },
+    "description": {
+     "type": "string",
+     "description": "The description of the API key."
+    },
+    "rateLimitRpm": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The maximum number of API requests allowed per minute using this key. For Chat2Query Data Apps, you cannot modify this field.",
+     "default": 100,
+     "minimum": 1,
+     "maximum": 1000
+    },
+    "role": {
+     "$ref": "#/definitions/ApiKeyRole",
+     "description": "Role of the API Key"
+    }
+   }
+  },
+  "v1beta1ApiKeyRes": {
+   "type": "object",
+   "description": "An API key of a Data App",
+   "properties": {
+    "apiKeyExpireSetting": {
+     "$ref": "#/definitions/ApiKeyApiKeyExpireSetting",
+     "description": "The expiration settings for the API key."
+    },
+    "apiKeyId": {
+     "type": "string",
+     "format": "uint64",
+     "description": "The ID of the API key."
+    },
+    "description": {
+     "type": "string",
+     "description": "The description of the API key."
+    },
+    "expireState": {
+     "$ref": "#/definitions/ApiKeyExpireState",
+     "description": "Expire state of the API Key"
+    },
+    "expireTime": {
+     "type": "string",
+     "description": "The time at which the API key will expire. The time format follows the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard. For example: `\"2023-06-03T06:52:08Z\"`."
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the API key, which is generated by the API and follows the format `dataApps/{dataAppId}/apiKeys/{apiKey}`."
+    },
+    "privateKey": {
+     "type": "string",
+     "description": "The private key for the API key. This is only fully displayed when the key is initially created. For security reasons, subsequent requests will obscure most of the key, revealing only the last four characters."
+    },
+    "publicKey": {
+     "type": "string",
+     "description": "The public key for the API key."
+    },
+    "rateLimitRpm": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The maximum number of API requests allowed per minute using this key."
+    },
+    "role": {
+     "$ref": "#/definitions/ApiKeyRole",
+     "description": "The role of the API key."
+    }
+   }
+  },
+  "v1beta1ApiSpec": {
+   "type": "object",
+   "properties": {
+    "content": {
+     "type": "string",
+     "description": "The content of the OpenAPI Specification for the Data App."
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the OpenAPI Specification, which is generated by the API and follows the format `dataApps/{dataAppId}/apiSpec`."
+    }
+   }
+  },
+  "v1beta1Chat2QuerySettingsRes": {
+   "type": "object",
+   "required": [
+    "llmApiKey",
+    "languageCode",
+    "llmModel"
+   ],
+   "properties": {
+    "languageCode": {
+     "type": "string",
+     "description": "The language to use for this Chat2Query Data App.",
+     "required": [
+      "languageCode"
+     ]
+    },
+    "llmApiKey": {
+     "type": "string",
+     "description": "The access key required to use your large language model (LLM) service.",
+     "required": [
+      "llmApiKey"
+     ]
+    },
+    "llmModel": {
+     "type": "string",
+     "description": "The LLM model to use for this Chat2Query Data App.",
+     "required": [
+      "llmModel"
+     ]
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the Chat2Query Data App settings, which is generated by the API and follows the format `dataApps/{data_app}/chat2querySettings`."
+    }
+   }
+  },
+  "v1beta1DataApp": {
+   "type": "object",
+   "properties": {
+    "appType": {
+     "$ref": "#/definitions/v1beta1DataAppType",
+     "description": "The type of the Data App.\n - `DATAAPP`: standard Data APP\n - `CHAT2QUERY`: Chat2Query Data App"
+    },
+    "clusterIds": {
+     "type": "array",
+     "description": "The IDs of the clusters that the Data App's data source is linked to.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "createdAt": {
+     "type": "string",
+     "readOnly": true
+    },
+    "dataAppId": {
+     "type": "string",
+     "description": "The ID of the Data App.",
+     "readOnly": true
+    },
+    "description": {
+     "type": "string",
+     "description": "The user-defined description of the Data App.",
+     "required": [
+      "description"
+     ],
+     "minLength": 0,
+     "maxLength": 1000
+    },
+    "displayName": {
+     "type": "string",
+     "description": "The user-defined name of the Data App.",
+     "required": [
+      "displayName"
+     ],
+     "minLength": 1,
+     "maxLength": 32
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the Data App, which is generated by the API and follows the format `dataApps/{dataAppId}`",
+     "readOnly": true
+    },
+    "projectId": {
+     "type": "string",
+     "description": "The ID of the project that the Data App belongs to. You can get the project ID from the response of [List all accessible projects](https://docs.pingcap.com/tidbcloud/api/v1beta#tag/Project/operation/ListProjects).",
+     "required": [
+      "projectId"
+     ]
+    },
+    "updatedAt": {
+     "type": "string",
+     "readOnly": true
+    },
+    "version": {
+     "type": "string",
+     "description": "The user-defined version number of the Data App, in the format of `x.x.x`.",
+     "default": "1.0.0",
+     "required": [
+      "version"
+     ],
+     "pattern": "^[1-9]\\.[0-9]\\.[0-9]$"
+    }
+   }
+  },
+  "v1beta1DataAppRes": {
+   "type": "object",
+   "properties": {
+    "appType": {
+     "$ref": "#/definitions/v1beta1DataAppType",
+     "description": "The type of the Data App.\n - `DATAAPP`: standard Data APP\n - `CHAT2QUERY`: Chat2Query Data App"
+    },
+    "clusterIds": {
+     "type": "array",
+     "description": "The IDs of the clusters that the Data App's data source is linked to.",
+     "items": {
+      "type": "string"
+     }
+    },
+    "createdAt": {
+     "type": "string",
+     "description": "The timestamp when the Data App was created. The time format follows the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard. For example: `\"2023-06-03T06:52:08Z\"`."
+    },
+    "dataAppId": {
+     "type": "string",
+     "description": "The ID of the Data App.",
+     "readOnly": true
+    },
+    "description": {
+     "type": "string",
+     "description": "The user-defined description of the Data App."
+    },
+    "displayName": {
+     "type": "string",
+     "description": "The user-defined name of the Data App."
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the Data App, which is generated by the API and follows the format `dataApps/{data_app_id}`."
+    },
+    "projectId": {
+     "type": "string",
+     "description": "The ID of the project that the Data App belongs to."
+    },
+    "updatedAt": {
+     "type": "string",
+     "description": "The timestamp when the Data App was last updated. The time format follows the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard. For example: `\"2023-06-03T06:52:08Z\"`."
+    },
+    "version": {
+     "type": "string",
+     "description": "The user-defined version number of the Data App.",
+     "default": "1.0.0"
+    }
+   }
+  },
+  "v1beta1DataAppType": {
+   "type": "string",
+   "description": "The type of the Data App.\n - `DATAAPP`: standard Data APP\n - `CHAT2QUERY`: Chat2Query Data App",
+   "enum": [
+    "DATAAPP",
+    "CHAT2QUERY"
+   ]
+  },
+  "v1beta1DataSource": {
+   "type": "object",
+   "properties": {
+    "clusterDisplay": {
+     "type": "string",
+     "description": "The name of the cluster."
+    },
+    "clusterId": {
+     "type": "string",
+     "description": "The IDs of the clusters that the Data App's data source is linked to."
+    },
+    "clusterProvider": {
+     "type": "string",
+     "description": "The cloud provider on which your TiDB cluster is hosted.\n- `\"aws\"`: the Amazon Web Services cloud provider\n- `\"gcp\"`: the Google Cloud cloud provider"
+    },
+    "clusterRegion": {
+     "type": "string",
+     "description": "The region code of the cluster."
+    },
+    "clusterRegionDisplay": {
+     "type": "string",
+     "description": "The name of the cluster region as shown in the TiDB Cloud console."
+    },
+    "clusterType": {
+     "type": "string",
+     "description": "The cluster type:\n- `\"Serverless\"`: a [TiDB Cloud Starter](https://docs.pingcap.com/tidbcloud/select-cluster-tier#tidb-cloud-serverless) cluster\n- `\"Dedicated\"`: a [TiDB Cloud Dedicated](https://docs.pingcap.com/tidbcloud/select-cluster-tier#tidb-cloud-dedicated) cluster"
+    },
+    "createdAt": {
+     "type": "string",
+     "description": "The timestamp when the Data App was created. The time format follows the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard. For example: `\"2023-06-03T06:52:08Z\"`."
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the data source, which is generated by the API and follows the format `dataApps/{dataAppId}/dataSources/{clusterId}`."
+    }
+   }
+  },
+  "v1beta1Deployment": {
+   "type": "object",
+   "properties": {
+    "createdAt": {
+     "type": "string",
+     "description": "The timestamp when the deployment was created. The time format follows the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard. For example: `\"2023-06-03T06:52:08Z\"`.",
+     "readOnly": true
+    },
+    "createdBy": {
+     "type": "string",
+     "description": "The creator of the deployment.",
+     "readOnly": true
+    },
+    "deployedAt": {
+     "type": "string",
+     "description": "The timestamp when the deployment was deployed. The time format follows the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard. For example: `\"2023-06-03T06:52:08Z\"`.",
+     "readOnly": true
+    },
+    "deploymentId": {
+     "type": "string",
+     "description": "The ID of the deployment.",
+     "readOnly": true
+    },
+    "description": {
+     "type": "string",
+     "description": "The description of the deployment."
+    },
+    "finishedAt": {
+     "type": "string",
+     "description": "The timestamp when the deployment was finished. The time format follows the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard. For example: `\"2023-06-03T06:52:08Z\"`.",
+     "readOnly": true
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the deployment, which is generated by the API and follows the format `dataApps/{dataAppId}/deployments/{deploymentId}`."
+    },
+    "origin": {
+     "type": "string",
+     "description": "The source of the deployment:\n- `\"UI\"`: the deployment is submitted through this API or [TiDB Cloud console](https://tidbcloud.com)\n- `\"GitHub\"`: the deployment is [submitted through GitHub](https://docs.pingcap.com/tidbcloud/data-service-manage-github-connection)",
+     "readOnly": true
+    },
+    "originInfo": {
+     "$ref": "#/definitions/DeploymentOriginInfo",
+     "description": "If the `origin` is `\"GitHub\"`, this filed displays the corresponding commit information."
+    },
+    "status": {
+     "type": "string",
+     "description": "The status of the deployment: `\"success\"` or `\"failed\"`.",
+     "readOnly": true
+    },
+    "statusErrorMessage": {
+     "type": "string",
+     "description": "If the deployment failed, this filed displays the error message.",
+     "readOnly": true
+    }
+   }
+  },
+  "v1beta1Endpoint": {
+   "type": "object",
+   "required": [
+    "displayName",
+    "path",
+    "method",
+    "clusterId",
+    "settings",
+    "tag",
+    "sqlTemplate"
+   ],
+   "properties": {
+    "batchOperation": {
+     "type": "boolean",
+     "description": "Controls whether to enable the endpoint to operate in batch mode. When it is set to `true`, you can operate on multiple rows in a single request."
+    },
+    "clusterId": {
+     "type": "string",
+     "description": "The ID of the TiDB cluster that is linked to the endpoint."
+    },
+    "description": {
+     "type": "string",
+     "description": "The user-defined description of the endpoint.",
+     "minLength": 0,
+     "maxLength": 2000
+    },
+    "displayName": {
+     "type": "string",
+     "description": "The name of the endpoint. By default, it is the same as the `path` value.",
+     "pattern": "^[a-zA-Z0-9_\\-\\/\\[\\]]+$",
+     "minLength": 1,
+     "maxLength": 32
+    },
+    "method": {
+     "type": "string",
+     "description": "The user-defined HTTP method of the endpoint. The supported HTTP methods are: `GET`, `POST`, `PUT`, and `DELETE`."
+    },
+    "params": {
+     "type": "array",
+     "description": "The parameters used in the endpoint.",
+     "items": {
+      "$ref": "#/definitions/v1beta1EndpointParams"
+     }
+    },
+    "path": {
+     "type": "string",
+     "description": "The user-defined HTTP path of the endpoint in the Data App. A path must start with a slash (`/`). For example: `\"/v1/hello\"`.",
+     "pattern": "^\\/([a-zA-Z0-9_]+\\/)*[a-zA-Z0-9_]+$",
+     "minLength": 2,
+     "maxLength": 64
+    },
+    "settings": {
+     "$ref": "#/definitions/v1beta1EndpointSettings",
+     "description": "The settings used in the endpoint."
+    },
+    "sqlTemplate": {
+     "type": "string",
+     "description": "Specifies the SQL statements to query data through the endpoint."
+    },
+    "tag": {
+     "type": "string",
+     "description": "The tag used for identifying a group of endpoints.",
+     "default": "Default"
+    }
+   }
+  },
+  "v1beta1EndpointArgs": {
+   "type": "object",
+   "required": [
+    "items"
+   ],
+   "properties": {
+    "items": {
+     "type": "object",
+     "description": "The key-value pairs used as parameters for endpoint testing, in the format of `key:value`. All values are of the string type. For example: `\"limit\":\"2\"`",
+     "additionalProperties": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "v1beta1EndpointParams": {
+   "type": "object",
+   "required": [
+    "name",
+    "type"
+   ],
+   "properties": {
+    "defaultValue": {
+     "type": "string",
+     "description": "The default value of the parameter. Make sure that the value matches the type of parameter you specified. Otherwise, the endpoint returns an error."
+    },
+    "description": {
+     "type": "string",
+     "description": "The description of the parameter."
+    },
+    "enum": {
+     "type": "string",
+     "description": "Specifies the value options of the parameter. To specify multiple values, you can separate them with a comma (`,`). For example: `\"1,2\"`."
+    },
+    "itemType": {
+     "type": "#/definitions/v1beta1EndpointParamsItemType",
+     "description": "The item type of an array type parameter. \n - `string`\n - `number`\n - `integer`"
+    },
+    "name": {
+     "type": "string",
+     "description": "The user-defined name of the parameter."
+    },
+    "required": {
+     "type": "boolean",
+     "description": "Specifies whether the parameter is required in the request."
+    },
+    "type": {
+     "$ref": "#/definitions/v1beta1EndpointParamsType",
+     "description": "The user-defined data type of the parameter. \n - `string`\n - `number`\n - `integer`\n - `bool`\n - `array`"
+    }
+   }
+  },
+  "v1beta1EndpointParamsItemType": {
+   "type": "string",
+   "description": "The item type of an array type parameter. \n - `string`\n - `number`\n - `integer`",
+   "enum": [
+    "string",
+    "number",
+    "integer"
+   ]
+  },
+  "v1beta1EndpointParamsRes": {
+   "type": "object",
+   "properties": {
+    "defaultValue": {
+     "type": "string",
+     "description": "The default value of the parameter. Make sure that the value matches the type of parameter you specified. Otherwise, the endpoint returns an error."
+    },
+    "description": {
+     "type": "string",
+     "description": "The description of the parameter."
+    },
+    "enum": {
+     "type": "string",
+     "description": "Specifies the value options of the parameter. To specify multiple values, you can separate them with a comma (`,`). For example: `\"1,2\"`."
+    },
+    "itemType": {
+     "type": "#/definitions/v1beta1EndpointParamsItemType",
+     "description": "The item type of an array type parameter. \n - `string`\n - `number`\n - `integer`"
+    },
+    "name": {
+     "type": "string",
+     "description": "The user-defined name of the parameter."
+    },
+    "required": {
+     "type": "boolean",
+     "description": "Specifies whether the parameter is required in the request."
+    },
+    "type": {
+     "$ref": "#/definitions/v1beta1EndpointParamsType",
+     "description": "The user-defined data type of the parameter. \n - `string`\n - `number`\n - `integer`\n - `bool`\n - `array`"
+    }
+   }
+  },
+  "v1beta1EndpointParamsType": {
+   "type": "string",
+   "description": "The user-defined data type of the parameter. \n - `string`\n - `number`\n - `integer`\n - `bool`\n - `array`",
+   "enum": [
+    "string",
+    "number",
+    "integer",
+    "bool",
+    "array"
+   ]
+  },
+  "v1beta1EndpointRes": {
+   "type": "object",
+   "properties": {
+    "batchOperation": {
+     "type": "boolean",
+     "description": "Controls whether to enable the endpoint to operate in batch mode. When it is set to `true`, you can operate on multiple rows in a single request."
+    },
+    "clusterId": {
+     "type": "string",
+     "description": "The ID of the TiDB cluster that is linked to the endpoint."
+    },
+    "createdAt": {
+     "type": "string",
+     "description": "The timestamp when the endpoint was created. The time format follows the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard. For example: `\"2023-06-03T06:52:08Z\"`."
+    },
+    "description": {
+     "type": "string",
+     "description": "The user-defined description of the endpoint."
+    },
+    "displayName": {
+     "type": "string",
+     "description": "The name of the endpoint. By default, it is the same as the `path` value. You can update the name using [Update an endpoint for a Data App](#tag/Endpoint/operation/Endpoint_UpdateEndpoint)."
+    },
+    "method": {
+     "type": "string",
+     "description": "The user-defined HTTP method of the endpoint. The supported HTTP methods are: `GET`, `POST`, `PUT`, and `DELETE`."
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the endpoint, which is generated by the API and follows the format `dataApps/{dataAppId}/endpoints/{endpointId}`."
+    },
+    "params": {
+     "type": "array",
+     "description": "The parameters used in the endpoint.",
+     "items": {
+      "$ref": "#/definitions/v1beta1EndpointParamsRes"
+     }
+    },
+    "path": {
+     "type": "string",
+     "description": "The user-defined HTTP path of the endpoint in the Data App. A path must start with a slash (`/`). For example: `/v1/hello`."
+    },
+    "returnType": {
+     "type": "string",
+     "description": "The response format of the endpoint. Currently, only JSON is supported, represented by the value \"json\". There is no need for user configuration."
+    },
+    "settings": {
+     "$ref": "#/definitions/v1beta1EndpointSettingsRes",
+     "description": "The settings used in the endpoint."
+    },
+    "sqlTemplate": {
+     "type": "string",
+     "description": "Specifies the SQL statements to query data through the endpoint."
+    },
+    "status": {
+     "type": "string",
+     "description": "The deployment status of the endpoint:\n- `\"deployed\"`: the endpoint has been successfully deployed\n- `\"draft\"`: the endpoint is currently a draft and has not been deployed yet"
+    },
+    "tag": {
+     "type": "string",
+     "description": "The tag used for identifying a group of endpoints.",
+     "default": "Default"
+    },
+    "type": {
+     "type": "string",
+     "description": "The type of the endpoint, which cannot be set by the user.",
+     "default": "sql_endpoint"
+    },
+    "updatedAt": {
+     "type": "string",
+     "description": "The timestamp when the endpoint was last updated. The time format follows the [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) standard. For example: `\"2023-06-03T06:52:08Z\"`."
+    }
+   }
+  },
+  "v1beta1EndpointSettings": {
+   "type": "object",
+   "description": "The settings used in the endpoint.",
+   "required": [
+    "timeout",
+    "rowLimit",
+    "paginationEnabled",
+    "cacheEnabled",
+    "cacheTtl"
+   ],
+   "properties": {
+    "cacheEnabled": {
+     "type": "boolean",
+     "description": "Controls whether to cache the response returned by your `GET` requests within a specified time-to-live (TTL) period."
+    },
+    "cacheTtl": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The time-to-live (TTL) period in seconds for cached response when `cacheEnabled` is set to `true`.",
+     "minimum": 30,
+     "maximum": 600
+    },
+    "paginationEnabled": {
+     "type": "boolean",
+     "description": "Controls whether to enable the pagination for the results returned by the `GET` request. When pagination is enabled, you can paginate the results by specifying `page` and `page_size` as query parameters when calling the endpoint."
+    },
+    "rowLimit": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The maximum number of rows that the endpoint can operate or return.",
+     "minimum": 1,
+     "maximum": 2000
+    },
+    "timeout": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The user-defined timeout for the endpoint in milliseconds.",
+     "minimum": 1,
+     "maximum": 60000
+    }
+   }
+  },
+  "v1beta1EndpointSettingsRes": {
+   "type": "object",
+   "description": "The settings used in the endpoint.",
+   "properties": {
+    "cacheEnabled": {
+     "type": "boolean",
+     "description": "Controls whether to cache the response returned by your `GET` requests within a specified time-to-live (TTL) period."
+    },
+    "cacheTtl": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The time-to-live (TTL) period in seconds for cached response when `cacheEnabled` is set to `true`.",
+     "minimum": 30,
+     "maximum": 600
+    },
+    "paginationEnabled": {
+     "type": "boolean",
+     "description": "Controls whether to enable the pagination for the results returned by the `GET` request. When pagination is enabled, you can paginate the results by specifying `page` and `page_size` as query parameters when calling the endpoint."
+    },
+    "rowLimit": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The maximum number of rows that the endpoint can operate or return.",
+     "minimum": 1,
+     "maximum": 2000
+    },
+    "timeout": {
+     "type": "integer",
+     "format": "int32",
+     "description": "The user-defined timeout for the endpoint in milliseconds.",
+     "minimum": 1,
+     "maximum": 60000
+    }
+   }
+  },
+  "v1beta1ListApiKeysResponse": {
+   "type": "object",
+   "properties": {
+    "apiKeys": {
+     "type": "array",
+     "description": "The items of API keys in the Data App.",
+     "items": {
+      "$ref": "#/definitions/v1beta1ApiKeyRes"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results."
+    }
+   }
+  },
+  "v1beta1ListDataAppsResponse": {
+   "type": "object",
+   "properties": {
+    "dataApps": {
+     "type": "array",
+     "description": "The items of Data Apps in the project.",
+     "items": {
+      "$ref": "#/definitions/v1beta1DataAppRes"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results."
+    }
+   }
+  },
+  "v1beta1ListDataSourcesResponse": {
+   "type": "object",
+   "properties": {
+    "dataSources": {
+     "type": "array",
+     "description": "The items of data sources in the Data App.",
+     "items": {
+      "$ref": "#/definitions/v1beta1DataSource"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results."
+    }
+   }
+  },
+  "v1beta1ListDeploymentsResponse": {
+   "type": "object",
+   "properties": {
+    "deployments": {
+     "type": "array",
+     "description": "The items of deployments in the Data App.",
+     "items": {
+      "$ref": "#/definitions/v1beta1Deployment"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results."
+    }
+   }
+  },
+  "v1beta1ListEndpointsResponse": {
+   "type": "object",
+   "properties": {
+    "endpoints": {
+     "type": "array",
+     "description": "The items of endpoints in the Data App.",
+     "items": {
+      "$ref": "#/definitions/v1beta1EndpointRes"
+     }
+    },
+    "nextPageToken": {
+     "type": "string",
+     "description": "The token to retrieve the next page of results."
+    }
+   }
+  },
+  "v1beta1SystemEndpointConfigItem": {
+   "type": "object",
+   "required": [
+    "type",
+    "key",
+    "enabled"
+   ],
+   "properties": {
+    "enabled": {
+     "type": "boolean",
+     "description": "Controls whether to enable the system endpoint in a Data App.",
+     "required": [
+      "enabled"
+     ]
+    },
+    "key": {
+     "type": "string",
+     "description": "The key of the system endpoint, combining the HTTP method and endpoint path. For example: `\"POST:/system/query\"`.",
+     "required": [
+      "key"
+     ]
+    },
+    "type": {
+     "type": "string",
+     "description": "The type of the system endpoint.",
+     "required": [
+      "type"
+     ]
+    }
+   }
+  },
+  "v1beta1SystemEndpointConfigRes": {
+   "type": "object",
+   "required": [
+    "items"
+   ],
+   "properties": {
+    "items": {
+     "type": "array",
+     "description": "The configuration items of system endpoints in a Data App.",
+     "required": [
+      "items"
+     ],
+     "items": {
+      "$ref": "#/definitions/v1beta1SystemEndpointConfigItem"
+     }
+    },
+    "name": {
+     "type": "string",
+     "description": "The unique identifier for the system endpoint configurations in a Data App, which is generated by the API and follows the format `dataApps/{data_app}/systemEndpointConfig`."
+    }
+   }
+  },
+  "v1beta1TestEndpointResponse": {
+   "type": "object",
+   "properties": {
+    "data": {
+     "$ref": "#/definitions/TestEndpointResponseData",
+     "description": "The response of testing the endpoint."
+    },
+    "type": {
+     "type": "string",
+     "description": "Endpoint's type."
+    }
+   }
+  }
+ }
+}

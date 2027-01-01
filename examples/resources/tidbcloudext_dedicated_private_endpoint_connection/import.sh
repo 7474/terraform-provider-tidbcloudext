@@ -1,0 +1,1 @@
+terraform import tidbcloudext_dedicated_private_endpoint_connection.example CLUSTER_ID/TIDB_NODE_GROUP_ID/PRIVATE_ENDPOINT_CONNECTION_ID
