@@ -7,6 +7,13 @@ on:
   # the environment github-pages does not accept deployments of tags. Run it
   # manually after a release was changed or deleted.
   workflow_dispatch:
+  # Publish changes of the page.
+  push:
+    branches:
+      - main
+    paths:
+      - 'internal/mirror/**'
+      - '.github/workflows/mirror.yml'
 
 permissions:
   contents: read
