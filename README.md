@@ -56,6 +56,9 @@ export TIDBCLOUD_PUBLIC_KEY=...
 export TIDBCLOUD_PRIVATE_KEY=...
 ```
 
+> [!NOTE]
+> TiDB Cloud の「public key」と「private key」は、暗号の鍵ペアではありません。実質的には Digest 認証のユーザー名とパスワードです。
+
 必要な Terraform のバージョン
 
 - 基本機能: 1.10 以降でテスト

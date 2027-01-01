@@ -51,5 +51,5 @@ variable "tidbcloud_private_key" {
 ### Optional
 
 - `endpoints` (Map of String) Base URLs that replace those of the API, for tests. The keys are `v1beta`, `iam`, `dedicated`, `serverless`, `billing`, `dataservice`, `msp` and `premium`.
-- `private_key` (String, Sensitive) The private key of a TiDB Cloud API key. Defaults to the environment variable `TIDBCLOUD_PRIVATE_KEY`. **Warning:** Do not write this value in the configuration. Use the environment variable or a sensitive variable.
-- `public_key` (String) The public key of a TiDB Cloud API key. Defaults to the environment variable `TIDBCLOUD_PUBLIC_KEY`.
+- `private_key` (String, Sensitive) The private key of a TiDB Cloud API key, which is in effect the password for the API. Defaults to the environment variable `TIDBCLOUD_PRIVATE_KEY`. **Warning:** Do not write this value in the configuration. Use the environment variable or a sensitive variable.
+- `public_key` (String) The public key of a TiDB Cloud API key. Despite its name, it is not a cryptographic key, but in effect the user name for the API. Defaults to the environment variable `TIDBCLOUD_PUBLIC_KEY`.
