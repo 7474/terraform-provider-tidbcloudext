@@ -1,6 +1,7 @@
 // Command mirror writes the index of a provider network mirror for the
 // releases of this repository. The index refers to the archives of the
-// releases, so that it can be served as a static website.
+// releases, so that it can be served as a static website. A page for people
+// explains the installation.
 //
 // It reads releases as the GitHub API returns them from the standard input:
 //
@@ -10,31 +11,86 @@
 package main
 
 import (
+	"bytes"
+	_ "embed"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html/template"
 	"io"
 	"log"
+	"maps"
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
+
+	"golang.org/x/mod/semver"
 )
 
 // address is the address of the provider in configurations.
 const address = "registry.terraform.io/7474/tidbcloudext"
 
-const page = `<!DOCTYPE html>
-<meta charset="utf-8">
-<title>terraform-provider-tidbcloudext</title>
-<p>This is a <a href="https://developer.hashicorp.com/terraform/internals/provider-network-mirror-protocol">network mirror</a>
-for the <a href="https://github.com/7474/terraform-provider-tidbcloudext">Terraform provider tidbcloudext</a>.</p>
-`
+const repository = "https://github.com/7474/terraform-provider-tidbcloudext"
+
+// cliConfig and configuration are the examples on the page. They are the same
+// as in INSTALL.md.
+const (
+	cliConfig = `provider_installation {
+  network_mirror {
+    url     = "https://7474.github.io/terraform-provider-tidbcloudext/"
+    include = ["registry.terraform.io/7474/tidbcloudext"]
+  }
+  direct {
+    exclude = ["registry.terraform.io/7474/tidbcloudext"]
+  }
+}`
+	configuration = `terraform {
+  required_providers {
+    tidbcloudext = {
+      source  = "7474/tidbcloudext"
+      version = "%s"
+    }
+  }
+}
+
+provider "tidbcloudext" {}
+
+data "tidbcloudext_projects" "all" {}
+
+output "projects" {
+  value = data.tidbcloudext_projects.all.projects[*].name
+}`
+)
+
+//go:embed page.html
+var pageTemplate string
+
+// page is the content of the page for people.
+type page struct {
+	Repository    string
+	Latest        string
+	CLIConfig     string
+	Configuration string
+	// Platforms are those of the latest version.
+	Platforms []string
+	Releases  []pageRelease
+}
+
+type pageRelease struct {
+	Version   string
+	URL       string
+	Date      string
+	Platforms []string
+}
 
 type release struct {
-	TagName string  `json:"tag_name"`
-	Draft   bool    `json:"draft"`
-	Assets  []asset `json:"assets"`
+	TagName     string  `json:"tag_name"`
+	URL         string  `json:"html_url"`
+	PublishedAt string  `json:"published_at"`
+	Draft       bool    `json:"draft"`
+	Assets      []asset `json:"assets"`
 }
 
 type asset struct {
@@ -70,6 +126,7 @@ func main() {
 
 func write(releases io.Reader, dir string) error {
 	versions := map[string]version{}
+	var published []pageRelease
 	decoder := json.NewDecoder(releases)
 	for {
 		var r release
@@ -82,6 +139,10 @@ func write(releases io.Reader, dir string) error {
 		}
 		if name, archives := archivesOf(r); len(archives) > 0 {
 			versions[name] = version{Archives: archives}
+			date, _, _ := strings.Cut(r.PublishedAt, "T")
+			published = append(published, pageRelease{
+				Version: name, URL: r.URL, Date: date, Platforms: slices.Sorted(maps.Keys(archives)),
+			})
 		}
 	}
 	if len(versions) == 0 {
@@ -110,7 +171,36 @@ func write(releases io.Reader, dir string) error {
 			return err
 		}
 	}
-	return os.WriteFile(filepath.Join(dir, "index.html"), []byte(page), 0o644)
+	return writePage(published, filepath.Join(dir, "index.html"))
+}
+
+// writePage writes the page with the instructions for the installation.
+func writePage(published []pageRelease, name string) error {
+	slices.SortFunc(published, func(a, b pageRelease) int { return semver.Compare("v"+b.Version, "v"+a.Version) })
+	latest := published[0]
+	for _, r := range published {
+		if semver.Prerelease("v"+r.Version) == "" {
+			latest = r
+			break
+		}
+	}
+	t, err := template.New("page").Parse(pageTemplate)
+	if err != nil {
+		return err
+	}
+	var content bytes.Buffer
+	err = t.Execute(&content, page{
+		Repository:    repository,
+		Latest:        latest.Version,
+		CLIConfig:     cliConfig,
+		Configuration: fmt.Sprintf(configuration, latest.Version),
+		Platforms:     latest.Platforms,
+		Releases:      published,
+	})
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(name, content.Bytes(), 0o644)
 }
 
 // archivesOf returns the version of a release and its archives by platform.
