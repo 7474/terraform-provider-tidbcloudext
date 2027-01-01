@@ -48,7 +48,11 @@ TiDB Cloud のアラートは、このプロバイダでは設定できません
 
 Starter、Essential、Premium には、連携を設定する API がありません。
 
+費用のアラートは、[Budgets](https://docs.pingcap.com/tidbcloud/tidb-cloud-budget/) という別の機能です。`serverless_cluster` に 0 より大きい `spending_limit` を書くと、TiDB Cloud が上限に連動する予算を自動で作り、75%、90%、100% で通知します。組織やプロジェクトを対象にした予算には API がなく、コンソールで作成します。
+
 状態だけなら、プランを問わずデータソースから取得できます。ただし、データソースは Terraform を実行したときにしか読まれないので、常時の監視の代わりにはなりません。
+
+プランごとの具体的な構成は [OPERATIONS.md](OPERATIONS.md) にまとめています。
 
 ## 一度きりの処理
 
@@ -124,6 +128,8 @@ root パスワードは `dedicated_cluster_reset_root_password` と `tidb_reset_
 
 - SQL ユーザーと、データベース内の権限
 - 組み込みのアラートのルールと通知先
+- 組織やプロジェクトの予算
+- Dedicated と v1beta2 のインスタンスの、自動バックアップの設定
 - Dedicated 以外のメトリクスの外部連携
 - VPC ピアリングと、プロジェクトの CIDR
 - Dedicated の追加のノードグループと、IP アクセスリスト

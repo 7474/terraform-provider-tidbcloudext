@@ -38,17 +38,58 @@ func readExamples(t *testing.T, kind, file string, want int) string {
 		if err != nil {
 			t.Fatal(err)
 		}
-		text := topLevelBlock.ReplaceAllStringFunc(string(raw), func(block string) string {
-			match := topLevelBlock.FindStringSubmatch(block)
-			if match[1] == "variable" || strings.HasPrefix(match[2], "aws_") {
-				return ""
-			}
-			return block
-		})
-		text = awsReference.ReplaceAllString(text, `"vpce-1"`)
-		b.WriteString(variable.ReplaceAllString(text, `"password"`))
+		b.WriteString(selfContained(string(raw)))
 	}
 	return b.String()
+}
+
+// selfContained removes the variables and the resources of other providers.
+func selfContained(config string) string {
+	config = topLevelBlock.ReplaceAllStringFunc(config, func(block string) string {
+		match := topLevelBlock.FindStringSubmatch(block)
+		if match[1] == "variable" || strings.HasPrefix(match[2], "aws_") || strings.HasPrefix(match[2], "datadog_") {
+			return ""
+		}
+		return block
+	})
+	config = awsReference.ReplaceAllString(config, `"vpce-1"`)
+	return variable.ReplaceAllString(config, `"password"`)
+}
+
+// TestOperationsGuide plans the examples of OPERATIONS.md.
+func TestOperationsGuide(t *testing.T) {
+	t.Parallel()
+	raw, err := os.ReadFile(filepath.Join("..", "..", "OPERATIONS.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var config strings.Builder
+	for _, match := range regexp.MustCompile("(?s)```terraform\n(.*?)```").FindAllStringSubmatch(string(raw), -1) {
+		config.WriteString(selfContained(match[1]))
+	}
+
+	f := newFakeAPI(t)
+	bill := get("/bills/{billedMonth}")
+	cost := "100"
+	f.handle(apispec.Billing, bill, func(fakeRequest) (int, any) {
+		return http.StatusOK, object{"overview": object{"totalCost": cost}}
+	})
+	f.handle(apispec.Premium, get("/changefeeds:listCCUs"), func(fakeRequest) (int, any) {
+		return http.StatusOK, object{"ccus": []any{object{"name": "4ccu"}}}
+	})
+	resource.UnitTest(t, resource.TestCase{
+		TerraformVersionChecks:   []tfversion.TerraformVersionCheck{tfversion.SkipBelow(tfversion.Version1_14_0)},
+		ProtoV6ProviderFactories: testProviders(),
+		Steps: []resource.TestStep{
+			{Config: f.providerConfig() + config.String(), PlanOnly: true, ExpectNonEmptyPlan: true},
+			{
+				PreConfig:   func() { cost = "50001" },
+				Config:      f.providerConfig() + config.String(),
+				PlanOnly:    true,
+				ExpectError: regexp.MustCompile("postcondition failed"),
+			},
+		},
+	})
 }
 
 // TestExamples plans the examples of the documentation.
