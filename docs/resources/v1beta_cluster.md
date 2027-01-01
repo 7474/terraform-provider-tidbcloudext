@@ -5,6 +5,7 @@ subcategory: "Projects and v1beta"
 description: |-
   Manages a cluster with the v1beta API.
   -> The newer APIs have more features. Prefer tidbcloudext_dedicated_cluster, tidbcloudext_serverless_cluster and tidbcloudext_tidb for new clusters.
+  ~> Warning: secrets. Terraform stores the values of the following arguments in plain text in the state and in plan files: config.root_password. To avoid this, use their write-only https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments variants with the suffix _wo, which require Terraform 1.11 or later.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta/.
 ---
 
@@ -13,6 +14,8 @@ description: |-
 Manages a cluster with the v1beta API.
 
 -> The newer APIs have more features. Prefer `tidbcloudext_dedicated_cluster`, `tidbcloudext_serverless_cluster` and `tidbcloudext_tidb` for new clusters.
+
+~> **Warning: secrets.** Terraform stores the values of the following arguments in plain text in the state and in plan files: `config.root_password`. To avoid this, use their [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) variants with the suffix `_wo`, which require Terraform 1.11 or later.
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta/).
 
@@ -114,7 +117,7 @@ Optional:
   Defaults to `4000`.
 
   Changing this forces a new resource to be created.
-- `root_password` (String, Sensitive) The root password to access the cluster. It must be 8-64 characters. This cannot be changed after the creation.
+- `root_password` (String, Sensitive) The root password to access the cluster. It must be 8-64 characters. This cannot be changed after the creation. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `root_password_wo` to avoid this.
 - `root_password_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `root_password`, which is not stored in the state. Requires Terraform 1.11 or later. The root password to access the cluster. It must be 8-64 characters. This cannot be changed after the creation.
 - `root_password_wo_version` (Number) The version of `root_password_wo`. Change it to apply a new value. This cannot be changed after the creation.
 

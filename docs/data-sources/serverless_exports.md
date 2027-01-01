@@ -125,7 +125,6 @@ Read-Only:
 Read-Only:
 
 - `auth_type` (String) The authentication method for accessing Azure Blob Storage.
-- `sas_token` (String) The Shared Access Signature (SAS) token for accessing Azure Blob Storage.
 - `uri` (String) The Azure Blob URI of the export target, in the format of `azure://<account>.blob.core.windows.net/<container>/<path>` or `https://<account>.blob.core.windows.net/<container>/<path>`.
 
 
@@ -135,7 +134,6 @@ Read-Only:
 Read-Only:
 
 - `auth_type` (String) The authentication method for accessing Google Cloud Storage.
-- `service_account_key` (String) The service account key for accessing Google Cloud Storage.
 - `uri` (String) The Google Cloud Storage URI of the export target.
 
 
@@ -154,7 +152,6 @@ Read-Only:
 Read-Only:
 
 - `id` (String) The AccessKey ID for accessing Alibaba Cloud OSS.
-- `secret` (String) The AccessKey secret for accessing Alibaba Cloud OSS.
 
 
 
@@ -174,4 +171,3 @@ Read-Only:
 Read-Only:
 
 - `id` (String) The access key ID for accessing the S3 bucket.
-- `secret` (String) The secret access key for accessing the S3 bucket.

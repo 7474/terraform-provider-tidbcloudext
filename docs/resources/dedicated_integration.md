@@ -4,12 +4,18 @@ page_title: "tidbcloudext_dedicated_integration Resource - tidbcloudext"
 subcategory: "Dedicated (v1beta1)"
 description: |-
   Manages the integration of the metrics of a TiDB Cloud Dedicated cluster with Datadog, New Relic or Prometheus.
+  ~> Warning: secrets. Terraform stores the values of the following arguments in plain text in the state and in plan files: datadog.api_key, newrelic.api_key. To avoid this, use their write-only https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments variants with the suffix _wo, which require Terraform 1.11 or later.
+  ~> Warning: secrets. Terraform stores the following values, which the API returns, in plain text in the state: prometheus.key. This cannot be avoided. Encrypt the state and restrict the access to it https://developer.hashicorp.com/terraform/language/manage-sensitive-data.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta1/dedicated/.
 ---
 
 # tidbcloudext_dedicated_integration (Resource)
 
 Manages the integration of the metrics of a TiDB Cloud Dedicated cluster with Datadog, New Relic or Prometheus.
+
+~> **Warning: secrets.** Terraform stores the values of the following arguments in plain text in the state and in plan files: `datadog.api_key`, `newrelic.api_key`. To avoid this, use their [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) variants with the suffix `_wo`, which require Terraform 1.11 or later.
+
+~> **Warning: secrets.** Terraform stores the following values, which the API returns, in plain text in the state: `prometheus.key`. This cannot be avoided. [Encrypt the state and restrict the access to it](https://developer.hashicorp.com/terraform/language/manage-sensitive-data).
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta1/dedicated/).
 
@@ -63,7 +69,7 @@ variable "datadog_api_key" {
 
 Optional:
 
-- `api_key` (String, Sensitive) The Datadog API key used to authenticate your integration. This field is write-only and will be masked in all responses.
+- `api_key` (String, Sensitive) The Datadog API key used to authenticate your integration. This field is write-only and will be masked in all responses. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `api_key_wo` to avoid this.
 - `api_key_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `api_key`, which is not stored in the state. Requires Terraform 1.11 or later. The Datadog API key used to authenticate your integration. This field is write-only and will be masked in all responses.
 - `api_key_wo_version` (Number) The version of `api_key_wo`. Change it to apply a new value.
 - `site` (String) The Datadog site region where your cluster metrics are sent.
@@ -82,7 +88,7 @@ Read-Only:
 
 Optional:
 
-- `api_key` (String, Sensitive) The New Relic ingestion key used to connect your cluster to New Relic. This field is write-only and will be masked in all responses.
+- `api_key` (String, Sensitive) The New Relic ingestion key used to connect your cluster to New Relic. This field is write-only and will be masked in all responses. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `api_key_wo` to avoid this.
 - `api_key_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `api_key`, which is not stored in the state. Requires Terraform 1.11 or later. The New Relic ingestion key used to connect your cluster to New Relic. This field is write-only and will be masked in all responses.
 - `api_key_wo_version` (Number) The version of `api_key_wo`. Change it to apply a new value.
 - `site` (String) The New Relic ingestion site where your cluster metrics are sent.
@@ -101,7 +107,7 @@ Read-Only:
 
 Read-Only:
 
-- `key` (String, Sensitive) The generated read-only API key for authenticating Prometheus queries. The API returns the full value only when the object is created.
+- `key` (String, Sensitive) The generated read-only API key for authenticating Prometheus queries. **Warning:** Terraform stores this value in plain text in the state.
 - `query_endpoint` (String) The Prometheus-compatible HTTP endpoint for querying your cluster metrics.
 
 ## Import

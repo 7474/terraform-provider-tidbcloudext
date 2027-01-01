@@ -249,7 +249,7 @@ var (
 )
 
 func newResource(definition *resourceDefinition) func() resource.Resource {
-	derive := sync.OnceValue(definition.attributes)
+	derive := sync.OnceValue(func() attributes { return warnSecrets(definition.attributes(), resourceSchema) })
 	return func() resource.Resource { return &genericResource{definition: definition, attributes: derive} }
 }
 
@@ -259,7 +259,7 @@ func (r *genericResource) Metadata(_ context.Context, req resource.MetadataReque
 
 func (r *genericResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: describe(r.definition.description, r.definition.service),
+		MarkdownDescription: describe(r.definition.description, r.definition.service, r.attributes(), resourceSchema),
 		DeprecationMessage:  r.definition.deprecation,
 		Attributes:          resourceAttributes(r.attributes()),
 	}

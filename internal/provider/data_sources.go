@@ -37,8 +37,8 @@ func v1betaDataSources() []*dataSourceDefinition {
 
 func iamDataSources() []*dataSourceDefinition {
 	return inService(apispec.IAM, []*dataSourceDefinition{
-		{name: "api_keys", description: "Lists API keys.", read: get("/apikeys"), list: "api_keys", listKey: "apiKeys", adjust: without("secret_key")},
-		{name: "api_key", description: "Gets an API key. The API does not return the secret key.", read: get("/apikeys/{accessKey}"), adjust: without("secret_key")},
+		{name: "api_keys", description: "Lists API keys.", read: get("/apikeys"), list: "api_keys", listKey: "apiKeys"},
+		{name: "api_key", description: "Gets an API key. The API does not return the secret key.", read: get("/apikeys/{accessKey}")},
 		{name: "members", description: "Lists the members of an organization.", read: get("/members"), list: "members", listKey: "users"},
 		{name: "audit_logs", description: "Lists the console audit logs of an organization.", read: get("/auditLogs"), list: "audit_logs", listKey: "auditLogs"},
 	})
@@ -48,8 +48,8 @@ func serverlessDataSources() []*dataSourceDefinition {
 	full := map[string]string{"view": "FULL"}
 	return inService(apispec.Serverless, []*dataSourceDefinition{
 		{name: "serverless_regions", description: "Lists the regions for TiDB Cloud Starter and Essential instances.", read: get("/regions"), list: "regions", listKey: "regions"},
-		{name: "serverless_clusters", description: "Lists TiDB Cloud Starter and Essential instances.", read: get("/clusters"), list: "clusters", listKey: "clusters", adjust: without("root_password")},
-		{name: "serverless_cluster", description: "Gets a TiDB Cloud Starter or Essential instance.", read: get("/clusters/{clusterId}"), query: full, adjust: without("root_password")},
+		{name: "serverless_clusters", description: "Lists TiDB Cloud Starter and Essential instances.", read: get("/clusters"), list: "clusters", listKey: "clusters"},
+		{name: "serverless_cluster", description: "Gets a TiDB Cloud Starter or Essential instance.", read: get("/clusters/{clusterId}"), query: full},
 		{name: "serverless_branches", description: "Lists the branches of a TiDB Cloud Starter or Essential instance.", read: get("/clusters/{clusterId}/branches"), list: "branches", listKey: "branches"},
 		{name: "serverless_branch", description: "Gets a branch of a TiDB Cloud Starter or Essential instance.", read: get("/clusters/{clusterId}/branches/{branchId}"), query: full},
 		{name: "serverless_exports", description: "Lists the export tasks of a TiDB Cloud Starter or Essential instance.", read: get("/clusters/{clusterId}/exports"), list: "exports", listKey: "exports"},
@@ -71,8 +71,8 @@ func dedicatedDataSources() []*dataSourceDefinition {
 		{name: "dedicated_node_specs", description: "Lists the node specifications in a region for TiDB Cloud Dedicated clusters.", read: get("/regions/{regionId}/nodeSpecs"), list: "node_specs", listKey: "nodeSpecs"},
 		{name: "dedicated_node_spec", description: "Gets a node specification for TiDB Cloud Dedicated clusters.", read: get("/regions/{regionId}/componentTypes/{componentType}/nodeSpecs/{nodeSpecKey}")},
 		{name: "dedicated_node_quota", description: "Gets the maximum number of nodes of TiDB Cloud Dedicated clusters in an organization.", read: get("/clusters:showNodeQuota")},
-		{name: "dedicated_clusters", description: "Lists TiDB Cloud Dedicated clusters.", read: get("/clusters"), list: "clusters", listKey: "clusters", adjust: without("root_password")},
-		{name: "dedicated_cluster", description: "Gets a TiDB Cloud Dedicated cluster.", read: get("/clusters/{clusterId}"), adjust: without("root_password")},
+		{name: "dedicated_clusters", description: "Lists TiDB Cloud Dedicated clusters.", read: get("/clusters"), list: "clusters", listKey: "clusters"},
+		{name: "dedicated_cluster", description: "Gets a TiDB Cloud Dedicated cluster.", read: get("/clusters/{clusterId}")},
 		{name: "dedicated_log_redaction_policy", description: "Gets the log redaction policy of a TiDB Cloud Dedicated cluster.", read: get("/clusters/{clusterId}/logRedactionPolicy")},
 		{name: "dedicated_private_link_service", description: "Gets the private link service of a TiDB node group of a TiDB Cloud Dedicated cluster.", read: get(nodeGroup + "/privateLinkService")},
 		{name: "dedicated_private_endpoint_connections", description: "Lists the private endpoint connections of a TiDB node group of a TiDB Cloud Dedicated cluster. Set `cluster_id` and `tidb_node_group_id` to `-` to list the connections of all clusters of a project.", read: get(privateEndpoints), list: "private_endpoint_connections", listKey: "privateEndpointConnections"},
@@ -96,8 +96,8 @@ func dedicatedDataSources() []*dataSourceDefinition {
 func tidbDataSources() []*dataSourceDefinition {
 	return inService(apispec.Premium, []*dataSourceDefinition{
 		{name: "tidb_regions", description: "Lists the regions for TiDB Cloud Premium and Essential instances of the v1beta2 API.", read: get("/regions"), list: "regions", listKey: "regions"},
-		{name: "tidbs", description: "Lists TiDB Cloud Premium and Essential instances of the v1beta2 API.", read: get("/tidbs"), list: "tidbs", listKey: "tidbs", adjust: without("root_password")},
-		{name: "tidb", description: "Gets a TiDB Cloud Premium or Essential instance of the v1beta2 API.", read: get("/tidbs/{tidbId}"), adjust: without("root_password")},
+		{name: "tidbs", description: "Lists TiDB Cloud Premium and Essential instances of the v1beta2 API.", read: get("/tidbs"), list: "tidbs", listKey: "tidbs"},
+		{name: "tidb", description: "Gets a TiDB Cloud Premium or Essential instance of the v1beta2 API.", read: get("/tidbs/{tidbId}")},
 		{name: "tidb_cloud_provider_info", description: "Gets the account of the cloud provider that TiDB Cloud uses for an instance. Use it to grant the instance access to your resources.", read: get("/tidbs/{tidbId}/cloudProviderInfo")},
 		{name: "tidb_ca_certificate", description: "Gets the URL of the CA certificate for connections to an instance.", read: get("/tidbs/{tidbId}/caCertificateUrl")},
 		{name: "tidb_restore_status", description: "Gets the progress of the restore of an instance.", read: get("/tidbs/{tidbId}:getRestoreStatus")},
@@ -117,12 +117,12 @@ func dataServiceDataSources() []*dataSourceDefinition {
 		{name: "data_app_data_source", description: "Gets a cluster that is linked to a Data App.", read: get(dataApp + "/dataSources/{clusterId}")},
 		{name: "data_app_endpoints", description: "Lists the endpoints of a Data App. The `endpoint_id` is the last part of the `name`.", read: get(dataApp + "/endpoints"), list: "endpoints", listKey: "endpoints"},
 		{name: "data_app_endpoint", description: "Gets an endpoint of a Data App.", read: get(dataAppEndpoint).at(dataAppEndpointURL)},
-		{name: "data_app_api_keys", description: "Lists the API keys of a Data App.", read: get(dataApp + "/apiKeys"), list: "api_keys", listKey: "apiKeys", adjust: without("private_key")},
-		{name: "data_app_api_key", description: "Gets an API key of a Data App. The API does not return the private key.", read: get(dataApp + "/apiKeys/{apiKeyId}"), responseFields: dataAppAPIKeyFields, adjust: without("private_key")},
+		{name: "data_app_api_keys", description: "Lists the API keys of a Data App.", read: get(dataApp + "/apiKeys"), list: "api_keys", listKey: "apiKeys"},
+		{name: "data_app_api_key", description: "Gets an API key of a Data App. The API does not return the private key.", read: get(dataApp + "/apiKeys/{apiKeyId}"), responseFields: dataAppAPIKeyFields},
 		{name: "data_app_deployments", description: "Lists the deployments of a Data App.", read: get(dataApp + "/deployments"), list: "deployments", listKey: "deployments"},
 		{name: "data_app_deployment", description: "Gets a deployment of a Data App.", read: get(dataApp + "/deployments/{deploymentId}")},
 		{name: "data_app_system_endpoint_config", description: "Gets the configuration of the system endpoints of a Data App.", read: get(dataApp + "/systemEndpointConfig")},
-		{name: "data_app_chat2query_settings", description: "Gets the settings of a Chat2Query Data App.", read: get(dataApp + "/chat2querySettings"), adjust: without("llm_api_key")},
+		{name: "data_app_chat2query_settings", description: "Gets the settings of a Chat2Query Data App.", read: get(dataApp + "/chat2querySettings")},
 		{name: "data_app_api_spec", description: "Gets the OpenAPI specification of the endpoints of a Data App.", read: get(dataApp + "/apiSpec")},
 	})
 }

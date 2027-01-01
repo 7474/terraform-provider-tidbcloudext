@@ -4,12 +4,15 @@ page_title: "tidbcloudext_msp_customer_signup_url Ephemeral Resource - tidbcloud
 subcategory: "MSP (deprecated)"
 description: |-
   Creates a signup URL for a customer of a managed service provider (MSP).
+  -> Terraform does not store the following secrets: customer_signup_url.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta1/msp/.
 ---
 
 # tidbcloudext_msp_customer_signup_url (Ephemeral Resource)
 
 Creates a signup URL for a customer of a managed service provider (MSP).
+
+-> Terraform does not store the following secrets: `customer_signup_url`.
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta1/msp/).
 
@@ -24,5 +27,5 @@ ephemeral "tidbcloudext_msp_customer_signup_url" "example" {}
 
 ### Read-Only
 
-- `customer_signup_url` (String, Sensitive) The signup URL of the MSP customer. The API returns the full value only when the object is created.
+- `customer_signup_url` (String, Sensitive) The signup URL of the MSP customer. Terraform does not store this value.
 - `expired_at` (String) The expired time of the MSP customer signup url.

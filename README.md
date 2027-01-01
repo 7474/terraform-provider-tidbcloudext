@@ -68,6 +68,8 @@ export TIDBCLOUD_PRIVATE_KEY=...
 - シークレット
   - 入力のシークレットには、state に保存されない書き込み専用の引数（`*_wo`）があります。値を変えたら `*_wo_version` も変えてください。
   - `tidbcloudext_api_key` と `tidbcloudext_data_app_api_key` が発行する鍵は state に保存されます。
+  - データソースは、パスワードや鍵などのシークレットを返しません。例外は `tidbcloudext_dedicated_integrations` の、Prometheus 用の読み取り専用キーです。
+  - 注意が必要なリソースは[ドキュメントの冒頭](docs/index.md)に一覧があり、各ページの概要と属性にも警告があります。
 - 変更できない属性
   - API で変更できない属性を変えると、リソースは置き換えられます。計画の `forces replacement` を確認してください。
   - データを失ってまで置き換える価値のない属性（ラベルなど）は、置き換えずに計画時のエラーにします。

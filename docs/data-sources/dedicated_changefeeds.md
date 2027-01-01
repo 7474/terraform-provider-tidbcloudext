@@ -102,7 +102,6 @@ Read-Only:
 Read-Only:
 
 - `blob_uri` (String) The Azure Blob container URI. For example, `https://myaccount.blob.core.windows.net/mycontainer/cdc-data`.
-- `sas_token` (String) The SAS token for Azure Blob authentication. This field is input-only and not returned in responses.
 
 
 <a id="nestedatt--changefeeds--azure_blob--storage_flush_config"></a>
@@ -190,7 +189,6 @@ Read-Only:
    - `SASL_PLAIN`: SASL/PLAIN authentication.
    - `SASL_SCRAM_SHA_256`: SASL/SCRAM-SHA-256 authentication.
    - `SASL_SCRAM_SHA_512`: SASL/SCRAM-SHA-512 authentication.
-- `password` (String) The SASL password for Kafka authentication.
 - `username` (String) The SASL username for Kafka authentication.
 
 
@@ -257,7 +255,6 @@ Read-Only:
 
 Read-Only:
 
-- `basic_auth_password` (String) The basic authentication password for Schema Registry.
 - `basic_auth_username` (String) The basic authentication username for Schema Registry.
 - `enable_basic_auth` (Boolean) Indicates whether to enable basic authentication for Schema Registry.
 - `schema_registry_endpoints` (String) The comma-separated list of Schema Registry endpoints. Required for Confluent Schema Registry.
@@ -321,7 +318,6 @@ Read-Only:
 Read-Only:
 
 - `endpoint` (String) The MySQL endpoint address in the `host:port` format. For private endpoint connections, use networkInfo.sinkEndpointId instead. Required for PUBLIC and VPC_PEERING network types. Optional for PRIVATE_LINK, where the endpoint can be assembled from the sink endpoint and ports.
-- `password` (String) The MySQL password for authentication. This field is input-only and not returned in responses.
 - `username` (String) The MySQL username for authentication.
 
 
@@ -387,7 +383,6 @@ Read-Only:
    - `S3_AUTH_TYPE_ASSUME_ROLE`: IAM Assume Role authentication.
 - `iam_assumed_role_arn` (String) The IAM assumed role ARN for S3 authentication. This field is required when authType is S3_AUTH_TYPE_ASSUME_ROLE.
 - `s3_uri` (String) The S3 bucket URI. For example, `s3://bucket/prefix/`. The URI must end with a trailing slash.
-- `secret_key` (String, Sensitive) The secret key for S3 authentication. This field is required when authType is S3_AUTH_TYPE_AK_SK. This field is input-only and not returned in responses. The API returns the full value only when the object is created.
 
 
 <a id="nestedatt--changefeeds--s3--storage_flush_config"></a>

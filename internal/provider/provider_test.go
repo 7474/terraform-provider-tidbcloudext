@@ -128,9 +128,6 @@ func TestDescriptions(t *testing.T) {
 			if !regexp.MustCompile(`^[a-z][a-z0-9_]*$`).MatchString(a.Name) {
 				t.Errorf("%s: %s is not a valid name", owner, path)
 			}
-			if a.sensitive && a.isInput() == a.computed && a.computed {
-				t.Errorf("%s: %s is a secret that is both configured and computed", owner, path)
-			}
 		})
 	}
 	for _, d := range resourceDefinitions() {
@@ -141,5 +138,61 @@ func TestDescriptions(t *testing.T) {
 	}
 	for _, d := range actionDefinitions() {
 		check("action "+d.name, d.attributes())
+	}
+}
+
+// TestSecrets ensures that secrets are hidden in the output of Terraform, and
+// that data sources do not have any.
+func TestSecrets(t *testing.T) {
+	isSecretName := func(a *attribute) bool {
+		return isSecret(a.Field, secretInputs) || isSecret(a.Field, secretOutputs)
+	}
+	for _, d := range resourceDefinitions() {
+		as := d.attributes()
+		as.walk(func(path string, a *attribute) {
+			if isSecretName(a) && !a.sensitive {
+				t.Errorf("resource %s: %s is not sensitive", d.name, path)
+			}
+			if a.sensitive && a.isInput() && a.computed {
+				t.Errorf("resource %s: %s is a secret that is both configured and computed", d.name, path)
+			}
+			if a.sensitive && a.isInput() && !a.writeOnly {
+				as.get(path + writeOnlySuffix) // Panics if it does not exist.
+			}
+		})
+	}
+	// Every secret has a warning, which is also in the description.
+	warned := func(owner string, as attributes, kind schemaKind) {
+		description := describe("", apispec.IAM, as, kind)
+		warnSecrets(as, kind).walk(func(path string, a *attribute) {
+			if !a.sensitive || a.writeOnly {
+				return
+			}
+			if a.warning == "" || !strings.Contains(a.markdown(), a.warning) {
+				t.Errorf("%s: %s has no warning", owner, path)
+			}
+			if !strings.Contains(description, "`"+path+"`") {
+				t.Errorf("%s: the description does not warn about %s", owner, path)
+			}
+		})
+	}
+	for _, d := range resourceDefinitions() {
+		warned("resource "+d.name, d.attributes(), resourceSchema)
+	}
+	for _, d := range dataSourceDefinitions() {
+		warned("data source "+d.name, d.attributes(), dataSourceSchema)
+	}
+	for _, d := range actionDefinitions() {
+		warned("action "+d.name, d.attributes(), actionSchema)
+	}
+	for _, d := range ephemeralDefinitions() {
+		warned("ephemeral resource "+d.name, d.attributes(), ephemeralSchema)
+	}
+	for _, d := range dataSourceDefinitions() {
+		d.attributes().walk(func(path string, a *attribute) {
+			if isSecretName(a) {
+				t.Errorf("data source %s has the secret %s", d.name, path)
+			}
+		})
 	}
 }

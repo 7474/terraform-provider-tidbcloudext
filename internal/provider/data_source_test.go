@@ -97,6 +97,16 @@ func TestDataSources(t *testing.T) {
 			}
 		})
 	}
+	checks = append(checks, func(s *terraform.State) error {
+		for address, r := range s.RootModule().Resources {
+			for name, value := range r.Primary.Attributes {
+				if value == sampleSecret {
+					t.Errorf("%s: the secret %s is in the state", address, name)
+				}
+			}
+		}
+		return nil
+	})
 	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: testProviders(),
 		Steps: []resource.TestStep{{

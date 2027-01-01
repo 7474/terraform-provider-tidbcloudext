@@ -63,7 +63,7 @@ func (d *dataSourceDefinition) attributes() attributes {
 	if d.responseFields != nil {
 		fields = d.responseFields()
 	}
-	results := outputs(fields)
+	results := withoutSecrets(outputs(fields))
 	if d.adjust != nil {
 		results = d.adjust(results)
 	}
@@ -107,7 +107,7 @@ type genericDataSource struct {
 var _ datasource.DataSourceWithConfigure = &genericDataSource{}
 
 func newDataSource(definition *dataSourceDefinition) func() datasource.DataSource {
-	derive := sync.OnceValue(definition.attributes)
+	derive := sync.OnceValue(func() attributes { return warnSecrets(definition.attributes(), dataSourceSchema) })
 	return func() datasource.DataSource { return &genericDataSource{definition: definition, attributes: derive} }
 }
 
@@ -117,7 +117,7 @@ func (s *genericDataSource) Metadata(_ context.Context, req datasource.MetadataR
 
 func (s *genericDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: describe(s.definition.description, s.definition.service),
+		MarkdownDescription: describe(s.definition.description, s.definition.service, s.attributes(), dataSourceSchema),
 		DeprecationMessage:  s.definition.deprecation,
 		Attributes:          dataSourceAttributes(s.attributes()),
 	}

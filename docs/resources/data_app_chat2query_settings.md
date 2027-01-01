@@ -5,6 +5,7 @@ subcategory: "Data Service"
 description: |-
   Manages the settings of a Chat2Query Data App.
   ~> The settings are a part of the Data App. Destroying this resource keeps the settings as they are.
+  ~> Warning: secrets. Terraform stores the values of the following arguments in plain text in the state and in plan files: llm_api_key. To avoid this, use their write-only https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments variants with the suffix _wo, which require Terraform 1.11 or later.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta1/dataservice/.
 ---
 
@@ -13,6 +14,8 @@ description: |-
 Manages the settings of a Chat2Query Data App.
 
 ~> The settings are a part of the Data App. Destroying this resource keeps the settings as they are.
+
+~> **Warning: secrets.** Terraform stores the values of the following arguments in plain text in the state and in plan files: `llm_api_key`. To avoid this, use their [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) variants with the suffix `_wo`, which require Terraform 1.11 or later.
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta1/dataservice/).
 
@@ -44,7 +47,7 @@ resource "tidbcloudext_data_app_chat2query_settings" "example" {
 > **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
 
 - `language_code` (String) The language to use for this Chat2Query Data App. Value options: `"English"` or `"Chinese"`.
-- `llm_api_key` (String, Sensitive) The access key required to use your large language model (LLM) service. Leaving this blank limits you to 100 queries per day. To bypass the query limit, specify your access key of [OpenAI models](https://platform.openai.com/docs/models) in the `sk-xxxx` format.
+- `llm_api_key` (String, Sensitive) The access key required to use your large language model (LLM) service. Leaving this blank limits you to 100 queries per day. To bypass the query limit, specify your access key of [OpenAI models](https://platform.openai.com/docs/models) in the `sk-xxxx` format. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `llm_api_key_wo` to avoid this.
 - `llm_api_key_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `llm_api_key`, which is not stored in the state. Requires Terraform 1.11 or later. The access key required to use your large language model (LLM) service. Leaving this blank limits you to 100 queries per day. To bypass the query limit, specify your access key of [OpenAI models](https://platform.openai.com/docs/models) in the `sk-xxxx` format.
 - `llm_api_key_wo_version` (Number) The version of `llm_api_key_wo`. Change it to apply a new value.
 - `llm_model` (String) The LLM model to use for this Chat2Query Data App.

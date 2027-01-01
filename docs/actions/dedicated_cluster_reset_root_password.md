@@ -5,6 +5,7 @@ subcategory: "Dedicated (v1beta1)"
 description: |-
   Sets a new root password for a TiDB Cloud Dedicated cluster.
   -> For a cluster that is managed with tidbcloudext_dedicated_cluster, change the password there.
+  ~> Warning: secrets. Terraform stores the values of the following arguments in plain text in plan files: root_password. Plans show them as well, unless they are from a sensitive variable. Do not share plan files.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta1/dedicated/.
 ---
 
@@ -13,6 +14,8 @@ description: |-
 Sets a new root password for a TiDB Cloud Dedicated cluster.
 
 -> For a cluster that is managed with `tidbcloudext_dedicated_cluster`, change the password there.
+
+~> **Warning: secrets.** Terraform stores the values of the following arguments in plain text in plan files: `root_password`. Plans show them as well, unless they are from a sensitive variable. Do not share plan files.
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta1/dedicated/).
 
@@ -39,4 +42,4 @@ variable "root_password" {
 ### Required
 
 - `cluster_id` (String) The ID of the cluster for which to reset the root password.
-- `root_password` (String) The new root password for the cluster. The password must be between 8 and 64 characters long and can contain letters, numbers, and special characters. The value is visible in plans. Use a variable that is marked as sensitive.
+- `root_password` (String) The new root password for the cluster. The password must be between 8 and 64 characters long and can contain letters, numbers, and special characters. **Warning:** Terraform stores this value in plain text in plan files, and shows it in plans unless it is from a sensitive variable.
