@@ -5,6 +5,7 @@ subcategory: "Premium and Essential (v1beta2)"
 description: |-
   Sets a new root password for a TiDB Cloud Premium or Essential instance.
   -> For an instance that is managed with tidbcloudext_tidb, change the password there.
+  ~> Warning: secrets. Terraform stores the values of the following arguments in plain text in plan files: root_password. Plans show them as well, unless they are from a sensitive variable. Do not share plan files.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta2/.
 ---
 
@@ -13,6 +14,8 @@ description: |-
 Sets a new root password for a TiDB Cloud Premium or Essential instance.
 
 -> For an instance that is managed with `tidbcloudext_tidb`, change the password there.
+
+~> **Warning: secrets.** Terraform stores the values of the following arguments in plain text in plan files: `root_password`. Plans show them as well, unless they are from a sensitive variable. Do not share plan files.
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta2/).
 
@@ -49,5 +52,7 @@ variable "root_password" {
   Any parse/decrypt failure returns an explicit parameter error without plaintext fallback.
   If the marker prefix is absent, the value is treated as plaintext for backward compatibility.
 
-  For plaintext input, the password must be between 8 and 64 characters long. The value is visible in plans. Use a variable that is marked as sensitive.
+  For plaintext input, the password must be between 8 and 64 characters long.
+
+  **Warning:** Terraform stores this value in plain text in plan files, and shows it in plans unless it is from a sensitive variable.
 - `tidb_id` (String) The ID of the TiDB Cloud instance for which to reset the root password.

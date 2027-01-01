@@ -4,7 +4,7 @@ page_title: "tidbcloudext_api_key Resource - tidbcloudext"
 subcategory: "IAM"
 description: |-
   Manages an API key of an organization or project.
-  ~> The secret key is stored in the state. Protect the state accordingly.
+  ~> Warning: secrets. Terraform stores the following values, which the API returns, in plain text in the state: secret_key. This cannot be avoided. Encrypt the state and restrict the access to it https://developer.hashicorp.com/terraform/language/manage-sensitive-data.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta1/iam/.
 ---
 
@@ -12,7 +12,7 @@ description: |-
 
 Manages an API key of an organization or project.
 
-~> The secret key is stored in the state. Protect the state accordingly.
+~> **Warning: secrets.** Terraform stores the following values, which the API returns, in plain text in the state: `secret_key`. This cannot be avoided. [Encrypt the state and restrict the access to it](https://developer.hashicorp.com/terraform/language/manage-sensitive-data).
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta1/iam/).
 
@@ -57,7 +57,7 @@ resource "tidbcloudext_api_key" "organization" {
 
 - `access_key` (String) The access key of the API key.
 - `name` (String) The name of the API key.
-- `secret_key` (String, Sensitive) The secret key of the API key. The API returns the full value only when the object is created.
+- `secret_key` (String, Sensitive) The secret key of the API key. **Warning:** Terraform stores this value in plain text in the state.
 
 ## Import
 

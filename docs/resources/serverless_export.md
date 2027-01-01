@@ -5,6 +5,7 @@ subcategory: "Starter and Essential (v1beta1)"
 description: |-
   Exports data from a TiDB Cloud Starter or TiDB Cloud Essential instance.
   -> This resource is the record of a task. Changing an argument starts another export.
+  ~> Warning: secrets. Terraform stores the values of the following arguments in plain text in the state and in plan files: target.azure_blob.sas_token, target.gcs.service_account_key, target.oss.access_key.secret, target.s3.access_key.secret. To avoid this, use their write-only https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments variants with the suffix _wo, which require Terraform 1.11 or later.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta1/serverless/.
 ---
 
@@ -13,6 +14,8 @@ description: |-
 Exports data from a TiDB Cloud Starter or TiDB Cloud Essential instance.
 
 -> This resource is the record of a task. Changing an argument starts another export.
+
+~> **Warning: secrets.** Terraform stores the values of the following arguments in plain text in the state and in plan files: `target.azure_blob.sas_token`, `target.gcs.service_account_key`, `target.oss.access_key.secret`, `target.s3.access_key.secret`. To avoid this, use their [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) variants with the suffix `_wo`, which require Terraform 1.11 or later.
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta1/serverless/).
 
@@ -143,7 +146,7 @@ Required:
 
 Optional:
 
-- `sas_token` (String, Sensitive) The Shared Access Signature (SAS) token for accessing Azure Blob Storage.
+- `sas_token` (String, Sensitive) The Shared Access Signature (SAS) token for accessing Azure Blob Storage. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `sas_token_wo` to avoid this.
 - `sas_token_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `sas_token`, which is not stored in the state. Requires Terraform 1.11 or later. The Shared Access Signature (SAS) token for accessing Azure Blob Storage.
 - `sas_token_wo_version` (Number) The version of `sas_token_wo`. Change it to apply a new value.
 
@@ -158,7 +161,7 @@ Required:
 
 Optional:
 
-- `service_account_key` (String, Sensitive) The service account key for accessing Google Cloud Storage.
+- `service_account_key` (String, Sensitive) The service account key for accessing Google Cloud Storage. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `service_account_key_wo` to avoid this.
 - `service_account_key_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `service_account_key`, which is not stored in the state. Requires Terraform 1.11 or later. The service account key for accessing Google Cloud Storage.
 - `service_account_key_wo_version` (Number) The version of `service_account_key_wo`. Change it to apply a new value.
 
@@ -184,7 +187,7 @@ Required:
 
 Optional:
 
-- `secret` (String, Sensitive) The AccessKey secret for accessing Alibaba Cloud OSS.
+- `secret` (String, Sensitive) The AccessKey secret for accessing Alibaba Cloud OSS. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `secret_wo` to avoid this.
 - `secret_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `secret`, which is not stored in the state. Requires Terraform 1.11 or later. The AccessKey secret for accessing Alibaba Cloud OSS.
 - `secret_wo_version` (Number) The version of `secret_wo`. Change it to apply a new value.
 
@@ -212,7 +215,7 @@ Required:
 
 Optional:
 
-- `secret` (String, Sensitive) The secret access key for accessing the S3 bucket.
+- `secret` (String, Sensitive) The secret access key for accessing the S3 bucket. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `secret_wo` to avoid this.
 - `secret_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `secret`, which is not stored in the state. Requires Terraform 1.11 or later. The secret access key for accessing the S3 bucket.
 - `secret_wo_version` (Number) The version of `secret_wo`. Change it to apply a new value.
 

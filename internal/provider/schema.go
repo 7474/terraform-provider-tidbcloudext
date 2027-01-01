@@ -38,8 +38,8 @@ func (a *attribute) markdown() string {
 	if a.immutable {
 		parts = append(parts, "This cannot be changed after the creation.")
 	}
-	if a.secretOutput {
-		parts = append(parts, "The API returns the full value only when the object is created.")
+	if a.warning != "" {
+		parts = append(parts, a.warning)
 	}
 	// Keep a list at the end of a description separate from what follows.
 	separator := " "
@@ -240,10 +240,7 @@ func actionAttribute(a *attribute) actionschema.Attribute {
 		}
 		return actionschema.ListAttribute{MarkdownDescription: d, Required: a.required, Optional: a.optional, ElementType: elementType(a.elem)}
 	default:
-		if a.sensitive {
-			// Terraform does not support write-only or sensitive arguments of actions.
-			d += " The value is visible in plans. Use a variable that is marked as sensitive."
-		}
+		// Terraform does not support write-only or sensitive arguments of actions.
 		return actionschema.StringAttribute{MarkdownDescription: d, Required: a.required, Optional: a.optional, Validators: a.stringValidators()}
 	}
 }

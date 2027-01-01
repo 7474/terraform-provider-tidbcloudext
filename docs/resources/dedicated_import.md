@@ -5,6 +5,7 @@ subcategory: "Dedicated (v1beta1)"
 description: |-
   Imports data into a TiDB Cloud Dedicated cluster.
   -> This resource is the record of a task. Changing an argument starts another import. Destroying the resource cancels a running import, but does not remove imported data.
+  ~> Warning: secrets. Terraform stores the values of the following arguments in plain text in the state and in plan files: creation_details.source.azure_blob.sas_token, creation_details.source.gcs.service_account_key, creation_details.source.s3.access_key.secret. To avoid this, use their write-only https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments variants with the suffix _wo, which require Terraform 1.11 or later.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta1/dedicated/.
 ---
 
@@ -13,6 +14,8 @@ description: |-
 Imports data into a TiDB Cloud Dedicated cluster.
 
 -> This resource is the record of a task. Changing an argument starts another import. Destroying the resource cancels a running import, but does not remove imported data.
+
+~> **Warning: secrets.** Terraform stores the values of the following arguments in plain text in the state and in plan files: `creation_details.source.azure_blob.sas_token`, `creation_details.source.gcs.service_account_key`, `creation_details.source.s3.access_key.secret`. To avoid this, use their [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) variants with the suffix `_wo`, which require Terraform 1.11 or later.
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta1/dedicated/).
 
@@ -140,7 +143,7 @@ Required:
 
 Optional:
 
-- `sas_token` (String, Sensitive) The Shared Access Signature (SAS) token for accessing the Azure Blob Storage source. This field is input-only and not returned in responses.
+- `sas_token` (String, Sensitive) The Shared Access Signature (SAS) token for accessing the Azure Blob Storage source. This field is input-only and not returned in responses. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `sas_token_wo` to avoid this.
 - `sas_token_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `sas_token`, which is not stored in the state. Requires Terraform 1.11 or later. The Shared Access Signature (SAS) token for accessing the Azure Blob Storage source. This field is input-only and not returned in responses.
 - `sas_token_wo_version` (Number) The version of `sas_token_wo`. Change it to apply a new value.
 
@@ -155,7 +158,7 @@ Required:
 
 Optional:
 
-- `service_account_key` (String, Sensitive) The service account key for accessing the Google Cloud Storage source.
+- `service_account_key` (String, Sensitive) The service account key for accessing the Google Cloud Storage source. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `service_account_key_wo` to avoid this.
 - `service_account_key_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `service_account_key`, which is not stored in the state. Requires Terraform 1.11 or later. The service account key for accessing the Google Cloud Storage source.
 - `service_account_key_wo_version` (Number) The version of `service_account_key_wo`. Change it to apply a new value.
 
@@ -182,7 +185,7 @@ Required:
 
 Optional:
 
-- `secret` (String, Sensitive) The secret access key for accessing the S3 source. This field is input-only and not returned in responses.
+- `secret` (String, Sensitive) The secret access key for accessing the S3 source. This field is input-only and not returned in responses. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `secret_wo` to avoid this.
 - `secret_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `secret`, which is not stored in the state. Requires Terraform 1.11 or later. The secret access key for accessing the S3 source. This field is input-only and not returned in responses.
 - `secret_wo_version` (Number) The version of `secret_wo`. Change it to apply a new value.
 

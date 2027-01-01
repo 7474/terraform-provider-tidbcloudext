@@ -5,6 +5,7 @@ subcategory: "Starter and Essential (v1beta1)"
 description: |-
   Manages a TiDB Cloud Starter or TiDB Cloud Essential instance. An instance with auto_scaling is an Essential instance, and any other instance is a Starter instance.
   -> Essential instances with the TiDB version CLOUD.202603.x or later are managed with tidbcloudext_tidb.
+  ~> Warning: secrets. Terraform stores the values of the following arguments in plain text in the state and in plan files: root_password. To avoid this, use their write-only https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments variants with the suffix _wo, which require Terraform 1.11 or later.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta1/serverless/.
 ---
 
@@ -13,6 +14,8 @@ description: |-
 Manages a TiDB Cloud Starter or TiDB Cloud Essential instance. An instance with `auto_scaling` is an Essential instance, and any other instance is a Starter instance.
 
 -> Essential instances with the TiDB version `CLOUD.202603.x` or later are managed with `tidbcloudext_tidb`.
+
+~> **Warning: secrets.** Terraform stores the values of the following arguments in plain text in the state and in plan files: `root_password`. To avoid this, use their [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) variants with the suffix `_wo`, which require Terraform 1.11 or later.
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta1/serverless/).
 
@@ -83,7 +86,7 @@ resource "tidbcloudext_serverless_cluster" "example" {
 - `labels` (Map of String) The labels for the TiDB Cloud Starter or Essential instance.
   - `tidb.cloud/organization`: the ID of the organization where the TiDB Cloud Starter or Essential instance belongs.
   - `tidb.cloud/project`: the ID of the project where the TiDB Cloud Starter or Essential instance belongs.
-- `root_password` (String, Sensitive) The root password of the TiDB Cloud Starter or Essential instance. It must be between 8 and 64 characters long and can contain letters, numbers, and special characters. This cannot be changed after the creation.
+- `root_password` (String, Sensitive) The root password of the TiDB Cloud Starter or Essential instance. It must be between 8 and 64 characters long and can contain letters, numbers, and special characters. This cannot be changed after the creation. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `root_password_wo` to avoid this.
 - `root_password_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `root_password`, which is not stored in the state. Requires Terraform 1.11 or later. The root password of the TiDB Cloud Starter or Essential instance. It must be between 8 and 64 characters long and can contain letters, numbers, and special characters. This cannot be changed after the creation.
 - `root_password_wo_version` (Number) The version of `root_password_wo`. Change it to apply a new value. This cannot be changed after the creation.
 - `spending_limit` (Attributes) The [spending limit](https://docs.pingcap.com/tidbcloud/tidb-cloud-glossary/#spending-limit) for the TiDB Cloud Starter instance. (see [below for nested schema](#nestedatt--spending_limit))

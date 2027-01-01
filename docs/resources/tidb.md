@@ -5,6 +5,7 @@ subcategory: "Premium and Essential (v1beta2)"
 description: |-
   Manages a TiDB Cloud Premium instance, or a TiDB Cloud Essential instance with the TiDB version CLOUD.202603.x or later, with the v1beta2 API.
   Set baseline_rcu to use the Elastic Mode, or max_rcu to use the Limited Mode. See Capacity modes https://docs.pingcap.com/tidbcloud/api/v1beta2/#section/Capacity-modes.
+  ~> Warning: secrets. Terraform stores the values of the following arguments in plain text in the state and in plan files: root_password, restore.classic_backup_storage.auth.access_key_secret. To avoid this, use their write-only https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments variants with the suffix _wo, which require Terraform 1.11 or later.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta2/.
 ---
 
@@ -13,6 +14,8 @@ description: |-
 Manages a TiDB Cloud Premium instance, or a TiDB Cloud Essential instance with the TiDB version `CLOUD.202603.x` or later, with the v1beta2 API.
 
 Set `baseline_rcu` to use the Elastic Mode, or `max_rcu` to use the Limited Mode. See [Capacity modes](https://docs.pingcap.com/tidbcloud/api/v1beta2/#section/Capacity-modes).
+
+~> **Warning: secrets.** Terraform stores the values of the following arguments in plain text in the state and in plan files: `root_password`, `restore.classic_backup_storage.auth.access_key_secret`. To avoid this, use their [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) variants with the suffix `_wo`, which require Terraform 1.11 or later.
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta2/).
 
@@ -100,6 +103,8 @@ variable "root_password" {
 
   For plaintext input, the password must be between 8 and 64 characters long and can contain letters,
   numbers, and special characters.
+
+  **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `root_password_wo` to avoid this.
 - `root_password_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `root_password`, which is not stored in the state. Requires Terraform 1.11 or later. The root password of the TiDB Cloud instance.
 
   This field supports two input formats:
@@ -278,7 +283,7 @@ Required:
 
 Optional:
 
-- `access_key_secret` (String, Sensitive) The access key secret used to access the backup storage.
+- `access_key_secret` (String, Sensitive) The access key secret used to access the backup storage. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `access_key_secret_wo` to avoid this.
 - `access_key_secret_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `access_key_secret`, which is not stored in the state. Requires Terraform 1.11 or later. The access key secret used to access the backup storage.
 - `access_key_secret_wo_version` (Number) The version of `access_key_secret_wo`. Change it to apply a new value.
 

@@ -5,6 +5,7 @@ subcategory: "Premium and Essential (v1beta2)"
 description: |-
   Manages a changefeed, which replicates data from a TiDB Cloud Premium or Essential instance to a downstream system. Use the actions tidbcloudext_tidb_changefeed_pause and tidbcloudext_tidb_changefeed_resume to pause and resume a changefeed.
   Changing the configuration of a running changefeed pauses it for the time of the change.
+  ~> Warning: secrets. Terraform stores the values of the following arguments in plain text in the state and in plan files: kafka.authentication.password, kafka.data_format.avro_config.schema_registry.basic_auth_password, mysql.connection.password, s3.endpoint.secret_key. To avoid this, use their write-only https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments variants with the suffix _wo, which require Terraform 1.11 or later.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta2/.
 ---
 
@@ -13,6 +14,8 @@ description: |-
 Manages a changefeed, which replicates data from a TiDB Cloud Premium or Essential instance to a downstream system. Use the actions `tidbcloudext_tidb_changefeed_pause` and `tidbcloudext_tidb_changefeed_resume` to pause and resume a changefeed.
 
 Changing the configuration of a running changefeed pauses it for the time of the change.
+
+~> **Warning: secrets.** Terraform stores the values of the following arguments in plain text in the state and in plan files: `kafka.authentication.password`, `kafka.data_format.avro_config.schema_registry.basic_auth_password`, `mysql.connection.password`, `s3.endpoint.secret_key`. To avoid this, use their [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) variants with the suffix `_wo`, which require Terraform 1.11 or later.
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta2/).
 
@@ -157,7 +160,7 @@ Required:
 
 Optional:
 
-- `password` (String, Sensitive) The SASL password for Kafka authentication.
+- `password` (String, Sensitive) The SASL password for Kafka authentication. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `password_wo` to avoid this.
 - `password_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `password`, which is not stored in the state. Requires Terraform 1.11 or later. The SASL password for Kafka authentication.
 - `password_wo_version` (Number) The version of `password_wo`. Change it to apply a new value.
 - `username` (String) The SASL username for Kafka authentication.
@@ -231,7 +234,7 @@ Optional:
 
 Optional:
 
-- `basic_auth_password` (String, Sensitive) The basic authentication password for Schema Registry.
+- `basic_auth_password` (String, Sensitive) The basic authentication password for Schema Registry. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `basic_auth_password_wo` to avoid this.
 - `basic_auth_password_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `basic_auth_password`, which is not stored in the state. Requires Terraform 1.11 or later. The basic authentication password for Schema Registry.
 - `basic_auth_password_wo_version` (Number) The version of `basic_auth_password_wo`. Change it to apply a new value.
 - `basic_auth_username` (String) The basic authentication username for Schema Registry.
@@ -316,7 +319,7 @@ Required:
 Optional:
 
 - `endpoint` (String) The MySQL endpoint address in the `host:port` format. Required for PUBLIC and VPC_PEERING networks. For PRIVATE_LINK, this field can be omitted; the server assembles the endpoint from `network_info.sink_endpoint_id` and `network_info.ports`.
-- `password` (String, Sensitive) The MySQL password for authentication. This field is input-only and not returned in responses.
+- `password` (String, Sensitive) The MySQL password for authentication. This field is input-only and not returned in responses. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `password_wo` to avoid this.
 - `password_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `password`, which is not stored in the state. Requires Terraform 1.11 or later. The MySQL password for authentication. This field is input-only and not returned in responses.
 - `password_wo_version` (Number) The version of `password_wo`. Change it to apply a new value.
 
@@ -406,7 +409,7 @@ Optional:
 - `provider` (String) The object storage provider. If omitted or set to `"PROVIDER_UNSPECIFIED"`, AWS S3 behavior is used.
   - `"AWS"`: Amazon S3.
   - `"ALIBABA_OSS"`: Alibaba Cloud OSS through its S3-compatible endpoint.
-- `secret_key` (String, Sensitive) The secret key for S3 authentication. This field is required when authType is S3_AUTH_TYPE_AK_SK. This field is input-only and not returned in responses.
+- `secret_key` (String, Sensitive) The secret key for S3 authentication. This field is required when authType is S3_AUTH_TYPE_AK_SK. This field is input-only and not returned in responses. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `secret_key_wo` to avoid this.
 - `secret_key_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `secret_key`, which is not stored in the state. Requires Terraform 1.11 or later. The secret key for S3 authentication. This field is required when authType is S3_AUTH_TYPE_AK_SK. This field is input-only and not returned in responses.
 - `secret_key_wo_version` (Number) The version of `secret_key_wo`. Change it to apply a new value.
 

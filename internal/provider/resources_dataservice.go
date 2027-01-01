@@ -67,7 +67,7 @@ func dataServiceResources() []*resourceDefinition {
 		},
 		{
 			name:        "data_app_api_key",
-			description: "Manages an API key for the endpoints of a Data App.\n\n~> The private key is stored in the state. Protect the state accordingly.",
+			description: "Manages an API key for the endpoints of a Data App.",
 			service:     apispec.DataService,
 			ids:         []string{"data_app_id", "api_key_id"},
 			create:      post(dataApp + "/apiKeys"),

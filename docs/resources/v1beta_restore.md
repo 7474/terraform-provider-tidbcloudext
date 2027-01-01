@@ -5,6 +5,7 @@ subcategory: "Projects and v1beta"
 description: |-
   Restores a backup to a new cluster with the v1beta API.
   -> This resource is the record of a task. Destroying it does not delete the restored cluster, which can be imported to manage it.
+  ~> Warning: secrets. Terraform stores the values of the following arguments in plain text in the state and in plan files: config.root_password. To avoid this, use their write-only https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments variants with the suffix _wo, which require Terraform 1.11 or later.
   See the API reference https://docs.pingcap.com/tidbcloud/api/v1beta/.
 ---
 
@@ -13,6 +14,8 @@ description: |-
 Restores a backup to a new cluster with the v1beta API.
 
 -> This resource is the record of a task. Destroying it does not delete the restored cluster, which can be imported to manage it.
+
+~> **Warning: secrets.** Terraform stores the values of the following arguments in plain text in the state and in plan files: `config.root_password`. To avoid this, use their [write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) variants with the suffix `_wo`, which require Terraform 1.11 or later.
 
 See the [API reference](https://docs.pingcap.com/tidbcloud/api/v1beta/).
 
@@ -94,7 +97,7 @@ Optional:
   - For a TiDB Cloud Starter instance, only port `4000` is available.
 
   Defaults to `4000`.
-- `root_password` (String, Sensitive) The root password to access the cluster. It must be 8-64 characters.
+- `root_password` (String, Sensitive) The root password to access the cluster. It must be 8-64 characters. **Warning:** Terraform stores this value in plain text in the state and in plan files. Use `root_password_wo` to avoid this.
 - `root_password_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Write-only variant of `root_password`, which is not stored in the state. Requires Terraform 1.11 or later. The root password to access the cluster. It must be 8-64 characters.
 - `root_password_wo_version` (Number) The version of `root_password_wo`. Change it to apply a new value.
 

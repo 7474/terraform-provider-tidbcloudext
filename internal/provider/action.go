@@ -71,7 +71,7 @@ type genericAction struct {
 var _ action.ActionWithConfigure = &genericAction{}
 
 func newAction(definition *actionDefinition) func() action.Action {
-	derive := sync.OnceValue(definition.attributes)
+	derive := sync.OnceValue(func() attributes { return warnSecrets(definition.attributes(), actionSchema) })
 	return func() action.Action { return &genericAction{definition: definition, attributes: derive} }
 }
 
@@ -81,7 +81,7 @@ func (a *genericAction) Metadata(_ context.Context, req action.MetadataRequest, 
 
 func (a *genericAction) Schema(_ context.Context, _ action.SchemaRequest, resp *action.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: describe(a.definition.description, a.definition.service),
+		MarkdownDescription: describe(a.definition.description, a.definition.service, a.attributes(), actionSchema),
 		Attributes:          actionAttributes(a.attributes()),
 	}
 }

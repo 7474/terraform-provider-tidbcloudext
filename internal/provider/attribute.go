@@ -52,6 +52,8 @@ type attribute struct {
 	exactlyOneOf  []string
 	conflictsWith []string
 	requires      []string
+	// warning tells how Terraform stores a secret.
+	warning string
 	// duration requires a Go duration.
 	duration bool
 }
@@ -115,6 +117,24 @@ var secretOutputs = []string{"secret_key", "private_key", "llm_api_key", "custom
 
 func isSecret(field apispec.Field, names []string) bool {
 	return field.Kind == apispec.String && slices.Contains(names, field.Name)
+}
+
+// withoutSecrets removes the secrets from the attributes of a data source. The
+// API omits or masks most of them. Any other value would be stored in the state
+// without a benefit.
+func withoutSecrets(as attributes) attributes {
+	var result attributes
+	for _, a := range as {
+		if isSecret(a.Field, secretInputs) || isSecret(a.Field, secretOutputs) {
+			continue
+		}
+		a.fields = withoutSecrets(a.fields)
+		if a.elem != nil {
+			a.elem.fields = withoutSecrets(a.elem.fields)
+		}
+		result = append(result, a)
+	}
+	return result
 }
 
 // requestOptions are fields of requests that control the request and do not

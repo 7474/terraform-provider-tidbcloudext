@@ -63,7 +63,7 @@ func (p *tidbcloudProvider) Metadata(_ context.Context, _ provider.MetadataReque
 
 func (p *tidbcloudProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Manages [TiDB Cloud](https://www.pingcap.com/tidb-cloud/) with the [TiDB Cloud API](https://docs.pingcap.com/api/tidb-cloud-api-overview/). This is an unofficial provider that is not affiliated with PingCAP.",
+		MarkdownDescription: "Manages [TiDB Cloud](https://www.pingcap.com/tidb-cloud/) with the [TiDB Cloud API](https://docs.pingcap.com/api/tidb-cloud-api-overview/). This is an unofficial provider that is not affiliated with PingCAP.\n\n" + secretsOverview(),
 		Attributes: map[string]schema.Attribute{
 			"public_key": schema.StringAttribute{
 				Optional:            true,
@@ -71,7 +71,7 @@ func (p *tidbcloudProvider) Schema(_ context.Context, _ provider.SchemaRequest, 
 			},
 			"private_key": schema.StringAttribute{
 				Optional: true, Sensitive: true,
-				MarkdownDescription: "The private key of a TiDB Cloud API key. Defaults to the environment variable `" + privateKeyVariable + "`.",
+				MarkdownDescription: "The private key of a TiDB Cloud API key. Defaults to the environment variable `" + privateKeyVariable + "`. **Warning:** Do not write this value in the configuration. Use the environment variable or a sensitive variable.",
 			},
 			"endpoints": schema.MapAttribute{
 				Optional: true, ElementType: types.StringType,
@@ -156,8 +156,12 @@ func configuredAPI(data any, diags *diag.Diagnostics) *api {
 	return result
 }
 
-// describe adds a link to the API reference to a description.
-func describe(description string, service apispec.Service) string {
+// describe adds a warning about secrets and a link to the API reference to a
+// description.
+func describe(description string, service apispec.Service, as attributes, kind schemaKind) string {
+	if warning := secretsWarning(as, kind); warning != "" {
+		description += "\n\n" + warning
+	}
 	for _, source := range apispec.Sources() {
 		if source.Service == service {
 			return description + "\n\nSee the [API reference](" + source.Reference + ")."

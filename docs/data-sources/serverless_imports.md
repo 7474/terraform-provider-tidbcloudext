@@ -104,7 +104,6 @@ Read-Only:
 Read-Only:
 
 - `auth_type` (String) The authentication method for accessing the Azure Blob Storage source.
-- `sas_token` (String) The Shared Access Signature (SAS) token for accessing the Azure Blob Storage source.
 - `uri` (String) The Azure Blob Storage URI of the import source, in the format of `azure://<account>.blob.core.windows.net/<container>/<path>` or `https://<account>.blob.core.windows.net/<container>/<path>`.
 
 
@@ -114,7 +113,6 @@ Read-Only:
 Read-Only:
 
 - `auth_type` (String) The authentication method for accessing the Google Cloud Storage source.
-- `service_account_key` (String) The service account key for accessing the Google Cloud Storage source.
 - `uri` (String) The Google Cloud Storage URI of the import source.
 
 
@@ -133,7 +131,6 @@ Read-Only:
 Read-Only:
 
 - `id` (String) The AccessKey ID for accessing Alibaba Cloud OSS.
-- `secret` (String) The AccessKey secret for accessing Alibaba Cloud OSS.
 
 
 
@@ -153,7 +150,6 @@ Read-Only:
 Read-Only:
 
 - `id` (String) The access key ID for accessing the S3 source.
-- `secret` (String) The secret access key for accessing the S3 source.
 
 
 
@@ -174,4 +170,3 @@ Read-Only:
 Read-Only:
 
 - `id` (String) The access key ID for accessing the S3-compatible storage.
-- `secret` (String) The secret access key for accessing the S3-compatible storage.

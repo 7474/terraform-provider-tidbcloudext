@@ -35,7 +35,7 @@ type genericEphemeralResource struct {
 var _ ephemeral.EphemeralResourceWithConfigure = &genericEphemeralResource{}
 
 func newEphemeralResource(definition *ephemeralDefinition) func() ephemeral.EphemeralResource {
-	derive := sync.OnceValue(definition.attributes)
+	derive := sync.OnceValue(func() attributes { return warnSecrets(definition.attributes(), ephemeralSchema) })
 	return func() ephemeral.EphemeralResource {
 		return &genericEphemeralResource{definition: definition, attributes: derive}
 	}
@@ -47,7 +47,7 @@ func (e *genericEphemeralResource) Metadata(_ context.Context, req ephemeral.Met
 
 func (e *genericEphemeralResource) Schema(_ context.Context, _ ephemeral.SchemaRequest, resp *ephemeral.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: describe(e.definition.description, e.definition.service),
+		MarkdownDescription: describe(e.definition.description, e.definition.service, e.attributes(), ephemeralSchema),
 		DeprecationMessage:  e.definition.deprecation,
 		Attributes:          ephemeralAttributes(e.attributes()),
 	}

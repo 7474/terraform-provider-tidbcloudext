@@ -3,11 +3,19 @@
 page_title: "tidbcloudext Provider"
 description: |-
   Manages TiDB Cloud https://www.pingcap.com/tidb-cloud/ with the TiDB Cloud API https://docs.pingcap.com/api/tidb-cloud-api-overview/. This is an unofficial provider that is not affiliated with PingCAP.
+  ~> Warning: secrets. Terraform stores values in plain text in the state and in plan files. Encrypt the state and restrict the access to it https://developer.hashicorp.com/terraform/language/manage-sensitive-data, and do not share plan files.
+  Secrets in the state that write-only arguments avoid: tidbcloudext_v1beta_cluster, tidbcloudext_v1beta_restore, tidbcloudext_serverless_cluster, tidbcloudext_serverless_export, tidbcloudext_serverless_import, tidbcloudext_dedicated_cluster, tidbcloudext_dedicated_import, tidbcloudext_dedicated_integration, tidbcloudext_dedicated_changefeed, tidbcloudext_tidb, tidbcloudext_tidb_changefeed, tidbcloudext_data_app_chat2query_settingsSecrets in the state that cannot be avoided: tidbcloudext_api_key, tidbcloudext_dedicated_integration, tidbcloudext_data_app_api_key, data.tidbcloudext_dedicated_integrationsSecrets in plan files: action.tidbcloudext_dedicated_cluster_reset_root_password, action.tidbcloudext_tidb_reset_root_password
 ---
 
 # tidbcloudext Provider
 
 Manages [TiDB Cloud](https://www.pingcap.com/tidb-cloud/) with the [TiDB Cloud API](https://docs.pingcap.com/api/tidb-cloud-api-overview/). This is an unofficial provider that is not affiliated with PingCAP.
+
+~> **Warning: secrets.** Terraform stores values in plain text in the state and in plan files. [Encrypt the state and restrict the access to it](https://developer.hashicorp.com/terraform/language/manage-sensitive-data), and do not share plan files.
+
+- Secrets in the state that write-only arguments avoid: `tidbcloudext_v1beta_cluster`, `tidbcloudext_v1beta_restore`, `tidbcloudext_serverless_cluster`, `tidbcloudext_serverless_export`, `tidbcloudext_serverless_import`, `tidbcloudext_dedicated_cluster`, `tidbcloudext_dedicated_import`, `tidbcloudext_dedicated_integration`, `tidbcloudext_dedicated_changefeed`, `tidbcloudext_tidb`, `tidbcloudext_tidb_changefeed`, `tidbcloudext_data_app_chat2query_settings`
+- Secrets in the state that cannot be avoided: `tidbcloudext_api_key`, `tidbcloudext_dedicated_integration`, `tidbcloudext_data_app_api_key`, `data.tidbcloudext_dedicated_integrations`
+- Secrets in plan files: `action.tidbcloudext_dedicated_cluster_reset_root_password`, `action.tidbcloudext_tidb_reset_root_password`
 
 ## Example Usage
 
@@ -43,5 +51,5 @@ variable "tidbcloud_private_key" {
 ### Optional
 
 - `endpoints` (Map of String) Base URLs that replace those of the API, for tests. The keys are `v1beta`, `iam`, `dedicated`, `serverless`, `billing`, `dataservice`, `msp` and `premium`.
-- `private_key` (String, Sensitive) The private key of a TiDB Cloud API key. Defaults to the environment variable `TIDBCLOUD_PRIVATE_KEY`.
+- `private_key` (String, Sensitive) The private key of a TiDB Cloud API key. Defaults to the environment variable `TIDBCLOUD_PRIVATE_KEY`. **Warning:** Do not write this value in the configuration. Use the environment variable or a sensitive variable.
 - `public_key` (String) The public key of a TiDB Cloud API key. Defaults to the environment variable `TIDBCLOUD_PUBLIC_KEY`.

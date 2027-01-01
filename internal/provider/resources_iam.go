@@ -13,7 +13,7 @@ func iamResources() []*resourceDefinition {
 	return []*resourceDefinition{
 		{
 			name:        "api_key",
-			description: "Manages an API key of an organization or project.\n\n~> The secret key is stored in the state. Protect the state accordingly.",
+			description: "Manages an API key of an organization or project.",
 			service:     apispec.IAM,
 			ids:         []string{"access_key"},
 			create:      post("/apikeys"),

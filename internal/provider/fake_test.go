@@ -273,6 +273,9 @@ func checkValue(t *testing.T, path string, field apispec.Field, value any, isReq
 	}
 }
 
+// sampleSecret is the value of all secrets in a sample.
+const sampleSecret = "****************1234"
+
 // sample returns a response with a value for every documented field.
 func sample(fields []apispec.Field) object {
 	result := object{}
@@ -285,7 +288,7 @@ func sample(fields []apispec.Field) object {
 func sampleValue(f apispec.Field) any {
 	switch {
 	case slices.Contains(secretInputs, f.Name) || slices.Contains(secretOutputs, f.Name):
-		return "****************1234"
+		return sampleSecret
 	case f.Kind == apispec.List:
 		return []any{sampleValue(*f.Elem)}
 	case f.Kind == apispec.Object:
