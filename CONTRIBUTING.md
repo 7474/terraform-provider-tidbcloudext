@@ -76,6 +76,8 @@ make update-api
 - `make test` を実行します。
   - 新しいオペレーションがあると `TestOperationCoverage` が失敗するので、定義を追加します。
 - リソースには `resource_cases_test.go` のテストと `examples/` の例を追加します。
+- `RESOURCES.md` に説明を追加します。
+  - 記載の漏れは `TestGuide` が検出します。
 - `make generate` を実行し、`docs/` の差分で利用者への影響を確認します。
 
 ## リリース

@@ -75,3 +75,31 @@ func TestExamples(t *testing.T) {
 		},
 	})
 }
+
+// TestGuide ensures that RESOURCES.md mentions everything that the provider has.
+func TestGuide(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("..", "..", "RESOURCES.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, sections, _ := strings.Cut(string(raw), "## データベース本体")
+	resources, rest, _ := strings.Cut(sections, "## データソース")
+	dataSources, actions, _ := strings.Cut(rest, "## アクション")
+	check := func(section, kind, name string) {
+		if !strings.Contains(section, "`"+name+"`") {
+			t.Errorf("RESOURCES.md does not mention the %s %s", kind, name)
+		}
+	}
+	for _, d := range resourceDefinitions() {
+		check(resources, "resource", d.name)
+	}
+	for _, d := range dataSourceDefinitions() {
+		check(dataSources, "data source", d.name)
+	}
+	for _, d := range actionDefinitions() {
+		check(actions, "action", d.name)
+	}
+	for _, d := range ephemeralDefinitions() {
+		check(actions, "ephemeral resource", d.name)
+	}
+}
