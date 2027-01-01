@@ -2,6 +2,7 @@
 
 [TiDB Cloud API](https://docs.pingcap.com/api/tidb-cloud-api-overview/) の全オペレーションを Terraform から扱うための、非公式のプロバイダです。PingCAP とは関係ありません。
 
+- 何を宣言でき、どのような制限があるかは [RESOURCES.md](RESOURCES.md) にまとめています。
 - リソース、データソース、アクション、エフェメラルリソースの一覧と引数は [docs/](docs/index.md) にあります。
 - スキーマは PingCAP が公開する OpenAPI 仕様から導出しているため、属性名と構造は API にほぼ一致します。
 
@@ -55,6 +56,9 @@ resource "tidbcloudext_serverless_cluster" "example" {
 export TIDBCLOUD_PUBLIC_KEY=...
 export TIDBCLOUD_PRIVATE_KEY=...
 ```
+
+> [!NOTE]
+> TiDB Cloud の「public key」と「private key」は、暗号の鍵ペアではありません。実質的には Digest 認証のユーザー名とパスワードです。
 
 必要な Terraform のバージョン
 

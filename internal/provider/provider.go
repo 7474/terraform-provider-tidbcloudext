@@ -67,11 +67,11 @@ func (p *tidbcloudProvider) Schema(_ context.Context, _ provider.SchemaRequest, 
 		Attributes: map[string]schema.Attribute{
 			"public_key": schema.StringAttribute{
 				Optional:            true,
-				MarkdownDescription: "The public key of a TiDB Cloud API key. Defaults to the environment variable `" + publicKeyVariable + "`.",
+				MarkdownDescription: "The public key of a TiDB Cloud API key. Despite its name, it is not a cryptographic key, but in effect the user name for the API. Defaults to the environment variable `" + publicKeyVariable + "`.",
 			},
 			"private_key": schema.StringAttribute{
 				Optional: true, Sensitive: true,
-				MarkdownDescription: "The private key of a TiDB Cloud API key. Defaults to the environment variable `" + privateKeyVariable + "`. **Warning:** Do not write this value in the configuration. Use the environment variable or a sensitive variable.",
+				MarkdownDescription: "The private key of a TiDB Cloud API key, which is in effect the password for the API. Defaults to the environment variable `" + privateKeyVariable + "`. **Warning:** Do not write this value in the configuration. Use the environment variable or a sensitive variable.",
 			},
 			"endpoints": schema.MapAttribute{
 				Optional: true, ElementType: types.StringType,
